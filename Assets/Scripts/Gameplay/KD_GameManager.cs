@@ -1,0 +1,372 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace KimDong.Gameplay
+{
+    /// <summary>
+    /// Bộ điều phối gameplay trung tâm (singleton): danh sách nhiệm vụ, prompt tương tác,
+    /// gợi ý tutorial, và tổng hợp trạng thái bị phát hiện từ mọi lính gác.
+    /// HUD đọc trạng thái từ đây (pull model) nên coupling rất thấp, dễ mở rộng.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public class KD_GameManager : MonoBehaviour
+    {
+        public static KD_GameManager Instance { get; private set; }
+
+        public class Objective
+        {
+            public string Id;
+            public string Text;
+            public bool Completed;
+        }
+
+        private readonly List<Objective> _objectives = new List<Objective>();
+        private readonly List<KD_Guard> _guards = new List<KD_Guard>();
+
+        // ---- Trạng thái HUD đọc ----
+        public string InteractionPrompt { get; private set; }
+        public string HintText { get; private set; }
+        public DetectionState Detection { get; private set; } = DetectionState.Hidden;
+        public float DetectionMeter { get; private set; }
+        public bool MissionComplete { get; private set; }
+
+        [Header("Ẩn nấp")]
+        public Transform Player;
+        public Transform Spawn;
+
+        [SerializeField] private float caughtRespawnDelay = 1.6f;
+
+        private float _hintTimer;
+        private float _caughtTimer = -1f;
+
+        // ---- Checkpoint ----
+        private Vector3 _checkpoint;
+        private bool _hasCheckpoint;
+
+        // ---- Theo dõi chuyển trạng thái (bắn cue âm thanh/hiệu ứng đúng 1 lần) ----
+        private DetectionState _prevDetection = DetectionState.Hidden;
+        private bool _successCuePlayed;
+
+        /// <summary>Đang trong pha "bị phát hiện" (đếm ngược trước khi respawn) — HUD/hiệu ứng đọc.</summary>
+        public bool IsCaught => _caughtTimer >= 0f;
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        private void Update()
+        {
+            if (_hintTimer > 0f)
+            {
+                _hintTimer -= Time.deltaTime;
+                if (_hintTimer <= 0f)
+                {
+                    HintText = null;
+                }
+            }
+
+            UpdateDetection();
+            UpdateCaught();
+        }
+
+        // =============================================================
+        // NHIỆM VỤ
+        // =============================================================
+
+        public void RegisterObjective(string id, string text)
+        {
+            if (FindObjective(id) != null)
+            {
+                return;
+            }
+
+            _objectives.Add(new Objective { Id = id, Text = text, Completed = false });
+        }
+
+        public void CompleteObjective(string id)
+        {
+            Objective o = FindObjective(id);
+            if (o == null || o.Completed)
+            {
+                return;
+            }
+
+            o.Completed = true;
+            Debug.Log($"<color=#7CFC00>[NHIỆM VỤ] Hoàn thành: {o.Text}</color>");
+
+            // Checkpoint nhẹ sau mỗi mốc lớn: nhận thư, nấp bụi, cải trang, lội suối, trước trạm gác...
+            if (Player != null)
+            {
+                SetCheckpoint(Player.position);
+            }
+
+            if (AllObjectivesDone())
+            {
+                MissionComplete = true;
+                ShowHint("HOÀN THÀNH NHIỆM VỤ!", 6f);
+                if (!_successCuePlayed)
+                {
+                    _successCuePlayed = true;
+                    KD_AudioManager.Instance?.PlaySuccess();
+                }
+            }
+        }
+
+        // =============================================================
+        // CHECKPOINT
+        // =============================================================
+
+        /// <summary>Đặt điểm hồi sinh mới (giữ nguyên tiến độ nhiệm vụ đã hoàn thành).</summary>
+        public void SetCheckpoint(Vector3 worldPos)
+        {
+            _checkpoint = worldPos;
+            _hasCheckpoint = true;
+        }
+
+        public bool IsObjectiveComplete(string id)
+        {
+            Objective o = FindObjective(id);
+            return o != null && o.Completed;
+        }
+
+        /// <summary>Nhiệm vụ hiện tại = mục chưa hoàn thành đầu tiên.</summary>
+        public string CurrentObjectiveText
+        {
+            get
+            {
+                foreach (Objective o in _objectives)
+                {
+                    if (!o.Completed)
+                    {
+                        return o.Text;
+                    }
+                }
+
+                return "Tất cả nhiệm vụ đã xong";
+            }
+        }
+
+        /// <summary>Id nhiệm vụ hiện tại (mục chưa hoàn thành đầu tiên) — cho hệ thống chỉ đường.</summary>
+        public string CurrentObjectiveId
+        {
+            get
+            {
+                foreach (Objective o in _objectives)
+                {
+                    if (!o.Completed)
+                    {
+                        return o.Id;
+                    }
+                }
+
+                return null;
+            }
+        }
+
+        public int CompletedCount
+        {
+            get
+            {
+                int n = 0;
+                foreach (Objective o in _objectives)
+                {
+                    if (o.Completed)
+                    {
+                        n++;
+                    }
+                }
+
+                return n;
+            }
+        }
+
+        public int TotalObjectives => _objectives.Count;
+
+        private Objective FindObjective(string id)
+        {
+            foreach (Objective o in _objectives)
+            {
+                if (o.Id == id)
+                {
+                    return o;
+                }
+            }
+
+            return null;
+        }
+
+        private bool AllObjectivesDone()
+        {
+            if (_objectives.Count == 0)
+            {
+                return false;
+            }
+
+            foreach (Objective o in _objectives)
+            {
+                if (!o.Completed)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // =============================================================
+        // PROMPT + GỢI Ý
+        // =============================================================
+
+        public void SetInteractionPrompt(string text)
+        {
+            InteractionPrompt = text;
+        }
+
+        public void ShowHint(string text, float duration = 4f)
+        {
+            HintText = text;
+            _hintTimer = duration;
+        }
+
+        // =============================================================
+        // PHÁT HIỆN (tổng hợp từ lính gác)
+        // =============================================================
+
+        public void RegisterGuard(KD_Guard guard)
+        {
+            if (!_guards.Contains(guard))
+            {
+                _guards.Add(guard);
+            }
+        }
+
+        public void UnregisterGuard(KD_Guard guard)
+        {
+            _guards.Remove(guard);
+        }
+
+        private void UpdateDetection()
+        {
+            float max = 0f;
+            bool anyAlert = false;
+
+            for (int i = _guards.Count - 1; i >= 0; i--)
+            {
+                if (_guards[i] == null)
+                {
+                    _guards.RemoveAt(i);
+                    continue;
+                }
+
+                max = Mathf.Max(max, _guards[i].DetectionMeter);
+                if (_guards[i].State == AlertState.Alert)
+                {
+                    anyAlert = true;
+                }
+            }
+
+            DetectionMeter = max;
+
+            if (anyAlert || max >= 0.999f)
+            {
+                Detection = DetectionState.Detected;
+            }
+            else if (max > 0.15f)
+            {
+                Detection = DetectionState.Suspicious;
+            }
+            else
+            {
+                Detection = DetectionState.Hidden;
+            }
+
+            // Bắn cue âm thanh đúng 1 lần khi ĐỔI trạng thái (nghi ngờ / phát hiện).
+            if (Detection != _prevDetection)
+            {
+                if (Detection == DetectionState.Suspicious && _prevDetection == DetectionState.Hidden)
+                {
+                    KD_AudioManager.Instance?.PlaySuspicion();
+                }
+                else if (Detection == DetectionState.Detected)
+                {
+                    KD_AudioManager.Instance?.PlayAlert();
+                }
+
+                _prevDetection = Detection;
+            }
+        }
+
+        private void UpdateCaught()
+        {
+            if (MissionComplete)
+            {
+                return;
+            }
+
+            if (Detection == DetectionState.Detected && _caughtTimer < 0f)
+            {
+                _caughtTimer = caughtRespawnDelay;
+                ShowHint("BỊ PHÁT HIỆN! Ẩn nấp lại...", caughtRespawnDelay + 1.5f);
+            }
+
+            if (_caughtTimer >= 0f)
+            {
+                _caughtTimer -= Time.deltaTime;
+                if (_caughtTimer <= 0f)
+                {
+                    _caughtTimer = -1f;
+                    RespawnPlayer();
+                }
+            }
+        }
+
+        private void RespawnPlayer()
+        {
+            if (Player != null)
+            {
+                Vector3 target = _hasCheckpoint
+                    ? _checkpoint
+                    : (Spawn != null ? Spawn.position : Player.position);
+
+                var cc = Player.GetComponent<CharacterController>();
+                if (cc != null)
+                {
+                    cc.enabled = false;
+                }
+
+                Player.position = target;
+
+                if (cc != null)
+                {
+                    cc.enabled = true;
+                }
+            }
+
+            foreach (KD_Guard g in _guards)
+            {
+                if (g != null)
+                {
+                    g.ResetToPatrol();
+                }
+            }
+
+            // Reset theo dõi để cue phát hiện có thể kêu lại ở lần sau.
+            _prevDetection = DetectionState.Hidden;
+        }
+    }
+}

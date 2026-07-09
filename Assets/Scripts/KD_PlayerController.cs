@@ -1,0 +1,113 @@
+using UnityEngine;
+
+/// <summary>
+/// Điều khiển Kim Đồng: di chuyển theo hướng camera (WASD / phím mũi tên),
+/// trọng lực + bám đất bằng CharacterController, xoay mặt theo hướng đi.
+/// Chạy/đi bằng Left Shift. Đây là player prototype — có thể thay model sau.
+/// </summary>
+[RequireComponent(typeof(CharacterController))]
+public class KD_PlayerController : MonoBehaviour
+{
+    [Header("Tốc độ")]
+    [SerializeField] private float walkSpeed = 3.2f;
+    [SerializeField] private float runSpeed = 6.0f;
+    [SerializeField] private float turnSmooth = 0.12f;
+
+    [Header("Vật lý")]
+    [SerializeField] private float gravity = -18f;
+    [SerializeField] private float stickToGround = -2f;
+
+    [Header("Ẩn nấp (ngồi thấp)")]
+    [SerializeField] private float crouchSpeed = 1.15f;
+
+    [Header("Camera tham chiếu (tự tìm nếu trống)")]
+    [SerializeField] private Transform cameraRef;
+
+    [Header("Animation (tự tìm nếu trống)")]
+    [SerializeField] private Animator animator;
+
+    private CharacterController _cc;
+    private float _turnVel;
+    private float _vy;
+    private float _animSpeed;
+
+    /// <summary>Đang ngồi thấp (ẩn nấp) hay không.</summary>
+    public bool IsCrouching { get; private set; }
+
+    /// <summary>Đang chạy nhanh (Shift) hay không.</summary>
+    public bool IsRunning { get; private set; }
+
+    /// <summary>Đang di chuyển (có input WASD) hay không.</summary>
+    public bool IsMoving { get; private set; }
+
+    /// <summary>Tốc độ ngang hiện tại (m/s) — dùng cho hệ thống nghe của AI.</summary>
+    public float PlanarSpeed { get; private set; }
+
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private static readonly int CrouchHash = Animator.StringToHash("Crouch");
+
+    private void Awake()
+    {
+        _cc = GetComponent<CharacterController>();
+        if (cameraRef == null && Camera.main != null)
+        {
+            cameraRef = Camera.main.transform;
+        }
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
+    }
+
+    private void Update()
+    {
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+        Vector3 input = new Vector3(h, 0f, v);
+        bool crouching = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.C);
+        bool running = Input.GetKey(KeyCode.LeftShift) && !crouching;
+
+        float speed = crouching ? crouchSpeed : (running ? runSpeed : walkSpeed);
+
+        IsCrouching = crouching;
+        IsRunning = running && input.sqrMagnitude > 0.01f;
+        IsMoving = input.sqrMagnitude > 0.01f;
+        PlanarSpeed = IsMoving ? speed : 0f;
+
+        Vector3 move = Vector3.zero;
+        float moveMag = 0f;
+        if (input.sqrMagnitude > 0.01f)
+        {
+            // Hướng đi theo camera (chỉ lấy trục ngang).
+            float camYaw = cameraRef != null ? cameraRef.eulerAngles.y : 0f;
+            float targetAngle = Mathf.Atan2(input.x, input.z) * Mathf.Rad2Deg + camYaw;
+            float angle = Mathf.SmoothDampAngle(
+                transform.eulerAngles.y, targetAngle, ref _turnVel, turnSmooth);
+            transform.rotation = Quaternion.Euler(0f, angle, 0f);
+
+            Vector3 dir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            move = dir.normalized * speed;
+            moveMag = crouching ? 0.5f : (running ? 1f : 0.5f);
+        }
+
+        // Trọng lực + bám đất.
+        if (_cc.isGrounded && _vy < 0f)
+        {
+            _vy = stickToGround;
+        }
+
+        _vy += gravity * Time.deltaTime;
+        move.y = _vy;
+
+        _cc.Move(move * Time.deltaTime);
+
+        // Cập nhật animation.
+        if (animator != null)
+        {
+            _animSpeed = Mathf.MoveTowards(_animSpeed, moveMag, Time.deltaTime * 4f);
+            animator.SetFloat(SpeedHash, _animSpeed);
+            animator.SetBool(CrouchHash, crouching);
+        }
+    }
+}
