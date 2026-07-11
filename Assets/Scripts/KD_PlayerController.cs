@@ -102,12 +102,39 @@ public class KD_PlayerController : MonoBehaviour
 
         _cc.Move(move * Time.deltaTime);
 
+        // Bám Terrain sau Move — tránh đi trên không vì collider ẩn / skinWidth.
+        StickToTerrain();
+
         // Cập nhật animation.
         if (animator != null)
         {
             _animSpeed = Mathf.MoveTowards(_animSpeed, moveMag, Time.deltaTime * 4f);
             animator.SetFloat(SpeedHash, _animSpeed);
             animator.SetBool(CrouchHash, crouching);
+        }
+    }
+
+    private void StickToTerrain()
+    {
+        Terrain t = Terrain.activeTerrain;
+        if (t == null || _cc == null)
+        {
+            return;
+        }
+
+        float ground = t.SampleHeight(transform.position) + t.transform.position.y;
+        float bottom = transform.position.y + _cc.center.y - _cc.height * 0.5f;
+        float gap = bottom - ground;
+
+        // Chỉ kéo xuống khi đang nổi (không đẩy xuyên đất khi leo dốc).
+        if (gap > 0.02f && gap < 3f && _vy <= 0.1f)
+        {
+            Vector3 p = transform.position;
+            p.y -= gap - 0.01f;
+            _cc.enabled = false;
+            transform.position = p;
+            _cc.enabled = true;
+            _vy = stickToGround;
         }
     }
 }

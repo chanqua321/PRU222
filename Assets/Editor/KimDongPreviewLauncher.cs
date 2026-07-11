@@ -15,6 +15,8 @@ public static class KimDongPreviewLauncher
     private static readonly string TriggerPath =
         Path.Combine(Directory.GetParent(Application.dataPath)!.FullName, "Temp", "launch_preview.trigger");
 
+    private static bool _launchQueued;
+
     static KimDongPreviewLauncher()
     {
         EditorApplication.update += PollTrigger;
@@ -41,38 +43,52 @@ public static class KimDongPreviewLauncher
 
     private static void RequestAutoPlay()
     {
-        if (EditorApplication.isPlaying)
-        {
-            EditorApplication.isPlaying = false;
-            EditorApplication.playModeStateChanged += AfterStopThenPlay;
-            return;
-        }
-
-        StartPlaySequence();
-    }
-
-    private static void AfterStopThenPlay(PlayModeStateChange state)
-    {
-        if (state != PlayModeStateChange.EnteredEditMode)
+        if (_launchQueued)
         {
             return;
         }
 
-        EditorApplication.playModeStateChanged -= AfterStopThenPlay;
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            // Đã Play / đang vào Play — không toggle tắt.
+            Debug.Log("[KimDongPreview] Da o Play Mode — mo Game view de xem.");
+            return;
+        }
+
+        _launchQueued = true;
         StartPlaySequence();
     }
 
     private static void StartPlaySequence()
     {
-        PrepareView();
+        // Tránh OpenScene ngay trước Play (dễ gây InvalidOperation / thoát Play).
+        // Scene Level1_Realistic đã mở sẵn thì chỉ vào Play.
+        if (!EditorApplication.isPlayingOrWillChangePlaymode
+            && EditorSceneManager.GetActiveScene().path != ScenePath
+            && File.Exists(Path.Combine(Application.dataPath, "Scenes/Level1_Realistic.unity")))
+        {
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+        }
+
+        EnsureCameraListener();
+
         EditorApplication.delayCall += () =>
         {
-            if (!EditorApplication.isPlaying)
+            _launchQueued = false;
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
-                EditorApplication.isPlaying = true;
+                return;
             }
 
-            Debug.Log("[KimDongPreview] Play Mode ON — nhấn Stop khi xong.");
+            // Xoá cờ auto-test Zone A kẻo vào Play rồi bị ExitPlaymode ngay.
+            if (PlayerPrefs.GetInt("KD_ZoneA_AutoPlay", 0) == 1)
+            {
+                PlayerPrefs.DeleteKey("KD_ZoneA_AutoPlay");
+                PlayerPrefs.Save();
+            }
+
+            EditorApplication.isPlaying = true;
+            Debug.Log("[KimDongPreview] Play Mode ON — nhin Game view (Ctrl+2). Nhan Stop khi xong.");
         };
     }
 
@@ -83,21 +99,40 @@ public static class KimDongPreviewLauncher
 
     public static void PrepareView()
     {
-        if (EditorApplication.isPlaying)
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
         {
             return;
         }
 
-        if (File.Exists(Path.Combine(Application.dataPath, "Scenes/Level1_Realistic.unity")))
+        if (!File.Exists(Path.Combine(Application.dataPath, "Scenes/Level1_Realistic.unity")))
+        {
+            return;
+        }
+
+        if (EditorSceneManager.GetActiveScene().path != ScenePath)
         {
             EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
         }
 
-        GameObject camGo = GameObject.Find("OpenWorldCamera") ?? GameObject.Find("IsometricCamera");
-        if (camGo != null)
+        EnsureCameraListener();
+    }
+
+    private static void EnsureCameraListener()
+    {
+        GameObject camGo = GameObject.Find("OpenWorldCamera")
+            ?? GameObject.Find("IsometricCamera")
+            ?? Camera.main?.gameObject;
+        if (camGo == null)
         {
-            Selection.activeGameObject = camGo;
-            SceneView.lastActiveSceneView?.FrameSelected();
+            return;
         }
+
+        if (camGo.GetComponent<AudioListener>() == null)
+        {
+            camGo.AddComponent<AudioListener>();
+        }
+
+        Selection.activeGameObject = camGo;
+        SceneView.lastActiveSceneView?.FrameSelected();
     }
 }

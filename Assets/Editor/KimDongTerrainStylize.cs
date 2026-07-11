@@ -33,10 +33,14 @@ public static class KimDongTerrainStylize
     private const float Width = MapMaxX - MapMinX;  // 110
     private const float Depth = MapMaxZ - MapMinZ;  // 56
 
+    // Đường mòn quanh co (đồng bộ KimDongEnvCompose).
     private static readonly Vector2[] MainPath =
     {
-        new Vector2(4f, 0f), new Vector2(16f, 2f), new Vector2(30f, -2f), new Vector2(44f, -4f),
-        new Vector2(58f, 0f), new Vector2(74f, -2f), new Vector2(90f, 4f), new Vector2(104f, 0f),
+        new Vector2(6f, 1f), new Vector2(10f, -1.5f), new Vector2(15f, 2.5f),
+        new Vector2(22f, -1f), new Vector2(30f, 2f), new Vector2(38f, -3f),
+        new Vector2(46f, -1f), new Vector2(54f, 2f), new Vector2(62f, -2f),
+        new Vector2(72f, 1f), new Vector2(82f, -2f), new Vector2(92f, 3f),
+        new Vector2(104f, 0f),
     };
 
     // Bảng màu ấm-trầm (không rực).

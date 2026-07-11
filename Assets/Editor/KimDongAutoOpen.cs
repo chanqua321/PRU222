@@ -8,8 +8,10 @@ using UnityEngine;
 [InitializeOnLoad]
 public static class KimDongAutoOpen
 {
-    private const string ScenePath = "Assets/Scenes/Level1_Tutorial.unity";
-    private const string EnvironmentRoot = "--- LEVEL 1 ENVIRONMENT ---";
+    private const string ScenePath = "Assets/Scenes/Level1_Realistic.unity";
+    private const string EnvironmentRoot = "=== MAP CHAN THAT (DOC) ===";
+    private const string FallbackScenePath = "Assets/Scenes/Level1_Tutorial.unity";
+    private const string FallbackEnvironmentRoot = "--- LEVEL 1 ENVIRONMENT ---";
 
     static KimDongAutoOpen()
     {
@@ -22,6 +24,14 @@ public static class KimDongAutoOpen
         {
             return;
         }
+
+        // Chỉ auto-open 1 lần mỗi phiên Editor — tránh giành scene khi Play / MapUpgrade.
+        if (SessionState.GetBool("KimDong_AutoOpenDone", false))
+        {
+            return;
+        }
+
+        SessionState.SetBool("KimDong_AutoOpenDone", true);
 
         KimDongUrpSetup.FixPurpleGround();
         if (AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Ground_Dat.mat") == null)
@@ -40,22 +50,25 @@ public static class KimDongAutoOpen
             return;
         }
 
-        if (!System.IO.File.Exists(ScenePath))
+        string scenePath = System.IO.File.Exists(ScenePath) ? ScenePath : FallbackScenePath;
+        string envRoot = scenePath == ScenePath ? EnvironmentRoot : FallbackEnvironmentRoot;
+
+        if (!System.IO.File.Exists(scenePath))
         {
             Debug.LogWarning("[KimDongAutoOpen] Scene not found. Run Setup A-Z first.");
             return;
         }
 
-        if (EditorSceneManager.GetActiveScene().path != ScenePath)
+        if (EditorSceneManager.GetActiveScene().path != scenePath)
         {
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
         }
 
-        GameObject env = GameObject.Find(EnvironmentRoot);
-        if (env == null)
+        GameObject env = GameObject.Find(envRoot);
+        if (env == null && scenePath == FallbackScenePath)
         {
             KimDongBootstrap.RestoreFlatLevel1Map();
-            env = GameObject.Find(EnvironmentRoot);
+            env = GameObject.Find(envRoot);
         }
 
         if (env != null)
@@ -73,6 +86,6 @@ public static class KimDongAutoOpen
             sceneView.Repaint();
         }
 
-        Debug.Log("[KimDongAutoOpen] Level 1 flat map opened and framed in Scene View.");
+        Debug.Log($"[KimDongAutoOpen] Opened {scenePath}");
     }
 }

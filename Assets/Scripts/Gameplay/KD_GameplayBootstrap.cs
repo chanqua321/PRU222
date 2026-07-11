@@ -59,11 +59,16 @@ namespace KimDong.Gameplay
             {
                 gm.SetCheckpoint(player.transform.position);
             }
-            SetupFirstPersonCamera(player);
-            gm.ShowHint("Nhiệm vụ: Nhặt thư mật rồi men theo đường mòn tới bìa rừng.", 5f);
+            SetupPlaytestCamera(player);
+            EnsureSingleAudioListener();
+            gm.ShowHint("Làng Nà Mạ — nhận thư từ cán bộ, rồi men đường mòn vào rừng tới bìa rừng.", 5.5f);
         }
 
-        private static void SetupFirstPersonCamera(GameObject player)
+        /// <summary>
+        /// Playtest đơn giản: camera third-person, THẤY nhân vật, chuột xoay nhìn
+        /// (khóa chuột tự động; Esc mở/khóa; click Game view để khóa lại).
+        /// </summary>
+        private static void SetupPlaytestCamera(GameObject player)
         {
             GameObject camGo = GameObject.Find("OpenWorldCamera") ??
                                (Camera.main != null ? Camera.main.gameObject : null);
@@ -72,24 +77,25 @@ namespace KimDong.Gameplay
                 return;
             }
 
-            // Tắt camera third-person, bật camera góc nhìn thứ nhất.
-            var follow = camGo.GetComponent<KD_CameraFollow>();
-            if (follow != null)
-            {
-                follow.enabled = false;
-            }
-
+            // Tắt FP (ẩn thân) — playtest cần nhìn thấy nhân vật.
             var fp = camGo.GetComponent<KD_FirstPersonCamera>();
-            if (fp == null)
+            if (fp != null)
             {
-                fp = camGo.AddComponent<KD_FirstPersonCamera>();
+                fp.enabled = false;
             }
 
+            var follow = camGo.GetComponent<KD_CameraFollow>();
+            if (follow == null)
+            {
+                follow = camGo.AddComponent<KD_CameraFollow>();
+            }
+
+            follow.enabled = true;
             if (player != null)
             {
-                fp.SetTarget(player.transform);
+                follow.SetTarget(player.transform);
 
-                // Ẩn thân người trong FP (khỏi thấy trong đầu) nhưng GIỮ bóng đổ -> vẫn thật.
+                // Hiện lại mesh nhân vật nếu từng bị ẩn vì FP.
                 foreach (var r in player.GetComponentsInChildren<Renderer>(true))
                 {
                     if (r is SpriteRenderer)
@@ -97,14 +103,52 @@ namespace KimDong.Gameplay
                         continue;
                     }
 
-                    r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.ShadowsOnly;
+                    r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+                    r.enabled = true;
+                }
+            }
+
+            if (camGo.GetComponent<AudioListener>() == null)
+            {
+                camGo.AddComponent<AudioListener>();
+            }
+
+            var cam = camGo.GetComponent<Camera>();
+            if (cam != null)
+            {
+                cam.tag = "MainCamera";
+            }
+        }
+
+        private static void EnsureSingleAudioListener()
+        {
+            var listeners = Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None);
+            AudioListener keep = null;
+            if (Camera.main != null)
+            {
+                keep = Camera.main.GetComponent<AudioListener>();
+            }
+
+            if (keep == null && listeners.Length > 0)
+            {
+                keep = listeners[0];
+            }
+
+            foreach (var al in listeners)
+            {
+                if (al != keep)
+                {
+                    Object.Destroy(al);
                 }
             }
         }
 
+        // Giữ API cũ nếu chỗ khác gọi — chuyển sang playtest TP.
+        private static void SetupFirstPersonCamera(GameObject player) => SetupPlaytestCamera(player);
+
         private static void RegisterObjectives(KD_GameManager gm)
         {
-            gm.RegisterObjective("collect_letter", "Nhặt thư mật trong làng Nà Mạ");
+            gm.RegisterObjective("collect_letter", "Nhận thư mật từ cán bộ giao liên");
             gm.RegisterObjective("learn_hide", "Nấp vào bụi rậm để ẩn mình");
             gm.RegisterObjective("learn_disguise", "Cải trang thành người chăn trâu");
             gm.RegisterObjective("remove_scent", "Lội qua suối để xóa mùi");

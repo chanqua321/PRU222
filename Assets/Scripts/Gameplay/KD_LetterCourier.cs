@@ -3,51 +3,56 @@ using UnityEngine;
 namespace KimDong.Gameplay
 {
     /// <summary>
-    /// Cán bộ giao liên: đứng chờ, thấy Kim Đồng lại gần thì ĐI TỚI trao thư mật tận tay.
-    /// Khi tới nơi -> hiện prompt [E] Nhận thư. Nhận xong -> hoàn thành nhiệm vụ, cán bộ
-    /// gật đầu rồi quay về. Dùng lại IInteractable + KD_Interactor sẵn có.
+    /// Cán bộ: đi tới ĐIỂM HẸN cố định → đứng im chờ → bấm E nhận thư → quay lưng đi biến mất.
+    /// Không đuổi theo người chơi.
     /// </summary>
     [DisallowMultipleComponent]
     public class KD_LetterCourier : MonoBehaviour, IInteractable
     {
-        private enum Phase { Waiting, Approaching, Arrived, Delivered, Leaving }
+        private enum Phase { IntroDelay, WalkingToPoint, Waiting, Leaving, Done }
 
-        [SerializeField] private float activateRange = 12f;
-        [SerializeField] private float arriveDistance = 1.8f;
-        [SerializeField] private float walkSpeed = 2.6f;
+        [SerializeField] private float introDelay = 0.6f;
+        [SerializeField] private float arriveDistance = 0.45f;
+        [SerializeField] private float walkSpeed = 2.8f;
         [SerializeField] private float turnSpeed = 360f;
         [SerializeField] private string completeObjectiveId = "collect_letter";
-
         [SerializeField] private GameObject letterObject;
 
-        [Header("Rời đi sau khi trao thư")]
-        [SerializeField] private float departDistance = 16f; // đi xa bằng này rồi biến mất
-        [SerializeField] private float fadeDuration = 0.7f;
+        [Header("Điểm đứng chờ (world) — trống = dùng vị trí lúc Start")]
+        [SerializeField] private Vector3 waitPoint;
+        [SerializeField] private bool hasWaitPoint;
+
+        [Header("Rời đi sau E")]
+        [SerializeField] private float departDistance = 14f;
+        [SerializeField] private float fadeDuration = 0.65f;
 
         private Transform _player;
-        private Vector3 _home;
-        private Phase _phase = Phase.Waiting;
+        private Phase _phase = Phase.IntroDelay;
         private Animator _anim;
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
+        private float _phaseTimer;
         private Vector3 _departTarget;
         private Vector3 _departStart;
         private bool _fading;
         private float _fadeT;
         private Vector3 _baseScale;
+        private bool _hintShown;
 
-        public void Configure(GameObject letter)
+        public void Configure(GameObject letter) => letterObject = letter;
+
+        public void SetWaitPoint(Vector3 worldPoint)
         {
-            letterObject = letter;
+            waitPoint = worldPoint;
+            hasWaitPoint = true;
         }
 
         public string Prompt => "Nhận thư mật";
-        public bool CanInteract => _phase == Phase.Arrived;
+        public bool CanInteract => _phase == Phase.Waiting;
         public Vector3 Position => transform.position;
 
         private void Start()
         {
-            _home = transform.position;
             _baseScale = transform.localScale;
             _anim = GetComponentInChildren<Animator>();
             var go = GameObject.FindWithTag("Player");
@@ -55,6 +60,16 @@ namespace KimDong.Gameplay
             {
                 _player = go.transform;
             }
+
+            if (!hasWaitPoint)
+            {
+                waitPoint = transform.position;
+                hasWaitPoint = true;
+            }
+
+            waitPoint.y = GroundY(waitPoint.x, waitPoint.z);
+            _phase = Phase.IntroDelay;
+            _phaseTimer = 0f;
         }
 
         private void SetWalking(bool walking)
@@ -69,57 +84,63 @@ namespace KimDong.Gameplay
         {
             if (_player == null)
             {
-                return;
+                var go = GameObject.FindWithTag("Player");
+                if (go != null)
+                {
+                    _player = go.transform;
+                }
             }
-
-            float dist = Planar(transform.position, _player.position);
 
             switch (_phase)
             {
+                case Phase.IntroDelay:
+                    _phaseTimer += Time.deltaTime;
+                    if (_phaseTimer >= introDelay)
+                    {
+                        _phase = Phase.WalkingToPoint;
+                        if (!_hintShown)
+                        {
+                            _hintShown = true;
+                            KD_GameManager.Instance?.ShowHint(
+                                "Cán bộ giao liên đang tới điểm hẹn...", 3f);
+                        }
+                    }
+
+                    break;
+
+                case Phase.WalkingToPoint:
+                    MoveTowards(waitPoint, walkSpeed);
+                    if (Planar(transform.position, waitPoint) <= arriveDistance)
+                    {
+                        Vector3 p = waitPoint;
+                        p.y = GroundY(p.x, p.z);
+                        transform.position = p;
+                        _phase = Phase.Waiting;
+                        SetWalking(false);
+                        KD_GameManager.Instance?.ShowHint("Nhấn [E] để nhận thư mật", 4f);
+                    }
+
+                    break;
+
                 case Phase.Waiting:
-                    FaceTowards(_player.position);
-                    if (dist < activateRange)
+                    // Đứng im tại điểm hẹn — chỉ xoay mặt nhìn người chơi, KHÔNG đi thêm.
+                    SetWalking(false);
+                    if (_player != null)
                     {
-                        _phase = Phase.Approaching;
-                        KD_GameManager.Instance?.ShowHint("Một cán bộ giao liên đang tới trao thư mật...", 3.5f);
-                    }
-
-                    break;
-
-                case Phase.Approaching:
-                    if (dist <= arriveDistance)
-                    {
-                        _phase = Phase.Arrived;
-                    }
-                    else
-                    {
-                        MoveTowards(_player.position, walkSpeed);
-                    }
-
-                    FaceTowards(_player.position);
-                    break;
-
-                case Phase.Arrived:
-                    FaceTowards(_player.position);
-                    if (dist > arriveDistance * 2.4f)
-                    {
-                        _phase = Phase.Approaching; // người chơi bỏ đi -> đuổi theo tiếp
+                        FaceTowards(_player.position);
                     }
 
                     break;
 
                 case Phase.Leaving:
-                    // Quay lưng lại, đi xa dần rồi biến mất (mờ dần cho mượt).
-                    if (_fading)
+                    if (!_fading)
                     {
-                        break;
-                    }
-
-                    MoveTowards(_departTarget, walkSpeed);
-                    if (Planar(transform.position, _departStart) >= departDistance - 0.5f ||
-                        Planar(transform.position, _departTarget) <= 0.6f)
-                    {
-                        _fading = true;
+                        MoveTowards(_departTarget, walkSpeed);
+                        if (Planar(transform.position, _departStart) >= departDistance - 0.5f ||
+                            Planar(transform.position, _departTarget) <= 0.6f)
+                        {
+                            _fading = true;
+                        }
                     }
 
                     break;
@@ -132,24 +153,29 @@ namespace KimDong.Gameplay
                 transform.localScale = _baseScale * (1f - k);
                 if (k >= 1f)
                 {
-                    _phase = Phase.Delivered;
+                    _phase = Phase.Done;
                     gameObject.SetActive(false);
                 }
             }
 
-            SetWalking(_phase == Phase.Approaching || (_phase == Phase.Leaving && !_fading));
+            SetWalking(_phase == Phase.WalkingToPoint || (_phase == Phase.Leaving && !_fading));
         }
 
         public void Interact(GameObject player)
         {
-            if (_phase != Phase.Arrived)
+            if (_phase != Phase.Waiting)
             {
                 return;
             }
 
             _phase = Phase.Leaving;
 
-            // Hướng rời đi = quay LƯNG lại người chơi (đi ra xa dần).
+            foreach (var col in GetComponentsInChildren<Collider>())
+            {
+                col.enabled = false;
+            }
+
+            // Quay lưng lại người chơi rồi đi xa.
             Vector3 away = transform.position - player.transform.position;
             away.y = 0f;
             if (away.sqrMagnitude < 0.01f)
@@ -158,6 +184,7 @@ namespace KimDong.Gameplay
             }
 
             away.Normalize();
+            transform.rotation = Quaternion.LookRotation(away);
             _departStart = transform.position;
             _departTarget = transform.position + away * departDistance;
 

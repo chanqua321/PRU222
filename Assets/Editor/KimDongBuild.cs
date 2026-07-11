@@ -7,12 +7,55 @@ using UnityEngine;
 /// Build bản Windows standalone (.exe) của Level1_Realistic để chạy ngoài Editor (mượt hơn).
 /// Batch: -executeMethod KimDongBuild.BuildWindows
 /// Menu: Kim Đồng / ⬇ Build EXE (Windows64)
+/// Trigger: Temp/build_windows.trigger
 /// </summary>
 public static class KimDongBuild
 {
     private const string ScenePath = "Assets/Scenes/Level1_Realistic.unity";
     private const string OutDir = "Build/Windows";
     private const string ExeName = "KimDong.exe";
+
+    private static readonly string TriggerPath =
+        Path.Combine(Directory.GetParent(Application.dataPath)!.FullName, "Temp", "build_windows.trigger");
+
+    private static bool _watching;
+
+    [InitializeOnLoadMethod]
+    private static void WatchTrigger()
+    {
+        if (_watching)
+        {
+            return;
+        }
+
+        _watching = true;
+        EditorApplication.update += PollTrigger;
+    }
+
+    private static void PollTrigger()
+    {
+        if (!File.Exists(TriggerPath))
+        {
+            return;
+        }
+
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            EditorApplication.isPlaying = false;
+            return;
+        }
+
+        try
+        {
+            File.Delete(TriggerPath);
+        }
+        catch
+        {
+            return;
+        }
+
+        EditorApplication.delayCall += BuildWindows;
+    }
 
     [MenuItem("Kim Đồng/⬇ Build EXE (Windows64)", priority = 10)]
     public static void BuildWindowsFromMenu()
@@ -87,6 +130,29 @@ public static class KimDongBuild
     public static void StylizeTerrainAndBuild()
     {
         KimDongTerrainStylize.Run();
+        BuildWindows();
+    }
+
+    /// <summary>
+    /// AAA env compose trên Terrain hiện có rồi build — không MapComplete, không đụng gameplay.
+    /// Batch: -executeMethod KimDongBuild.EnvComposeAndBuild
+    /// </summary>
+    public static void EnvComposeAndBuild()
+    {
+        KimDongEnvCompose.Run();
+        BuildWindows();
+    }
+
+    /// <summary>
+    /// Đồng bộ model từ D:\Model (MapComplete + Player FromUser) rồi build EXE.
+    /// Batch: -executeMethod KimDongBuild.BuildWithUserModels
+    /// </summary>
+    public static void BuildWithUserModels()
+    {
+        KimDongMapComplete.Run();
+        KimDongPlaythroughSetup.Setup();
+        KimDongCourierSetup.Setup();
+        KimDongGuardSetup.Setup();
         BuildWindows();
     }
 

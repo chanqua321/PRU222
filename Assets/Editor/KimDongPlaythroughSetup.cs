@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
@@ -11,17 +12,84 @@ using UnityEngine.SceneManagement;
 ///  - Beacon waypoint tại các mốc tutorial + điểm rút (EXTRACTION) có trigger thắng màn
 /// Menu: Kim Đồng / ▶▶ Dựng Chơi Thử (Player + Camera)
 /// Batch: -executeMethod KimDongPlaythroughSetup.Setup
+/// Trigger: Temp/fix_player_courier.trigger
 /// </summary>
 public static class KimDongPlaythroughSetup
 {
     private const string ScenePath = "Assets/Scenes/Level1_Realistic.unity";
     private const string PlayerName = "Player_KimDong";
     private const string RigRootName = "=== PLAYTHROUGH RIG ===";
-    private const string CharFolder = "Assets/Models/Characters/KimDong";
+    private const string CharFolder = "Assets/Models/Characters/FromUser/KimDong";
+    private const string CharFolderLegacy = "Assets/Models/Characters/KimDong";
     private const string ControllerPath = "Assets/Settings/KimDong_Locomotion.controller";
     private const string AvatarPath = "Assets/Settings/KimDong_Avatar.asset";
-    private const float ModelRawHeight = 2.02f;
-    private const float TargetHeight = 1.7f;
+    // Kim Đồng là thiếu niên — thấp hơn cán bộ (~1.78m).
+    private const float TargetHeight = 1.42f;
+
+    private static readonly string FixTriggerPath =
+        Path.Combine(Directory.GetParent(Application.dataPath)!.FullName, "Temp", "fix_player_courier.trigger");
+
+    private static bool _watching;
+
+    [InitializeOnLoadMethod]
+    private static void WatchFixTrigger()
+    {
+        if (_watching)
+        {
+            return;
+        }
+
+        _watching = true;
+        EditorApplication.update += PollFixTrigger;
+    }
+
+    private static void PollFixTrigger()
+    {
+        if (!File.Exists(FixTriggerPath))
+        {
+            return;
+        }
+
+        if (!KimDongEditorSceneGuard.IsEditMode())
+        {
+            EditorApplication.isPlaying = false;
+            return;
+        }
+
+        try
+        {
+            File.Delete(FixTriggerPath);
+        }
+        catch
+        {
+            return;
+        }
+
+        EditorApplication.delayCall += FixPlayerAndCourier;
+    }
+
+    /// <summary>
+    /// Sửa idle/chân player + dựng lại cán bộ đưa thư + gỡ lá thư map to.
+    /// Batch: -executeMethod KimDongPlaythroughSetup.FixPlayerAndCourier
+    /// </summary>
+    public static void FixPlayerAndCourier()
+    {
+        KimDongMapComplete.Run();
+        Setup();
+        KimDongCourierSetup.Setup();
+        Debug.Log("<color=#7CFC00>[Playthrough] FixPlayerAndCourier DONE — idle đứng + cán bộ đưa thư.</color>");
+    }
+
+    // Pack từ D:\Model\Model KIMDONG.zip
+    // Mesh gốc lấy từ Walking (đứng bình thường). KHÔNG dùng Bar_Hang_Idle — pose treo xà
+    // khiến nhân vật giơ tay + chân lơ lửng khi đứng im.
+    private const string ModelGlb = "Meshy_AI_Nung_Ethnic_Attire_biped_Animation_Walking_withSkin.glb";
+    private const string WalkGlb = "Meshy_AI_Nung_Ethnic_Attire_biped_Animation_Walking_withSkin.glb";
+    private const string RunGlb = "Meshy_AI_Nung_Ethnic_Attire_biped_Animation_Running_withSkin.glb";
+    private const string CrouchGlb = "Meshy_AI_Nung_Ethnic_Attire_biped_Animation_Cautious_Crouch_Walk_Forward_inplace_withSkin.glb";
+    // Idle đứng: CÙNG pack FromUser (Walking đóng băng frame đầu) — tránh lệch rig
+    // khi trộn KimDong_Idle.glb legacy → A-pose + chân lơ lửng.
+    private const string IdleGlbLegacy = "KimDong_Idle.glb";
 
     [MenuItem("Kim Đồng/▶▶ Dựng Chơi Thử (Player + Camera)", priority = 2)]
     public static void SetupFromMenu()
@@ -85,17 +153,20 @@ public static class KimDongPlaythroughSetup
     {
         var player = new GameObject(PlayerName);
         player.transform.SetParent(parent, true);
-        player.transform.position = spawn + Vector3.up * 0.1f;
+        // Đáy CharacterController = spawn.y (mặt đất) — không cộng thêm để tránh nổi.
+        player.transform.position = spawn;
         player.tag = "Player";
 
         var cc = player.AddComponent<CharacterController>();
-        cc.height = 1.7f;
-        cc.radius = 0.35f;
-        cc.center = new Vector3(0f, 0.85f, 0f); // = height/2 -> đáy capsule = chân (y=0)
+        cc.height = TargetHeight;
+        cc.radius = 0.28f;
+        cc.center = new Vector3(0f, TargetHeight * 0.5f, 0f);
+        cc.skinWidth = 0.04f;
         cc.slopeLimit = 55f;
-        cc.stepOffset = 0.4f;
+        cc.stepOffset = 0.35f;
 
         player.AddComponent<KD_PlayerController>();
+        player.AddComponent<KimDong.Gameplay.KD_AlignModelFeet>();
 
         if (!BuildKimDongVisual(player.transform))
         {
@@ -105,32 +176,30 @@ public static class KimDongPlaythroughSetup
         return player;
     }
 
-    // Thay capsule bằng model Kim Đồng thật (skinned) + Animator (Idle/Walk/Run/Crouch).
+    // Thay capsule bằng model Kim Đồng THẬT từ D:\Model (FromUser) + Animator.
     private static bool BuildKimDongVisual(Transform player)
     {
-        var idle = AssetDatabase.LoadAssetAtPath<GameObject>($"{CharFolder}/KimDong_Idle.glb");
-        if (idle == null)
+        string modelPath = ResolveCharGlb(ModelGlb, "KimDong_Walk.glb");
+        var src = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+        if (src == null)
         {
-            Debug.LogWarning("[Playthrough] Không thấy KimDong_Idle.glb — dùng capsule tạm.");
+            Debug.LogWarning("[Playthrough] Không thấy model Kim Đồng từ D:\\Model — dùng capsule tạm.");
             return false;
         }
 
-        var model = (GameObject)PrefabUtility.InstantiatePrefab(idle);
-        model.name = "Model_KimDong";
+        var model = (GameObject)PrefabUtility.InstantiatePrefab(src);
+        model.name = "Model_KimDong_FromUser";
         model.transform.SetParent(player, false);
         model.transform.localPosition = Vector3.zero;
         model.transform.localRotation = Quaternion.identity;
-        model.transform.localScale = Vector3.one * (TargetHeight / ModelRawHeight);
+        model.transform.localScale = Vector3.one;
 
-        // Canh chân model đúng gốc player để không lơ lửng / lún (world-space).
-        var smr = model.GetComponentInChildren<SkinnedMeshRenderer>();
-        if (smr != null)
-        {
-            float worldFoot = smr.bounds.min.y;
-            Vector3 wp = model.transform.position;
-            wp.y += player.position.y - worldFoot;
-            model.transform.position = wp;
-        }
+        // Scale theo chiều cao mesh thật (không hardcode ModelRawHeight — tránh lệch chân).
+        Bounds mb = CalcRendererBounds(model);
+        float rawH = Mathf.Max(0.05f, mb.size.y);
+        model.transform.localScale = Vector3.one * (TargetHeight / rawH);
+
+        SnapModelFeetToPlayer(model, player);
 
         // Clip là Generic (không avatar) -> tự dựng Generic Avatar từ bone gốc "Armature".
         Avatar av = AvatarBuilder.BuildGenericAvatar(model, "Armature");
@@ -152,16 +221,95 @@ public static class KimDongPlaythroughSetup
         animator.applyRootMotion = false;
         animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         animator.runtimeAnimatorController = BuildLocomotionController();
+
+        // Sau khi gắn controller, pose idle đổi bounds — snap chân lần nữa.
+        SnapModelFeetToPlayer(model, player);
+
+        // Ép mesh xuống thêm (Meshy walk thường có chân cao hơn pivot).
+        model.transform.localPosition += Vector3.down * 0.12f;
+
+        Debug.Log("[Playthrough] Player dùng model từ D:\\Model → " + modelPath);
         return true;
+    }
+
+    private static void SnapModelFeetToPlayer(GameObject model, Transform player)
+    {
+        Bounds b = CalcRendererBounds(model);
+        Vector3 wp = model.transform.position;
+        wp.y += player.position.y - b.min.y;
+        model.transform.position = wp;
+    }
+
+    private static Bounds CalcRendererBounds(GameObject go)
+    {
+        var rs = go.GetComponentsInChildren<Renderer>();
+        if (rs.Length == 0)
+        {
+            return new Bounds(go.transform.position, Vector3.one);
+        }
+
+        Bounds b = rs[0].bounds;
+        for (int i = 1; i < rs.Length; i++)
+        {
+            b.Encapsulate(rs[i].bounds);
+        }
+
+        return b;
+    }
+
+    private static string ResolveCharGlb(string fromUserFile, string legacyFile)
+    {
+        string p1 = $"{CharFolder}/{fromUserFile}";
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(p1) != null)
+        {
+            return p1;
+        }
+
+        string p2 = $"{CharFolderLegacy}/{legacyFile}";
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(p2) != null)
+        {
+            return p2;
+        }
+
+        return p1;
     }
 
     private static AnimationClip LoadClip(string file)
     {
-        foreach (Object o in AssetDatabase.LoadAllAssetsAtPath($"{CharFolder}/{file}.glb"))
+        // Ưu tiên pack FromUser (D:\Model), fallback tên cũ.
+        string[] paths =
         {
-            if (o is AnimationClip c)
+            $"{CharFolder}/{file}",
+            $"{CharFolderLegacy}/{file}.glb",
+            $"{CharFolderLegacy}/{file}",
+        };
+
+        // Map tên ngắn -> file. Idle: cùng pack Walking (đóng băng ở controller).
+        if (file == "KimDong_Idle" || file == "Idle")
+        {
+            paths = new[] { $"{CharFolder}/{WalkGlb}", $"{CharFolderLegacy}/{IdleGlbLegacy}" };
+        }
+        else if (file == "KimDong_Walk" || file == "Walk")
+        {
+            paths = new[] { $"{CharFolder}/{WalkGlb}", $"{CharFolderLegacy}/KimDong_Walk.glb" };
+        }
+        else if (file == "KimDong_Run" || file == "Run")
+        {
+            paths = new[] { $"{CharFolder}/{RunGlb}", $"{CharFolderLegacy}/KimDong_Run.glb" };
+        }
+        else if (file == "KimDong_CrouchWalk" || file == "Crouch")
+        {
+            paths = new[] { $"{CharFolder}/{CrouchGlb}", $"{CharFolderLegacy}/KimDong_CrouchWalk.glb" };
+        }
+
+        foreach (string path in paths)
+        {
+            foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(path))
             {
-                return c;
+                if (o is AnimationClip c && !c.name.StartsWith("__preview__"))
+                {
+                    return c;
+                }
             }
         }
 
@@ -170,10 +318,11 @@ public static class KimDongPlaythroughSetup
 
     private static RuntimeAnimatorController BuildLocomotionController()
     {
-        AnimationClip idle = LoadClip("KimDong_Idle");
+        // Idle = clip Walking cùng rig, phát tốc độ 0 (đóng băng frame đứng).
         AnimationClip walk = LoadClip("KimDong_Walk");
         AnimationClip run = LoadClip("KimDong_Run");
         AnimationClip crouch = LoadClip("KimDong_CrouchWalk");
+        AnimationClip idle = walk;
 
         if (AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath) != null)
         {
@@ -186,19 +335,19 @@ public static class KimDongPlaythroughSetup
 
         AnimatorStateMachine sm = ctrl.layers[0].stateMachine;
 
+        AnimatorState idleState = sm.AddState("Idle");
+        idleState.motion = idle;
+        idleState.speed = 0f; // đứng im, không A-pose
+        sm.defaultState = idleState;
+
         BlendTree tree;
         AnimatorState loco = ctrl.CreateBlendTreeInController("Locomotion", out tree);
         tree.blendType = BlendTreeType.Simple1D;
         tree.blendParameter = "Speed";
         tree.useAutomaticThresholds = false;
-        if (idle != null)
-        {
-            tree.AddChild(idle, 0f);
-        }
-
         if (walk != null)
         {
-            tree.AddChild(walk, 0.5f);
+            tree.AddChild(walk, 0.35f);
         }
 
         if (run != null)
@@ -208,17 +357,38 @@ public static class KimDongPlaythroughSetup
 
         AnimatorState crouchState = sm.AddState("CrouchWalk");
         crouchState.motion = crouch;
-        sm.defaultState = loco;
+
+        AnimatorStateTransition idleToLoco = idleState.AddTransition(loco);
+        idleToLoco.AddCondition(AnimatorConditionMode.Greater, 0.08f, "Speed");
+        idleToLoco.hasExitTime = false;
+        idleToLoco.duration = 0.12f;
+
+        AnimatorStateTransition locoToIdle = loco.AddTransition(idleState);
+        locoToIdle.AddCondition(AnimatorConditionMode.Less, 0.08f, "Speed");
+        locoToIdle.hasExitTime = false;
+        locoToIdle.duration = 0.12f;
 
         AnimatorStateTransition toCrouch = loco.AddTransition(crouchState);
         toCrouch.AddCondition(AnimatorConditionMode.If, 0f, "Crouch");
         toCrouch.hasExitTime = false;
         toCrouch.duration = 0.12f;
 
+        AnimatorStateTransition idleToCrouch = idleState.AddTransition(crouchState);
+        idleToCrouch.AddCondition(AnimatorConditionMode.If, 0f, "Crouch");
+        idleToCrouch.hasExitTime = false;
+        idleToCrouch.duration = 0.12f;
+
         AnimatorStateTransition toLoco = crouchState.AddTransition(loco);
         toLoco.AddCondition(AnimatorConditionMode.IfNot, 0f, "Crouch");
+        toLoco.AddCondition(AnimatorConditionMode.Greater, 0.08f, "Speed");
         toLoco.hasExitTime = false;
         toLoco.duration = 0.12f;
+
+        AnimatorStateTransition crouchToIdle = crouchState.AddTransition(idleState);
+        crouchToIdle.AddCondition(AnimatorConditionMode.IfNot, 0f, "Crouch");
+        crouchToIdle.AddCondition(AnimatorConditionMode.Less, 0.08f, "Speed");
+        crouchToIdle.hasExitTime = false;
+        crouchToIdle.duration = 0.12f;
 
         AssetDatabase.SaveAssets();
         return ctrl;
@@ -283,7 +453,8 @@ public static class KimDongPlaythroughSetup
     {
         string[] tut =
         {
-            "QUEST_NhatThuMat", "TUT_NupBui", "TUT_NguyTrangTrau",
+            // Không gắn beacon QUEST thư — Cán bộ đưa thư; tránh cuộn thư bay trên nhà.
+            "TUT_NupBui", "TUT_NguyTrangTrau",
             "TUT_LoiSuoiXoaMui", "DANGER_TramGac",
         };
 

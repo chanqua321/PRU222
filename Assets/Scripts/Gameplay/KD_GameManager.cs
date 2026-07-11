@@ -109,6 +109,11 @@ namespace KimDong.Gameplay
             o.Completed = true;
             Debug.Log($"<color=#7CFC00>[NHIỆM VỤ] Hoàn thành: {o.Text}</color>");
 
+            if (id == "collect_letter")
+            {
+                HideLetterWorldMarkers();
+            }
+
             // Checkpoint nhẹ sau mỗi mốc lớn: nhận thư, nấp bụi, cải trang, lội suối, trước trạm gác...
             if (Player != null)
             {
@@ -124,6 +129,47 @@ namespace KimDong.Gameplay
                     _successCuePlayed = true;
                     KD_AudioManager.Instance?.PlaySuccess();
                 }
+            }
+        }
+
+        /// <summary>Ẩn cuộn thư / beacon quest thư trên map sau khi đã nhận từ cán bộ.</summary>
+        public static void HideLetterWorldMarkers()
+        {
+            string[] names =
+            {
+                "WP_QUEST_NhatThuMat", "QUEST_NhatThuMat", "Scroll_Vietnam",
+                "Landmark_Scroll", "Village_Landmark", "Thu",
+            };
+            foreach (string n in names)
+            {
+                GameObject go = GameObject.Find(n);
+                if (go != null)
+                {
+                    go.SetActive(false);
+                }
+            }
+
+            foreach (var t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (t == null)
+                {
+                    continue;
+                }
+
+                string n = t.name;
+                if (n.IndexOf("Scroll", System.StringComparison.OrdinalIgnoreCase) < 0 &&
+                    n != "ThuMat")
+                {
+                    continue;
+                }
+
+                // Giữ thư trên tay cán bộ (sẽ tắt riêng khi Deliver).
+                if (t.GetComponentInParent<KD_LetterCourier>() != null)
+                {
+                    continue;
+                }
+
+                t.gameObject.SetActive(false);
             }
         }
 

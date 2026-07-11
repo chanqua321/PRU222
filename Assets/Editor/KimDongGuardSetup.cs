@@ -15,8 +15,10 @@ public static class KimDongGuardSetup
 {
     private const string ScenePath = "Assets/Scenes/Level1_Realistic.unity";
 
-    // Lính Pháp thuộc địa — kẻ địch thật (thay cho model KimDong tô màu).
+    // Lính Pháp từ D:\Model\Model Linh.zip
     private const string SoldierGlb =
+        "Assets/Models/Characters/FromUser/Linh/Meshy_AI_French_Colonial_Soldi_biped_Animation_Walking_withSkin.glb";
+    private const string SoldierGlbLegacy =
         "Assets/Animations/FrenchSoldier/Meshy_AI_French_Colonial_Soldi_biped_Animation_Walking_withSkin.glb";
     private const string ControllerPath = "Assets/Animations/FrenchSoldier/FrenchSoldier.controller";
     private const string AvatarPath = "Assets/Settings/FrenchSoldier_Avatar.asset";
@@ -37,10 +39,11 @@ public static class KimDongGuardSetup
             Object.DestroyImmediate(old);
         }
 
-        var soldier = AssetDatabase.LoadAssetAtPath<GameObject>(SoldierGlb);
+        var soldier = AssetDatabase.LoadAssetAtPath<GameObject>(SoldierGlb)
+                      ?? AssetDatabase.LoadAssetAtPath<GameObject>(SoldierGlbLegacy);
         if (soldier == null)
         {
-            Debug.LogWarning("[Guards] Khong thay model Linh Phap — bo qua, runtime dung capsule.");
+            Debug.LogWarning("[Guards] Khong thay model Linh Phap tu D:\\Model — bo qua, runtime dung capsule.");
             return;
         }
 

@@ -17,13 +17,15 @@ public static class KimDongCourierSetup
     private const string ScenePath = "Assets/Scenes/Level1_Realistic.unity";
     private const string LetterPath = "Assets/Models/Props/Thu.glb";
 
-    // Cán bộ cách mạng thật (Vietnamese Revolutionary Officer).
+    // Cán bộ từ D:\Model\Model CanBO.zip
     private const string OfficerGlb =
+        "Assets/Models/Characters/FromUser/CanBo/Meshy_AI_Vietnamese_Revolution_biped_Animation_Walking_withSkin.glb";
+    private const string OfficerGlbLegacy =
         "Assets/Animations/RevolutionaryOfficer/Meshy_AI_Vietnamese_Revolution_biped_Animation_Walking_withSkin.glb";
     private const string ControllerPath = "Assets/Animations/RevolutionaryOfficer/Officer.controller";
     private const string AvatarPath = "Assets/Settings/Officer_Avatar.asset";
     private const string CourierName = "CanBo_GiaoLien";
-    private const float AdultHeight = 1.75f;
+    private const float AdultHeight = 1.78f;
 
     public static void Setup()
     {
@@ -39,22 +41,25 @@ public static class KimDongCourierSetup
             Object.DestroyImmediate(old);
         }
 
-        var officer = AssetDatabase.LoadAssetAtPath<GameObject>(OfficerGlb);
+        var officer = AssetDatabase.LoadAssetAtPath<GameObject>(OfficerGlb)
+                      ?? AssetDatabase.LoadAssetAtPath<GameObject>(OfficerGlbLegacy);
         if (officer == null)
         {
-            Debug.LogWarning("[Courier] Khong thay model Officer — bo qua, runtime se dung capsule.");
+            Debug.LogWarning("[Courier] Khong thay model Officer tu D:\\Model — bo qua, runtime se dung capsule.");
             return;
         }
 
-        // Vị trí gần spawn, trong tầm nhìn ban đầu.
-        Vector3 spawn = FindPos("SPAWN_KimDong", new Vector3(13f, 0f, 0f));
-        Vector3 pos = new Vector3(spawn.x + 4f, 0f, spawn.z + 3f);
-        pos.y = GroundY(pos.x, pos.z);
+        // Spawn xa hơn một chút; điểm đứng chờ gần spawn (đi tới rồi đứng im).
+        Vector3 spawn = FindPos("SPAWN_KimDong", new Vector3(6f, 0f, 1f));
+        Vector3 wait = new Vector3(spawn.x + 2.2f, 0f, spawn.z + 1.5f);
+        wait.y = GroundY(wait.x, wait.z);
+
+        Vector3 start = new Vector3(spawn.x + 9f, 0f, spawn.z + 5f);
+        start.y = GroundY(start.x, start.z);
 
         var root = new GameObject(CourierName);
-        root.transform.position = pos;
-        // Quay mặt về phía spawn.
-        Vector3 look = spawn - pos;
+        root.transform.position = start;
+        Vector3 look = wait - start;
         look.y = 0f;
         if (look.sqrMagnitude > 0.01f)
         {
@@ -68,10 +73,12 @@ public static class KimDongCourierSetup
 
         var courier = root.AddComponent<KD_LetterCourier>();
         courier.Configure(letter);
+        courier.SetWaitPoint(wait);
+        root.AddComponent<KD_AlignModelFeet>();
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-        Debug.Log("<color=#7CFC00>[Courier] Da dung can bo giao lien bang model 3D that. DONE</color>");
+        Debug.Log("<color=#7CFC00>[Courier] Da dung can bo — di toi diem hen, dung cho E. DONE</color>");
     }
 
     private static GameObject BuildModel(Transform parent)
@@ -118,11 +125,14 @@ public static class KimDongCourierSetup
 
     private static void BuildCollider(GameObject root)
     {
+        // Trigger only — để KD_Interactor quét được, KHÔNG chặn CharacterController
+        // (trước đây capsule đặc khiến người chơi kẹt đến khi bấm E cán bộ mới đi).
         var cap = root.AddComponent<CapsuleCollider>();
         cap.direction = 1;
         cap.height = 1.8f;
-        cap.radius = 0.35f;
+        cap.radius = 0.45f;
         cap.center = new Vector3(0f, 0.9f, 0f);
+        cap.isTrigger = true;
     }
 
     private static GameObject BuildLetter(Transform parent, Transform hand)
@@ -141,12 +151,12 @@ public static class KimDongCourierSetup
             Object.DestroyImmediate(col);
         }
 
-        // Thu nhỏ về cỡ cuộn thư (~0.22m) — cỡ vừa nắm trong tay.
+        // Thu nhỏ về cỡ phong thư cầm tay (~0.14m).
         Bounds b = Bounds(letter);
         float maxDim = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
         if (maxDim > 0.0001f)
         {
-            letter.transform.localScale *= 0.22f / maxDim;
+            letter.transform.localScale *= 0.14f / maxDim;
         }
 
         if (hand != null)

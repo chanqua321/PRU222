@@ -36,7 +36,9 @@ public sealed class ZoneAAutoPlayDriver : MonoBehaviour
         ZoneAChoreographer choreographer = FindAnyObjectByType<ZoneAChoreographer>();
         if (choreographer == null)
         {
-            Fail("ZoneAChoreographer not found in scene.");
+            // Scene preview (Level1_Realistic) không có Zone A choreographer — không Exit Play.
+            Debug.LogWarning("[ZoneAAutoPlayDriver] ZoneAChoreographer not found — skip auto-test, keep Play Mode.");
+            Destroy(gameObject);
             yield break;
         }
 
