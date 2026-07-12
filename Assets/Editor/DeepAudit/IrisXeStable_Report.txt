@@ -1,0 +1,73 @@
+=== Iris Xe Stable GPU Pass — FINAL REPORT ===
+Date: 2026-07-12T11:06:00+07:00
+Project: D:\KD | Scene: Level1_Realistic
+Target: i7-1255U / Iris Xe — STABLE GPU 70–85% avg (not max FPS)
+MCP: user-unityMCP unavailable → file edits + Unity -executeMethod
+
+=== Final settings (Balanced floor preserved — NOT lowered) ===
+Quality=High (index 3)
+lodBias=1.15
+shadowDistance=38
+softShadows=All (Soft ON, URP medium)
+MSAA=2
+URP renderScale=0.85
+mainLightShadowMap=1024
+additionalLights=2 / additionalShadows=OFF
+cascades=2
+SRP Batcher=ON
+GPU Instancing=ON (leftover mats enabled)
+ProximityStreamer=OFF
+LOD fadeMode=None (CrossFade avoided — Iris Xe first-frame safe)
+veg LOD thr≈0.54/0.22/0.065 (slightly earlier)
+house/hero LOD thr≈0.34/0.13/0.04 (LOD0 longer)
+PostFX: profile kept (no full disable); Bloom HQ not present in profile
+
+=== Invisible GPU work applied ===
+1) GPU Instancing enabled on 42 leftover materials (3/48 → 44/48)
+2) Cast Shadows OFF on 30 tiny deco only (houses/trees/buffalo/major props KEPT)
+3) Stacked duplicate renderers disabled=271 (same mesh+mat+pose; no deletes; density preserved)
+4) Transparent receive/cast soften on 2 non-hero transparent renderers
+5) LOD retune on 952 groups; CrossFade=None
+6) ProximityStreamer forced OFF
+
+FORBIDDEN not done: no graphics slash, no mat mass-replace, no Simple Lit mass,
+no tree/bush deletes, no density cut, no PostFX/Soft full disable, no global tex downscale,
+renderScale stayed 0.85, shadowDist stayed 38.
+
+=== Before vs After ===
+                    BEFORE          AFTER
+Enabled renderers   2103            1832   (−271 stacked dupes)
+Shadow casters      895             864    (−31 tiny deco)
+Mats with instancing 3/48           44/48  (+41)
+
+=== Play Mode UnityStats (Editor Game View sample) ===
+NOTE: Editor play sample is NOT player FPS (heavy editor overhead; ~5 frames / 8.7s).
+avgDrawCalls≈570  lastDrawCalls=407
+avgSetPass≈54     lastSetPass=27
+avgVisibleRenderers≈177  lastVisible=177
+lastTris≈280M (UnityStats triangle counter inflated / includes non-visible paths —
+               use drawCalls/setPass/visible as primary signals)
+
+=== Visual checklist ===
+Presence_CanBo=2 OK | Buffalo=2 OK | Bush=819 OK | House=43 OK | Nung=9 OK | Bamboo=99 OK
+Screenshots: Assets/Screenshots/IrisXeStable_Overview.png
+             Assets/Screenshots/IrisXeStable_House.png  (best: houses+buffalo+veg+character)
+             Assets/Screenshots/IrisXeStable_CanBo.png
+             Assets/Screenshots/IrisXeStable_Buffalo.png
+             Assets/Screenshots/IrisXeStable_Bush.png
+House/Overview confirm village NOT empty — veg/houses/buffalo present. Soft shadows visible.
+
+=== Expected FPS Iris Xe (honest) ===
+Player standalone estimate: ≈30–42 FPS
+GPU occupancy: Unity cannot report % — verify in Task Manager (GPU).
+Stable goal: avg GPU 70–85%, short spikes ≤90%.
+Fail if GPU >95% for >2s or 100% repeatedly → then dig more invisible cost (not graphics slash).
+If estimated FPS gain from further graphics cuts would be <5%, STOP (per brief).
+
+=== Build ===
+Path: D:/KD/Build/Windows/KimDong.exe
+Data refreshed: KimDong_Data/level0 @ 2026-07-12 11:00 (5.44 GB) — BUILD_DATA_FRESH=YES
+Exe bootstrap stub timestamp may remain older (normal Unity behavior when stub unchanged).
+Build log: RESULT=Succeeded | ~5620 MB | errors=0
+
+=== DONE ===

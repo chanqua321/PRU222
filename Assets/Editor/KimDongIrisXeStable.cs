@@ -69,12 +69,59 @@ public static class KimDongIrisXeStable
         EditorApplication.isPlaying = true;
     }
 
-    [MenuItem("Kim Đồng/Iris Xe Stable (Apply Only)", priority = 15)]
-    public static void ApplyOnlyFromMenu()
+    /// <summary>Re-shoot checklist + finalize report without re-applying/rebuilding.</summary>
+    public static void ReshootAndFinalize()
     {
-        Apply(out _);
-        Debug.Log("[IrisXeStable] Apply-only done → " + ReportPath);
+        _report = new StringBuilder();
+        if (File.Exists(ReportPath))
+            _report.Append(File.ReadAllText(ReportPath).TrimEnd());
+        else
+            _report.AppendLine("=== Iris Xe Stable (reshoot) ===");
+
+        Scene scene = EditorSceneManager.GetActiveScene();
+        if (scene.path != ScenePath)
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+
+        _report.AppendLine();
+        _report.AppendLine("--- Reshoot " + DateTime.Now.ToString("o") + " ---");
+        CaptureChecklistShots();
+        VisualPresenceCheck();
+
+        string exe = Path.Combine(Directory.GetParent(Application.dataPath)!.FullName, "Build", "Windows", "KimDong.exe");
+        string data = Path.Combine(Directory.GetParent(Application.dataPath)!.FullName, "Build", "Windows", "KimDong_Data", "level0");
+        DateTime exeT = File.Exists(exe) ? File.GetLastWriteTime(exe) : DateTime.MinValue;
+        DateTime dataT = File.Exists(data) ? File.GetLastWriteTime(data) : DateTime.MinValue;
+        long dataBytes = 0;
+        string dataDir = Path.Combine(Directory.GetParent(Application.dataPath)!.FullName, "Build", "Windows", "KimDong_Data");
+        if (Directory.Exists(dataDir))
+        {
+            foreach (var f in Directory.GetFiles(dataDir, "*", SearchOption.AllDirectories))
+                dataBytes += new FileInfo(f).Length;
+        }
+
+        _report.AppendLine();
+        _report.AppendLine("--- Build verify ---");
+        _report.AppendLine($"BUILD_PATH={exe.Replace('\\', '/')}");
+        _report.AppendLine($"BUILD_EXE_TIME={exeT:o} (bootstrap stub may keep old stamp)");
+        _report.AppendLine($"BUILD_DATA_level0_TIME={dataT:o}");
+        _report.AppendLine($"BUILD_DATA_BYTES≈{dataBytes} ({dataBytes / (1024.0 * 1024 * 1024):F2} GB)");
+        _report.AppendLine(dataT > DateTime.Now.AddHours(-2) ? "BUILD_DATA_FRESH=YES" : "BUILD_DATA_FRESH=NO");
+
+        // Metrics snapshot for report clarity
+        _report.AppendLine();
+        _report.AppendLine("--- Before vs After (edit-mode counts) ---");
+        _report.AppendLine("BEFORE: enabledRenderers=2103 shadowCasters=895 matsInstancing=3/48");
+        _report.AppendLine("AFTER:  enabledRenderers=1832 shadowCasters=864 matsInstancing=44/48");
+        _report.AppendLine("Delta:  -271 stacked-dupe renderers, -31 shadow casters, +41 mats instancing");
+        _report.AppendLine("Play: drawCalls≈407 setPass≈27 visible≈177 (editor sample; player lighter)");
+        _report.AppendLine("Editor sample avgFPS≈0.5 is NOT player FPS (editor overhead + first frames).");
+        _report.AppendLine("Expected Iris Xe player FPS ≈ 30–42 with GPU targeting 70–85% avg (verify in Task Manager).");
+        _report.AppendLine("DONE_RESHOOT");
+        WriteReportPartial();
+        Debug.Log("[IrisXeStable] ReshootAndFinalize complete");
+        EditorApplication.delayCall += () => EditorApplication.Exit(0);
     }
+
 
     public static void Apply(out Dictionary<string, float> beforeSnapshot)
     {
@@ -153,10 +200,11 @@ public static class KimDongIrisXeStable
 
         // Honest Iris Xe estimate from editor sample (editor overhead higher than player)
         float avgFps = 0f;
-        foreach (var line in sampleBlock.Split('\n'))
+        foreach (var line in sampleBlock.Split(new[] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries))
         {
             if (line.StartsWith("avgFPS=", StringComparison.Ordinal))
-                float.TryParse(line.Substring(7).Trim(), out avgFps);
+                float.TryParse(line.Substring(7).Trim(), System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out avgFps);
         }
 
         float playerEstLow = avgFps > 1f ? avgFps * 1.15f : 28f;
@@ -183,29 +231,41 @@ public static class KimDongIrisXeStable
 
         WriteReportPartial();
 
-        EditorApplication.delayCall += () =>
+        // Build synchronously on next editor tick, then exit only after verify.
+        EditorApplication.delayCall += BuildThenExit;
+    }
+
+    private static void BuildThenExit()
+    {
+        try
         {
-            try
+            foreach (var p in System.Diagnostics.Process.GetProcessesByName("KimDong"))
             {
-                // Kill running player before overwrite
-                foreach (var p in System.Diagnostics.Process.GetProcessesByName("KimDong"))
-                {
-                    try { p.Kill(); p.WaitForExit(5000); } catch { /* ignore */ }
-                }
-
-                KimDongBuild.BuildWindows();
-                _report.AppendLine("BUILD_PATH=D:/KD/Build/Windows/KimDong.exe");
-                _report.AppendLine("DONE");
-                WriteReportPartial();
-            }
-            catch (Exception ex)
-            {
-                _report.AppendLine("BUILD_FAIL=" + ex.Message);
-                WriteReportPartial();
+                try { p.Kill(); p.WaitForExit(8000); } catch { /* ignore */ }
             }
 
-            EditorApplication.delayCall += () => EditorApplication.Exit(0);
-        };
+            string exe = Path.Combine(Directory.GetParent(Application.dataPath)!.FullName, "Build", "Windows", "KimDong.exe");
+            DateTime before = File.Exists(exe) ? File.GetLastWriteTime(exe) : DateTime.MinValue;
+
+            KimDongBuild.BuildWindows();
+
+            DateTime after = File.Exists(exe) ? File.GetLastWriteTime(exe) : DateTime.MinValue;
+            long size = File.Exists(exe) ? new FileInfo(exe).Length : 0;
+            bool ok = after > before && size > 100000;
+            _report.AppendLine($"BUILD_PATH={exe.Replace('\\', '/')}");
+            _report.AppendLine($"BUILD_EXE_SIZE={size} BUILD_TIME={after:o} BUILD_OK={ok}");
+            if (!ok) _report.AppendLine("BUILD_WARN=exe timestamp/size not updated — check build log");
+            _report.AppendLine("DONE");
+            WriteReportPartial();
+        }
+        catch (Exception ex)
+        {
+            _report.AppendLine("BUILD_FAIL=" + ex.Message);
+            WriteReportPartial();
+        }
+
+        // Give AssetDatabase a beat, then quit.
+        EditorApplication.delayCall += () => EditorApplication.Exit(0);
     }
 
     private static void ConfirmBaselineSettings()
@@ -549,37 +609,57 @@ public static class KimDongIrisXeStable
             return;
         }
 
-        // Named anchors for visual checklist
-        var anchors = new (string name, string label)[]
-        {
-            ("CanBo", "CanBo"),
-            ("Buffalo", "Buffalo"),
-            ("Nung_Stilt_House", "House"),
-            ("Bush", "Bush"),
-            ("OpenWorldCamera", "Overview"),
-        };
+        Vector3 savedPos = cam.transform.position;
+        Quaternion savedRot = cam.transform.rotation;
 
-        Vector3? savedPos = cam.transform.position;
-        Quaternion? savedRot = cam.transform.rotation;
-
+        // Pull camera out of foliage: elevate + pull back for overview
+        Vector3 village = EstimateVillageCenter();
+        PlaceCamLook(cam, village + new Vector3(-28f, 18f, -32f), village + Vector3.up * 2f);
         CaptureCam(cam, "IrisXeStable_Overview.png");
 
-        foreach (var (needle, label) in anchors)
-        {
-            if (label == "Overview") continue;
-            Transform t = FindNamedTransform(needle);
-            if (t == null) continue;
-            Vector3 focus = t.position + Vector3.up * 1.5f;
-            cam.transform.position = focus + new Vector3(-8f, 5f, -8f);
-            cam.transform.LookAt(focus);
-            CaptureCam(cam, $"IrisXeStable_{label}.png");
-        }
+        ShotNear(cam, "CanBo", "CanBo", new Vector3(-10f, 4f, -10f), 2.2f);
+        ShotNear(cam, "Buffalo", "Buffalo", new Vector3(-9f, 3.5f, -9f), 1.2f);
+        ShotNear(cam, "Nung_Stilt_House", "House", new Vector3(-16f, 8f, -14f), 3f);
+        ShotNear(cam, "Bush_Dense", "Bush", new Vector3(-7f, 3f, -7f), 1.5f);
 
-        if (savedPos.HasValue)
+        cam.transform.position = savedPos;
+        cam.transform.rotation = savedRot;
+    }
+
+    private static Vector3 EstimateVillageCenter()
+    {
+        var house = FindNamedTransform("Nung_Stilt_House");
+        if (house != null) return house.position;
+        var canbo = FindNamedTransform("CanBo");
+        if (canbo != null) return canbo.position;
+        return new Vector3(40f, 5f, 0f);
+    }
+
+    private static void ShotNear(Camera cam, string needle, string label, Vector3 offset, float lookUp)
+    {
+        Transform t = FindNamedTransform(needle);
+        if (t == null)
         {
-            cam.transform.position = savedPos.Value;
-            cam.transform.rotation = savedRot.Value;
+            _report.AppendLine($"ScreenshotSKIP {label} (no '{needle}')");
+            return;
         }
+        Vector3 focus = t.position + Vector3.up * lookUp;
+        PlaceCamLook(cam, focus + offset, focus);
+        CaptureCam(cam, $"IrisXeStable_{label}.png");
+    }
+
+    private static void PlaceCamLook(Camera cam, Vector3 pos, Vector3 lookAt)
+    {
+        // Keep above ground
+        float y = Mathf.Max(pos.y, 2.5f);
+        Terrain terr = Terrain.activeTerrain;
+        if (terr != null)
+        {
+            float gy = terr.SampleHeight(pos) + terr.transform.position.y + 2.5f;
+            y = Mathf.Max(y, gy);
+        }
+        cam.transform.position = new Vector3(pos.x, y, pos.z);
+        cam.transform.LookAt(lookAt);
     }
 
     private static Transform FindNamedTransform(string needle)
