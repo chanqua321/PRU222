@@ -1,0 +1,29 @@
+﻿Deep Rendering Audit — NOTES
+Scene: Level1_Realistic
+Unity: 6000.4.6f1 | GPU: Intel(R) Iris(R) Xe Graphics | API: Direct3D11
+
+MEMORY SOURCE
+- Mesh/Texture/Material object sizes: Profiler.GetRuntimeMemorySizeLong (real API). No formula estimates used for those columns.
+- SceneAudit_Top50_Memory sums mesh+materials+textures per renderer; shared textures can be double-counted across objects (noted in CSV).
+
+UNITYSTATS TRIS/VERTS
+- UnityStats.triangles/vertices returned ~6e8–1.3e9 during Play Mode samples. Reported as raw API values.
+- CROSSCHECK_ActiveRendererMeshTris_sum via mesh.GetIndexCount also ~1.03e9 — scene meshes themselves are extremely dense (e.g. Hen_House ~2.25M tris), so high totals are consistent with mesh inventory, not invented estimates.
+
+PROFILER / GPU
+- SystemInfo.supportsGpuRecorder=True on this machine.
+- ProfilerRecorder markers were Valid but LastValue=0 in the sync sample window (no wait for next player loop samples).
+- FrameTimingManager returned cpuMainThread ~6.3–6.6ms; cpuFrameTime/gpuFrameTime ~2250ms during capture — treat long stall values cautiously (Editor/MCP sync stalls).
+- UnityStats.frameTime during multi-sample avg appeared unrealistically low (~0.009ms) in one batch — prefer Profiler.csv UnityStats.frameTime_ms=3.28ms single-sample and FrameTiming cpuMainThread.
+
+FRAME DEBUGGER
+- API FOUND: UnityEditorInternal.FrameDebuggerInternal.FrameDebuggerUtility + UnityEditor.FrameDebuggerWindow.OpenWindowAndToggleEnabled.
+- One Edit Mode toggle briefly yielded count=47 events, but automated same-call / Play Mode re-enable repeatedly returned count=0 (limit settable; events not populated reliably via MCP).
+- FrameDebugger.csv therefore labels limitation clearly and includes UnityStats.drawCalls + CostProxy_TopTris (mesh triangle proxy, NOT FD GPU cost).
+- Per-draw GPU cost / 'most expensive draws' by timing is NOT available through the reflected API.
+
+PLAY MODE STABILITY
+- Editor process crashed twice during Play Mode earlier in this audit; Unity was relaunched. Final stop: Play Mode exited; scene isDirty checked false; scene NOT saved.
+
+SRP BATCHER
+- Detected via UnityEditorInternal.ShaderUtil.GetSRPBatcherCompatibilityCode reflection.

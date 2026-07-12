@@ -1,0 +1,11 @@
+snappedAnimals=1
+1_house=0
+2_tower=0
+3_bush=0
+4_float=0
+5_treeHouse=0
+6_placeholder=0
+7_greenUv=0
+8_tiny=0
+9_pink=0
+10_touch=0

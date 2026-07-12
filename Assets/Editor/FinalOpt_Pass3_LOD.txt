@@ -1,0 +1,8 @@
+=== PASS 3 VSAFE — Fix broken LODs + conservative tune (NO UV-less meshes) ===
+Date: 2026-07-12 01:38:25
+Decision: ALL P2LOD/Decimated have uv0=0 → SKIP all mesh LOD swaps and new LOD1 wiring.
+Action: fix broken renderer refs; make multi-LOD transitions MORE conservative (keep LOD0 longer); NO new cull LODs.
+fixedBroken=15 tunedConservative=76 leftOK/single=411
+skippedAddingCullLOD=411 (protect near-village)
+LODGroups now: 487
+UV-safe LOD1 pairs available: 0 → mesh LOD swaps SKIPPED

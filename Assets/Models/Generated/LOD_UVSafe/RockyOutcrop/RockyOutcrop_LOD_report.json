@@ -1,0 +1,41 @@
+{
+  "mesh": "RockyOutcrop",
+  "input": "D:\\KD\\Assets\\Models\\Environment_Extra\\RockyOutcrop.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 4900533,
+      "verts": 816037,
+      "tris": 1633511,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\RockyOutcrop\\RockyOutcrop_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1715181,
+      "verts": 285145,
+      "tris": 571727,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\RockyOutcrop\\RockyOutcrop_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 588063,
+      "verts": 97292,
+      "tris": 196021,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\RockyOutcrop\\RockyOutcrop_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

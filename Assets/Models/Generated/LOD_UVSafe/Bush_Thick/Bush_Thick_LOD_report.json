@@ -1,0 +1,41 @@
+{
+  "mesh": "Bush_Thick",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Bush_Thick.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 5991666,
+      "verts": 984681,
+      "tris": 1997222,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Thick\\Bush_Thick_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 2097078,
+      "verts": 335583,
+      "tris": 699026,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Thick\\Bush_Thick_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 718998,
+      "verts": 105903,
+      "tris": 239666,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Thick\\Bush_Thick_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

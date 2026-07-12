@@ -1,0 +1,8 @@
+=== PASS 2 VSAFE — GPU Instancing + Static (careful) ===
+Date: 2026-07-12 01:37:29
+SRP Batcher before: True
+SRP Batcher already ON
+GPU Instancing: newlyEnabled=21 alreadyOn=26 skipped=0 totalMats=47
+Static ContributeGI/Occludee on low-instance: applied=17 skipped=935
+BatchingStatic cleared on high-instance: 276
+ProximityStreamer preserved enabled=False

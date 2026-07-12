@@ -1,0 +1,10 @@
+=== PASS 4 VSAFE — OCCLUSION ===
+Date: 2026-07-12 01:41:04
+Existing umbraDataSize=0
+Existing OcclusionAreas: 0
+Created OcclusionArea at (55, 8.5, 0) size=(130,40,76)
+OccluderStatic candidates=42 OccludeeStatic=423 skipped=494 clearedFoliageOccluder=59
+GenerateInBackground returned: True
+
+Bake finished isRunning=False umbraDataSize=0
+RESULT: No occlusion data produced — SKIP using occlusion (visual-safe). Occluder/Occludee flags remain for future bake.

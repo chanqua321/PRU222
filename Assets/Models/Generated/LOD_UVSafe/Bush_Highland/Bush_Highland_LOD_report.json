@@ -1,0 +1,41 @@
+{
+  "mesh": "Bush_Highland",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Bush_Highland.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 3936228,
+      "verts": 649296,
+      "tris": 1312076,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Highland\\Bush_Highland_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1377678,
+      "verts": 222871,
+      "tris": 459226,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Highland\\Bush_Highland_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 472344,
+      "verts": 71982,
+      "tris": 157448,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Highland\\Bush_Highland_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

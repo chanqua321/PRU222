@@ -1,0 +1,70 @@
+snapped2=81 inV=1103 flagged=64
+1_house=0
+2_tower=0
+3_bush=0
+4_float=0
+5_treeHouse=0
+6_placeholder=0
+7_greenUv=64 || BR uv0=0 path=Assets/Models/Generated/Decimated/mesh_LOD 1.asset || BR uv0=0 path=Assets/Models/Generated/Decimated/mesh_LOD 1.asset || BR uv0=0 path=Assets/Models/Generated/Decimated/mesh_LOD 1.asset || BR uv0=0 path=Assets/Models/Generated/Decimated/mesh_LOD 1.asset || BR uv0=0 path=Assets/Models/Generated/Decimated/mesh_LOD 1.asset || BR uv0=0 path=Assets/Models/Generated/Decimated/mesh_LOD 1.asset || MCP_Leaves_6 uv0=0 path=Assets/Models/Generated/Decimated_Pass2/Bush_Stealth_B_P2LOD.asset || BR uv0=0 path=Assets/Models/Generated/Decimated/mesh_LOD 1.asset ...
+8_tiny=0
+9_pink=0
+10_touch=0
+KEYS:
+Hen_House_-3_7 H=3.50 uv0=1272034 tex=True gap=0.000 path=Assets/Models/MapComplete/Hen_House.glb
+Nung_Stilt_House_-6_2 H=7.00 uv0=642256 tex=True gap=0.000 path=Assets/Models/MapComplete/Nung_Stilt_House.glb
+ChoiCanh H=10.00 uv0=525623 tex=True gap=0.000 path=Assets/Models/Environment/ChoiCanh.glb
+Nung_Stilt_House_1_-9 H=7.00 uv0=642256 tex=True gap=0.000 path=Assets/Models/MapComplete/Nung_Stilt_House.glb
+ThapCanh H=9.99 uv0=641895 tex=True gap=0.000 path=Assets/Models/Environment/ThapCanh.glb
+Nung_Stilt_House_12_11 H=7.00 uv0=642256 tex=True gap=0.000 path=Assets/Models/MapComplete/Nung_Stilt_House.glb
+Hen_House_9_-12 H=3.50 uv0=1272034 tex=True gap=0.000 path=Assets/Models/MapComplete/Hen_House.glb
+ISSUES:
+BR|other|H=2.04|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.29|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.60|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.50|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.48|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.45|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+MCP_Leaves_6|other|H=0.91|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated_Pass2/Bush_Stealth_B_P2LOD.asset
+BR|other|H=2.63|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+Lake_Small|other|H=0.00|uv0=121|tex=False|gap=-0.001|NOUV|Library/unity default resources
+Stream_Water|other|H=0.00|uv0=121|tex=False|gap=-0.003|NOUV|Library/unity default resources
+BR|other|H=2.73|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.26|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.25|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+MCP_Leaves_18|other|H=0.91|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated_Pass2/Bush_Stealth_B_P2LOD.asset
+BR|other|H=2.71|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+MCP_Leaves_12|other|H=0.91|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated_Pass2/Bush_Stealth_B_P2LOD.asset
+BR|other|H=2.62|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.42|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.09|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.35|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.13|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.19|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.70|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.23|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.27|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.35|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.80|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+ThuMat|other|H=0.00|uv0=0|tex=True|gap=1.077|NOUV|Assets/Models/Generated/Decimated_Pass2/Thu_P2LOD.asset
+BR|other|H=2.25|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.59|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.19|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+Buffalo_44_-11|other|H=0.80|uv0=0|tex=True|gap=3.676|NOUV|Assets/Models/Generated/Decimated_Pass2/Buffalo_P2LOD.asset
+MCP_Leaves_0|other|H=0.91|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated_Pass2/Bush_Stealth_B_P2LOD.asset
+BR|other|H=2.39|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.77|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.54|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+Beacon|other|H=6.00|uv0=88|tex=False|gap=-0.144|NOUV|Library/unity default resources
+Cau|other|H=1.00|uv0=0|tex=True|gap=-0.557|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 8.asset
+BR|other|H=2.00|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+Buffalo_48_10|other|H=0.76|uv0=0|tex=True|gap=3.599|NOUV|Assets/Models/Generated/Decimated_Pass2/Buffalo_P2LOD.asset
+BR|other|H=2.80|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.33|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.26|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.28|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.24|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.30|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.42|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+BR|other|H=2.15|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+Trau|other|H=1.40|uv0=0|tex=True|gap=-0.877|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 53.asset
+BR|other|H=2.06|uv0=0|tex=True|gap=0.000|NOUV|Assets/Models/Generated/Decimated/mesh_LOD 1.asset

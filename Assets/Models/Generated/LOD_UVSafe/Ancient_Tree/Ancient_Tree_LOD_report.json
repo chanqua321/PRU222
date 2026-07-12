@@ -1,0 +1,41 @@
+{
+  "mesh": "Ancient_Tree",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Ancient_Tree.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 4341210,
+      "verts": 717947,
+      "tris": 1447070,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Ancient_Tree\\Ancient_Tree_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1519422,
+      "verts": 247649,
+      "tris": 506474,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Ancient_Tree\\Ancient_Tree_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 520944,
+      "verts": 81236,
+      "tris": 173648,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Ancient_Tree\\Ancient_Tree_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

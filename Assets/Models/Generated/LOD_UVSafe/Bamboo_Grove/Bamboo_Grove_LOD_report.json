@@ -1,0 +1,41 @@
+{
+  "mesh": "Bamboo_Grove",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Bamboo_Grove.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 5512620,
+      "verts": 916200,
+      "tris": 1837540,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bamboo_Grove\\Bamboo_Grove_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1929414,
+      "verts": 318979,
+      "tris": 643138,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bamboo_Grove\\Bamboo_Grove_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 661512,
+      "verts": 107622,
+      "tris": 220504,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bamboo_Grove\\Bamboo_Grove_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

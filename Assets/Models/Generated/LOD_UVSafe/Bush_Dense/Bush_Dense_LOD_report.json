@@ -1,0 +1,41 @@
+{
+  "mesh": "Bush_Dense",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Bush_Dense.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 3657888,
+      "verts": 593938,
+      "tris": 1219296,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Dense\\Bush_Dense_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1280256,
+      "verts": 197666,
+      "tris": 426752,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Dense\\Bush_Dense_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 438942,
+      "verts": 57447,
+      "tris": 146314,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Dense\\Bush_Dense_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

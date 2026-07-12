@@ -1,0 +1,95 @@
+﻿================================================================================
+FullOpt FINAL REPORT — UV-safe LOD optimization (Iris Xe target)
+Generated: 2026-07-12
+Workspace: D:\KD | Scene: Assets/Scenes/Level1_Realistic.unity
+Hardware: i7-1255U / Iris Xe / 24GB RAM
+================================================================================
+
+TOOLS
+- Blender MCP: UNAVAILABLE → used Blender CLI 5.1 (Collapse Decimate, UV preserve)
+- Unity MCP: used for screenshots + live checks; batchmode -nographics for assign
+- Iris Xe note: D3D11 TDR when Blender+Unity concurrent; used solo Unity / -force-d3d12
+
+PHASE 1 — AUDIT
+- Reused DeepAudit MeshAudit; Top20 = 98.02% of inventory tris
+- Prior Decimated_Pass2 P2LOD assets REJECTED (uv0=0)
+
+PHASE 2 — MESH OPT (COMPLETE — UV SAFE)
+- Output: Assets/Models/Generated/LOD_UVSafe/<Mesh>/<Mesh>_LOD0/1/2.glb
+- Top 20 ALL generated OK with has_uv=true (Blender JSON + Unity import uv0>0)
+- Assigned via FullOptAssignLOD: SUMMARY assigned=20 skipped=0 uvFail=0
+- LODGroups wired: 895 active; __FullOpt_LOD children: 1960
+- Materials/shaders NOT changed on assign; original MeshFilter mesh kept as LOD0
+- ProximityStreamer: left disabled
+
+PHASE 3 — TEXTURES (light)
+- touched=14 (mipmaps+streaming+crunch on MapComplete); skippedHero=27
+
+PHASE 4 — MATERIALS
+- enableInstancing set on 118 materials
+
+PHASE 5 — SCENE
+- LOD2 shadows off initially 579; later bush/rock shadowCastingMode Off +770
+- LOD thresholds tightened to 0.35 / 0.12 / 0.03 on 871 FullOpt groups
+
+PHASE 6 — SAFETY
+- playerLike=1 npcLike=0 triggerLike=0 colliders=53 terrains=1
+- Only LODGroup + __FullOpt_LOD* children added; gameplay scripts/nav/colliders untouched
+
+PHASE 7 — VALIDATION (HONEST)
+BEFORE (DeepAudit UnityStats_Samples.txt Edit GameView):
+  tris≈617,054,745  drawCalls≈595  setPass≈32
+
+AFTER Edit GameView (execute_code sample):
+  tris≈163,616,231  (~73% triangle reduction vs DeepAudit sample)
+  drawCalls≈598  setPass≈30
+  LOD UV gate Top20 LOD1+LOD2: uvOk=40 uvFails=0
+
+AFTER PlayMode sample (FullOpt_Phase7_PlayMode.txt):
+  avgFPS≈0.33–0.35 (avgMs≈2874–3039) — NOT meeting Editor 30+ target
+  triangles≈203M–297M during play hitch window
+  allocatedMB≈5808–5811  reservedMB≈6094–6132
+  drawCalls≈755–998  setPass≈41
+
+VISUAL QUALITY GATE
+- Screenshots: Assets/Screenshots/FullOpt_P02_AfterLOD_Village.png
+               Assets/Screenshots/FullOpt_P02b_LODTight_Village.png
+               Assets/Screenshots/FullOpt_P08_Final_Village.png
+- Game View shows textured foliage/houses (NOT flat-color / NOT pink)
+- UV-safe path succeeded where P2LOD (uv0=0) previously failed
+
+TARGET VERDICT (Iris Xe)
+- Editor 30+ FPS: FAIL (measured ~0.3 FPS in Play sample; Edit frameMs multi-second under load)
+- Build 45–60: NOT MEASURED (no player build this pass)
+- Memory <6GB: BORDERLINE FAIL (Play ~5.8GB alloc / ~6.1GB reserved; Editor peak 12GB with all LOD meshes resident)
+- Visuals high quality + UV intact: PASS
+
+REMAINING OPTIONS (do NOT claim success until measured ≥30 FPS)
+1. More aggressive LOD2 (≤5% tris) + earlier cull; optional drop LOD0 for distant-only bushes
+2. Billboard/impostor clusters for Bush_Dense/Da/Highland far instances
+3. Reduce instance counts / merge bush clumps into region meshes
+4. Bake foliage lighting; disable all realtime shadows on deco (partially done)
+5. Occlusion culling bake + camera far-clip / URP Render Scale <1 for Iris Xe
+6. Unload unused LOD mesh assets from memory (streaming LOD meshes)
+7. Split Level1 into additive streamed sub-scenes (keep ProximityStreamer mild, not empty)
+
+OPTIMIZED ASSET LIST (20)
+Bush_Dense, Da, Bush_Highland, Cay, Bush_Stealth_A, Bush_Thick, Bush_Stealth_B,
+Bamboo_Grove, Ancient_Tree, Village_Prop_C, Bush_Tangle, RockyOutcrop, Village_Prop_E,
+RockFormation, Village_Prop_F, StumpsRocksBamboo, Village_Prop_D, Village_Prop_B,
+Riverbank_Modular, Nung_Stilt_House
+→ Assets/Models/Generated/LOD_UVSafe/<name>/
+
+SCENE SAVED: yes (after assign + LOD tighten + shadow tweaks)
+
+REPORT FILES
+- Assets/Editor/DeepAudit/FullOpt_Phase1_Audit.txt
+- Assets/Editor/DeepAudit/FullOpt_Phase2_Blender.txt
+- Assets/Editor/DeepAudit/FullOpt_Phase2_Blender_All20.txt
+- Assets/Editor/DeepAudit/FullOpt_Phase2_Assign.txt
+- Assets/Editor/DeepAudit/FullOpt_Phase345.txt
+- Assets/Editor/DeepAudit/FullOpt_Phase6_Safety.txt
+- Assets/Editor/DeepAudit/FullOpt_Phase7_Stats.txt
+- Assets/Editor/DeepAudit/FullOpt_Phase7_PlayMode.txt
+- Assets/Editor/DeepAudit/FullOpt_Final_Report.txt (this file)
+================================================================================

@@ -1,0 +1,68 @@
+=== FINAL OPT PASS 10 — VSAFE REPORT (VISUAL PRESERVATION FIRST) ===
+Date: 2026-07-12 01:49:15
+Scene: Assets/Scenes/Level1_Realistic.unity
+GPU: Intel Iris Xe | Unity 6000.4.6f1 | Quality=High preserved
+
+## BEFORE (Pass 1 profile) vs AFTER (Play Mode VSafe)
+| Metric | BEFORE | AFTER | Note |
+|--------|--------|-------|------|
+| Quality | High | High | preserved |
+| URP renderScale | 0.85 (profile) / 1 (restored) | 1 | KEEP — no downgrade |
+| Shadow distance (Quality/URP) | 45/50 | 50/50 | KEEP soft shadows |
+| MSAA | 2 | 2 | preserved |
+| PostFX weight | 1 | 1 | preserved |
+| ProximityStreamer | OFF | OFF | preserved |
+| Houses mesh | MapComplete UV | MapComplete UV (3 ok) | no P2LOD swap |
+| LODGroups | 533 (P1) / 487 (restored) | 487 | fixed 15 broken refs |
+| Active renderers | 959 | 960 | ~same |
+| Inventory tris | ~1,038,095,035 | ~1,038,108,192 | ~same (no mesh swap) |
+| Play drawCalls | 1035 | 1287 | camera/view dependent; NOT a win |
+| Play setPass | 40 | 40 | same |
+| Play staticBatched DCs | 0 | 20 | small win |
+| Play instancedBatched DCs | 0 | 0 | flag ON but batcher did not merge (URP/lightprobe limits) |
+| Play shadowCasters | 286 | 430 | view-dependent |
+| Memory totalAllocatedMB | ~5141 | ~5109 | ~same |
+| graphicsDriverMB | ~5856 | ~5875 | ~same |
+| FPS (Editor Play, Iris Xe) | ~5.6 smooth (P1) | unreliable / hitchy | 1B+ tris CANNOT run smooth on Iris Xe |
+
+## WHAT WAS APPLIED (safe)
+PASS 2: SRP Batcher confirmed ON; GPU Instancing enabled on 21 mats (47 total all ON); BatchingStatic cleared on 276 high-instance; ContributeGI/Occludee on 17 low-instance static.
+PASS 3: NO UV-less LOD mesh wiring (0 UV-safe pairs). Fixed 15 broken LOD renderer refs. Tuned 76 multi-LOD to keep LOD0 longer. Skipped adding cull LODs (411).
+PASS 4: OccluderStatic on 42 solid candidates; cleared foliage OccluderStatic x59; OcclusionArea created; bake finished umbraDataSize=0 → NO occlusion data (visual-safe skip).
+PASS 5: Mipmap enable N/A for embedded GLB textures via TextureImporter; Crunch SKIPPED; no 4K→1K.
+PASS 6: Sun Realtime Soft kept; 8 TorchLight Realtime kept; Rim_GodRay absent; lightmap bake SKIPPED; shadowDist=50.
+PASS 7-8: Foliage densify SKIPPED; material clone merge SKIPPED (prior restore trauma); instancing already on.
+
+## WHAT WAS SKIPPED TO PROTECT VISUALS
+- ALL P2LOD / Decimated mesh swaps (uv0=0)
+- Quality / renderScale / shadow / PostFX downgrades
+- ProximityStreamer enable / tree mass-delete
+- Aggressive LOD cull near village
+- Material mass-dedup (previously broke look)
+- Texture crunch / blanket downres
+- Torch → Baked conversion / lightmap bake on Iris Xe
+- Re-enabling Rim_GodRay
+- Disabling Beacon quest markers (gameplay — white cylinders at stream etc. are intentional)
+
+## HONEST IRIS XE EXPECTATIONS
+Scene inventory remains ~1.0 billion triangles across ~960 active renderers.
+Intel Iris Xe (shared) cannot rasterize this at interactive 30–60 FPS in Game View with High quality + soft shadows + PostFX.
+Safe opts (instancing flags, static flags, LOD fix) do NOT reduce triangle count; they only help batching when meshes share materials.
+Real FPS gains require UV-preserving mesh reduction (rebuild LODs WITH uv0), OR streaming/culling that user rejected for visual reasons, OR hardware upgrade / much lower poly art.
+Editor UnityStats.renderTime / instantaneous fps are misleading under hitch; treat drawCalls + inventory tris as primary cost.
+
+## SCREENSHOTS
+Assets/Screenshots/FinalOpt_VSafe_00_Baseline_Village.png
+Assets/Screenshots/FinalOpt_VSafe_P02_After_Village.png
+Assets/Screenshots/FinalOpt_VSafe_P03_After_Village.png
+Assets/Screenshots/FinalOpt_VSafe_P04_After_Village.png
+Assets/Screenshots/FinalOpt_VSafe_Verify_01_Village.png
+Assets/Screenshots/FinalOpt_VSafe_Verify_02_Bush.png / 02b
+Assets/Screenshots/FinalOpt_VSafe_Verify_03_Stream.png
+Assets/Screenshots/FinalOpt_VSafe_Verify_04_Tower.png
+Assets/Screenshots/FinalOpt_VSafe_Verify_05_Outpost.png / 05b
+Assets/Screenshots/FinalOpt_VSafe_Verify_06_ChoiCanh.png
+Assets/Screenshots/FinalOpt_VSafe_Verify_07_PlayMode_Village.png
+
+## VERDICT
+Visual look MATCHES restored good quality (houses UV, shadows ON, PostFX, High). Safe micro-opts applied. Triangle budget UNCHANGED — Iris Xe still overloaded. Save scene OK.

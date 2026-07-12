@@ -1,0 +1,41 @@
+{
+  "mesh": "Riverbank_Modular",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Riverbank_Modular.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 3361428,
+      "verts": 560034,
+      "tris": 1120476,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Riverbank_Modular\\Riverbank_Modular_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1176498,
+      "verts": 195879,
+      "tris": 392166,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Riverbank_Modular\\Riverbank_Modular_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 403368,
+      "verts": 67024,
+      "tris": 134456,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Riverbank_Modular\\Riverbank_Modular_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

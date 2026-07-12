@@ -1,0 +1,6 @@
+=== FINAL PERF PASS — BEFORE ===
+Generated: 2026-07-12 03:42:08
+Play sample: fps~0.74 dtMs~1351 drawCalls=998 setPass=41 tris~297M shadowCasters=115 allocMB~5949
+FrameTiming: cpu_main~1425ms render_thread~2.8ms gpu_frame=0
+BOTTLENECK: CPU Main Thread; LOD CrossFade left ALL 3 LODs enabled on 871 groups
+enabledActiveMeshTrisSum~1.52e9

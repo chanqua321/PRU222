@@ -1,0 +1,55 @@
+=== Assets/Models/MapComplete/Nung_Stilt_House.glb ===
+  GO Nung_Stilt_House mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=642256 tris=1065924 uv0=642256
+=== Assets/Models/MapComplete/Hen_House.glb ===
+  GO Hen_House mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=1272034 tris=2254085 uv0=1272034
+=== Assets/Models/Environment/ThapCanh.glb ===
+  GO ThapCanh mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=641895 tris=970260 uv0=641895
+=== Assets/Models/Environment/ChoiCanh.glb ===
+  GO ChoiCanh mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=525623 tris=909652 uv0=525623
+=== Assets/Models/MapComplete/Outpost_Tent.glb ===
+  GO Outpost_Tent mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=914252 tris=1627620 uv0=914252
+=== Assets/Models/MapComplete/Outpost_Prop_B.glb ===
+  GO Outpost_Prop_B mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=258843 tris=480300 uv0=258843
+=== Assets/Models/MapComplete/Outpost_Prop_C.glb ===
+  GO Outpost_Prop_C mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=965806 tris=1265580 uv0=965806
+=== Assets/Models/MapComplete/Outpost_Prop_A.glb ===
+  GO Outpost_Prop_A mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=180234 tris=339124 uv0=180234
+=== Assets/Models/MapComplete/Outpost_OilDrum.glb ===
+  GO Outpost_OilDrum mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=118598 tris=230934 uv0=118598
+=== Assets/Models/MapComplete/Distant_Mountains.glb ===
+  GO Distant_Mountains mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=568820 tris=1101568 uv0=568820
+=== Assets/Models/MapComplete/Forest_Backdrop.glb ===
+  GO Forest_Backdrop mesh= matCount=1
+     sh=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mat  shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX
+  Mesh  verts=567854 tris=1081524 uv0=567854

@@ -1,0 +1,41 @@
+{
+  "mesh": "StumpsRocksBamboo",
+  "input": "D:\\KD\\Assets\\Models\\Environment_Extra\\StumpsRocksBamboo.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 2728956,
+      "verts": 454647,
+      "tris": 909652,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\StumpsRocksBamboo\\StumpsRocksBamboo_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 955134,
+      "verts": 159010,
+      "tris": 318378,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\StumpsRocksBamboo\\StumpsRocksBamboo_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 327471,
+      "verts": 54399,
+      "tris": 109157,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\StumpsRocksBamboo\\StumpsRocksBamboo_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

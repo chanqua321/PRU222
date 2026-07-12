@@ -1,0 +1,41 @@
+{
+  "mesh": "Village_Prop_B",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Village_Prop_B.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1314930,
+      "verts": 218379,
+      "tris": 438310,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Village_Prop_B\\Village_Prop_B_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 460224,
+      "verts": 75928,
+      "tris": 153408,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Village_Prop_B\\Village_Prop_B_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 157788,
+      "verts": 25522,
+      "tris": 52596,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Village_Prop_B\\Village_Prop_B_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

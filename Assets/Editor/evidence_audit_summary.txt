@@ -1,0 +1,151 @@
+nouv=999 place=294 float=82
+-- byCat --
+bamboo=20
+other=503
+bush=253
+prop=62
+stealth_bush=52
+tree=109
+-- top mesh paths --
+160 Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+141 Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+128 Assets/Models/Generated/Decimated/mesh_LOD 2.asset
+79 Library/unity default resources
+71 Assets/Models/Generated/Decimated/mesh_LOD 11.asset
+69 Assets/Models/Generated/Decimated_Pass2/Bush_Dense_P2LOD.asset
+64 Assets/Models/Generated/Decimated/mesh_LOD 19.asset
+44 Assets/Models/Generated/Decimated_Pass2/Bush_Highland_P2LOD.asset
+44 Assets/Models/Generated/Decimated/mesh_LOD 1.asset
+34 Assets/Models/Generated/Decimated_Pass2/Da_P2LOD.asset
+29 Assets/Models/Generated/Decimated/mesh_LOD 5.asset
+25 Assets/Models/Generated/Decimated/mesh_LOD 9.asset
+18 Assets/Models/Generated/Decimated_Pass2/Bush_Thick_P2LOD.asset
+18 Assets/Models/Generated/Decimated_Pass2/Bush_Stealth_A_P2LOD.asset
+15 Assets/Models/Generated/Decimated_Pass2/Bush_Stealth_B_P2LOD.asset
+-- name prefixes --
+150 Bush_Dense
+95 Da
+83 Rock
+78 Reed
+62 Village_Prop
+52 Bush_Stealth
+47 Cay
+44 BR
+42 Bush_Highland
+21 MCP_TreeBase2
+20 MCP_Bush
+20 Bamboo_Grove
+16 Bush_Thick
+15 MCP_Story
+13 Ancient_Tree
+12 MCP_BankL
+12 MCP_BankR
+10 Bush_Tangle
+10 FallenLeaves_Bush
+9 Mushroom_Bush
+8 Story_H2
+7 Story_H1
+7 Story_H4
+6 Story_H3
+6 Story_H0
+-- placeholders --
+TallGrass=184
+Reed=78
+FallenLog=7
+Lake=1
+Stream=1
+Beacon=5
+Flame=8
+MCP=5
+Foam=2
+BambooBasket=3
+-- key objects --
+Hen_House_-3_7 cat=hen H=3.496 uv0=1272034 tex=YES flags=OK mesh=Assets/Models/MapComplete/Hen_House.glb
+Bush_Stealth_A_30_6 cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B cat=stealth_bush H=1.194 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_B_LOD1 cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Nung_Stilt_House_-6_2 cat=stilt H=7.000 uv0=642256 tex=YES flags=OK mesh=Assets/Models/MapComplete/Nung_Stilt_House.glb
+Bush_Stealth_B cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A_30_6_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_B_Brief cat=stealth_bush H=1.150 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_B_Brief cat=stealth_bush H=1.150 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_B cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A cat=stealth_bush H=1.194 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B_Brief cat=stealth_bush H=1.200 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+ChoiCanh cat=tower H=10.000 uv0=525623 tex=YES flags=OK mesh=Assets/Models/Environment/ChoiCanh.glb
+Bush_Stealth_B_Brief cat=stealth_bush H=1.200 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A cat=stealth_bush H=0.873 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B_Brief cat=stealth_bush H=1.200 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A cat=stealth_bush H=1.028 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Nung_Stilt_House_1_-9 cat=stilt H=7.000 uv0=642256 tex=YES flags=OK mesh=Assets/Models/MapComplete/Nung_Stilt_House.glb
+Bush_Stealth_B_Brief cat=stealth_bush H=1.150 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_B_LOD1 cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_B_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_A_Brief cat=stealth_bush H=1.200 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+ThapCanh cat=tower H=9.994 uv0=641895 tex=YES flags=OK mesh=Assets/Models/Environment/ThapCanh.glb
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B_Brief cat=stealth_bush H=1.150 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_B_LOD1 cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_B_Brief cat=stealth_bush H=1.150 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A_Brief cat=stealth_bush H=1.200 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B_LOD1 cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B_Brief cat=stealth_bush H=1.200 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A cat=stealth_bush H=1.194 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A cat=stealth_bush H=1.200 uv0=0 tex=YES flags=SIZE_bush_1.20;NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A cat=stealth_bush H=1.200 uv0=0 tex=YES flags=SIZE_bush_1.20;NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_B_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Nung_Stilt_House_12_11 cat=stilt H=7.000 uv0=642256 tex=YES flags=OK mesh=Assets/Models/MapComplete/Nung_Stilt_House.glb
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A cat=stealth_bush H=0.948 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B cat=stealth_bush H=0.871 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_B_Brief cat=stealth_bush H=1.150 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_B_Brief cat=stealth_bush H=1.150 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_B_Brief cat=stealth_bush H=1.200 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A_Brief cat=stealth_bush H=1.200 uv0=1953220 tex=YES flags=SIZE_bush_1.20 mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_B cat=stealth_bush H=1.194 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_B cat=stealth_bush H=1.194 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_B_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Hen_House_9_-12 cat=hen H=3.496 uv0=1272034 tex=YES flags=OK mesh=Assets/Models/MapComplete/Hen_House.glb
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_LOD1 cat=stealth_bush H=1.033 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_A_Brief cat=stealth_bush H=1.150 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_A cat=stealth_bush H=1.144 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset
+Bush_Stealth_A_Brief cat=stealth_bush H=1.200 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_B_Brief cat=stealth_bush H=1.200 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_A_Brief cat=stealth_bush H=1.200 uv0=1953220 tex=YES flags=SIZE_bush_1.20 mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_A_Brief cat=stealth_bush H=1.200 uv0=1953220 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_A.glb
+Bush_Stealth_B_Brief cat=stealth_bush H=1.150 uv0=2225969 tex=YES flags=OK mesh=Assets/Models/MapComplete/Bush_Stealth_B.glb
+Bush_Stealth_B_LOD1 cat=stealth_bush H=1.150 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 3.asset
+Bush_Stealth_B cat=stealth_bush H=1.200 uv0=0 tex=YES flags=NOUV_uv0=0_tex=True_green=False_decim=True mesh=Assets/Models/Generated/Decimated/mesh_LOD 10.asset

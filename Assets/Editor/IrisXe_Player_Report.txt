@@ -1,0 +1,18 @@
+=== Iris Xe Player Profile ===
+Date: 2026-07-12T10:44:09.0191055+07:00
+Target: i7-1255U / Iris Xe / 24GB — balanced (not Very Low, not Ultra)
+StandaloneDefaultQuality=3
+Patched High quality block in QualitySettings.asset
+Quality=High index=3 lodBias=1.15 shadowDist=38 softShadows=All MSAA=2
+URP renderScale=0.85 shadowDist=38 mainShadowMap=1024 soft=ON(med) addLights=2 addShadows=OFF MSAA=2 cascades=2
+PostFX profile present — Bloom not found (left as-is, PostFX kept)
+Volume 'Global Volume (PostFX)' weight=1 enabled
+ProximityStreamer 'ProximityStreamer' enabled=False
+ProximityStreamer already OFF
+LODGroups tuned: veg=532 house=44 other=353 total=952
+  veg thr≈0.50/0.20/0.06  house thr≈0.36/0.14/0.04  fade=None
+Screenshot=Assets/Editor/DeepAudit/IrisXe_Player_GameView.png
+SCENE_SAVED=Assets/Scenes/Level1_Realistic.unity
+URP_SAVED=Assets/Settings/KimDong_URP.asset
+ProximityStreamer=OFF (prefer LOD)
+DONE

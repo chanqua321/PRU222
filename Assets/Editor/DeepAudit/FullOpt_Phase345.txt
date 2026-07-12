@@ -1,0 +1,4 @@
+FullOpt Phases 3-5 2026-07-12T03:01:36.9604289+07:00
+Phase3 textures touched=14 skippedHero=27
+Phase4 enableInstancing set on 118 materials
+Phase5 LOD2 shadow off count=579

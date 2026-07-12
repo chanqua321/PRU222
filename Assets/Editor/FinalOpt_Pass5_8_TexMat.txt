@@ -1,0 +1,29 @@
+=== PASS 5 VSAFE — TEXTURE ===
+Date: 2026-07-12 01:44:28
+Used textures referenced by scene: 146
+Mipmaps newly enabled: 0 alreadyOn=0 non2D=146
+Crunch: SKIPPED (lossy; no auto without visual proof). alreadyCrunched=0
+NO blanket 4K→1K. 4K samples: 
+Size buckets:
+
+=== PASS 6 VSAFE — LIGHT ===
+Light TorchLight type=Point mode=Realtime shadows=None int=3.5 enabled=True active=True
+Light TorchLight type=Point mode=Realtime shadows=None int=3.5 enabled=True active=True
+Light TorchLight type=Point mode=Realtime shadows=None int=3.5 enabled=True active=True
+Light TorchLight type=Point mode=Realtime shadows=None int=3.5 enabled=True active=True
+Light TorchLight type=Point mode=Realtime shadows=None int=3.5 enabled=True active=True
+Light TorchLight type=Point mode=Realtime shadows=None int=3.5 enabled=True active=True
+Light TorchLight type=Point mode=Realtime shadows=None int=3.5 enabled=True active=True
+Light TorchLight type=Point mode=Realtime shadows=None int=3.5 enabled=True active=True
+Light Sun_GoldenHour type=Directional mode=Realtime shadows=Soft int=1.15 enabled=True active=True
+Torches kept Realtime (no bake): 8
+Rim_GodRay: NOT PRESENT (good)
+Quality shadowDistance=50 (keep ~50)
+URP shadowDistance=50 mainLightShadows=True renderScale=1
+Lightmap bake: SKIPPED (Iris Xe TDR risk + visual preservation)
+
+=== PASS 7-8 VSAFE — FOLIAGE INSTANCING + MAT MERGE ===
+Instancing ensure-on (any mat): forced=0 totalMats=47
+Density cut: SKIPPED (no near-camera foliage deletion)
+Material merge identical clones: SKIPPED (prior Pass8 remapped 669 then needed restore — too risky)
+Deduplicate textures: SKIPPED unless identical — not auto-merging

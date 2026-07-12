@@ -1,0 +1,20 @@
+Iris Xe emergency GPU profile (applied 2026-07-12)
+====================================================
+Symptom: "Failed to present D3D11 swapchain due to device reset/removed"
+= Windows GPU TDR — Iris Xe timed out presenting a frame. Editor may quit.
+
+Applied cuts (keep house textures; do NOT re-enable million-tri everywhere):
+- URP KimDong_URP: renderScale 0.65, MSAA Off, shadows OFF, soft shadows Off,
+  additional lights 0, shadow map 256, LUT 16, flares Off
+- Quality: Very Low (index 0), shadowDistance 15
+- PlayerProximityStreamer: enable 22m / disable 28m, leaves 20/30 (renderer only),
+  mountains cull 40m, scan 0.5s, maxEnablesPerTick 48, OnDisable skips ExitPlay restore
+- Scene: Sun shadows Off, Global Volume (PostFX) weight 0
+
+Safe reopen:
+1. Open project — wait for import / compiling to finish (bottom-right spinner gone)
+2. Game view Scale = 0.5x before Play
+3. Then Play. Do NOT Play during import.
+4. If TDR again → discrete GPU or cut mesh further (keep emergency radii).
+
+Re-enable PostFX later: set Global Volume (PostFX) weight back to 1 when GPU is healthy.

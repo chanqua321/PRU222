@@ -1,0 +1,41 @@
+{
+  "mesh": "Bush_Stealth_A",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Bush_Stealth_A.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 4417686,
+      "verts": 718677,
+      "tris": 1472562,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Stealth_A\\Bush_Stealth_A_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1546188,
+      "verts": 240094,
+      "tris": 515396,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Stealth_A\\Bush_Stealth_A_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 530118,
+      "verts": 70749,
+      "tris": 176706,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Stealth_A\\Bush_Stealth_A_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

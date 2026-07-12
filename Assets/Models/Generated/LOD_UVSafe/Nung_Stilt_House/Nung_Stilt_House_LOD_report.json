@@ -1,0 +1,41 @@
+{
+  "mesh": "Nung_Stilt_House",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Nung_Stilt_House.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 3197772,
+      "verts": 529248,
+      "tris": 1065924,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Nung_Stilt_House\\Nung_Stilt_House_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1119216,
+      "verts": 182822,
+      "tris": 373072,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Nung_Stilt_House\\Nung_Stilt_House_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 383730,
+      "verts": 60241,
+      "tris": 127910,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Nung_Stilt_House\\Nung_Stilt_House_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

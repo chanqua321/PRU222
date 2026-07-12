@@ -1,0 +1,77 @@
+matchedRenderers=19
+GO=Forest_Backdrop_95_-25 | mesh=Forest_Backdrop_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Forest_Backdrop_P2LOD.asset
+  verts=5243 tris=13592 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=8.06 lossyScale=(1.15, 1.15, 1.15) boundsH=0.92
+GO=Outpost_Prop_A_84_11 | mesh=mesh_LOD 9 | path=Assets/Models/Generated/Decimated/mesh_LOD 9.asset
+  verts=7043 tris=16032 uv0=0 uv1=0 hasUV=False P2=False
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=3.01 lossyScale=(0.45, 0.45, 0.45) boundsH=0.40
+GO=Outpost_OilDrum_87_-4 | mesh=mesh_LOD 11 | path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset
+  verts=7323 tris=19266 uv0=0 uv1=0 hasUV=False P2=False
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=3.51 lossyScale=(0.65, 0.65, 0.65) boundsH=1.23
+GO=Nung_Stilt_House_-6_2 | mesh=Nung_Stilt_House_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Nung_Stilt_House_P2LOD.asset
+  verts=35948 tris=94340 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=6.88 lossyScale=(3.16, 3.16, 3.16) boundsH=5.98
+GO=Outpost_OilDrum_85_-3 | mesh=mesh_LOD 11 | path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset
+  verts=7323 tris=19266 uv0=0 uv1=0 hasUV=False P2=False
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=5.49 lossyScale=(0.70, 0.70, 0.70) boundsH=1.33
+GO=Forest_Backdrop_25_24 | mesh=Forest_Backdrop_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Forest_Backdrop_P2LOD.asset
+  verts=5243 tris=13592 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=7.88 lossyScale=(1.20, 1.20, 1.20) boundsH=0.96
+GO=Outpost_OilDrum | mesh=mesh_LOD 11 | path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset
+  verts=7323 tris=19266 uv0=0 uv1=0 hasUV=False P2=False
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=4.26 lossyScale=(0.46, 0.46, 0.46) boundsH=0.87
+GO=Outpost_Prop_C_90_10 | mesh=Outpost_Prop_C_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Outpost_Prop_C_P2LOD.asset
+  verts=13805 tris=38494 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=3.36 lossyScale=(0.45, 0.45, 0.45) boundsH=0.85
+GO=Outpost_Prop_B_94_-4 | mesh=Outpost_Prop_B_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Outpost_Prop_B_P2LOD.asset
+  verts=11988 tris=30264 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=3.53 lossyScale=(0.50, 0.50, 0.50) boundsH=0.95
+GO=ChoiCanh | mesh=ChoiCanh_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/ChoiCanh_P2LOD.asset
+  verts=18081 tris=41688 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]=_matte shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=8.06 lossyScale=(5.26, 5.26, 5.26) boundsH=10.00
+GO=Nung_Stilt_House_12_11 | mesh=Nung_Stilt_House_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Nung_Stilt_House_P2LOD.asset
+  verts=35948 tris=94340 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=5.13 lossyScale=(3.27, 3.27, 3.27) boundsH=6.18
+GO=Distant_Mountains_55_28 | mesh=Distant_Mountains_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Distant_Mountains_P2LOD.asset
+  verts=6834 tris=14778 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=8.23 lossyScale=(1.60, 1.60, 1.60) boundsH=0.64
+GO=Outpost_Tent_82_-9 | mesh=Outpost_Tent_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Outpost_Tent_P2LOD.asset
+  verts=15156 tris=62772 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=5.18 lossyScale=(0.70, 0.70, 0.70) boundsH=0.61
+GO=Distant_Mountains_70_-30 | mesh=Distant_Mountains_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Distant_Mountains_P2LOD.asset
+  verts=6834 tris=14778 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=8.43 lossyScale=(1.50, 1.50, 1.50) boundsH=0.60
+GO=Hen_House_9_-12 | mesh=Hen_House_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Hen_House_P2LOD.asset
+  verts=32466 tris=82498 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=4.63 lossyScale=(1.85, 1.85, 1.85) boundsH=3.50
+GO=Outpost_Prop_A | mesh=mesh_LOD 9 | path=Assets/Models/Generated/Decimated/mesh_LOD 9.asset
+  verts=7043 tris=16032 uv0=0 uv1=0 hasUV=False P2=False
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=3.43 lossyScale=(0.74, 0.74, 0.74) boundsH=0.66
+GO=Nung_Stilt_House_1_-9 | mesh=Nung_Stilt_House_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Nung_Stilt_House_P2LOD.asset
+  verts=35948 tris=94340 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=6.78 lossyScale=(3.42, 3.42, 3.42) boundsH=6.48
+GO=ThapCanh | mesh=ThapCanh_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/ThapCanh_P2LOD.asset
+  verts=16419 tris=36218 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]=_matte shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=7.17 lossyScale=(11.13, 11.13, 11.13) boundsH=9.99
+GO=Hen_House_-3_7 | mesh=Hen_House_P2LOD | path=Assets/Models/Generated/Decimated_Pass2/Hen_House_P2LOD.asset
+  verts=32466 tris=82498 uv0=0 uv1=0 hasUV=False P2=True
+  pink=False noTex=True mats=[0]= shader=Shader Graphs/glTF-pbrMetallicRoughness tex=NO_TEX col=FF00FFFF
+  worldY=5.23 lossyScale=(1.85, 1.85, 1.85) boundsH=3.50

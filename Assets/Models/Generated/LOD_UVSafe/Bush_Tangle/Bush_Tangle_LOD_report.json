@@ -1,0 +1,41 @@
+{
+  "mesh": "Bush_Tangle",
+  "input": "D:\\KD\\Assets\\Models\\MapComplete\\Bush_Tangle.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 3293454,
+      "verts": 525991,
+      "tris": 1097818,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Tangle\\Bush_Tangle_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1152708,
+      "verts": 169200,
+      "tris": 384236,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Tangle\\Bush_Tangle_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 395214,
+      "verts": 42951,
+      "tris": 131738,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Tangle\\Bush_Tangle_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

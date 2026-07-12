@@ -1,0 +1,16 @@
+=== FINAL OPT ABORTED — RESTORE SUMMARY ===
+Date: 2026-07-12 01:32:08
+Action: Discarded unsaved Final Opt Pass2-8 scene edits by reloading Level1_Realistic from disk.
+Then applied ONLY quality restore (no mesh LOD swaps):
+- KimDong_URP from commit 93e320f: renderScale=1, shadowDist=50, MSAA=2, main+soft shadows ON
+- Quality=High, shadowDistance=50, shadows=All
+- Sun_GoldenHour Soft shadows, strength=0.86, intensity=1.15
+- Rim_GodRay OFF
+- Global Volume (PostFX) weight=1
+- ProximityStreamer DISABLED
+- metallicFactor cleared on env materials (Meshy import fix)
+- Kim Dong/Restore Hero Building Meshes menu run
+- LODGroups after reload: 533 (pre-FinalOpt)
+- Houses: MapComplete/Nung_Stilt_House.glb with UV
+Screenshots: Assets/Screenshots/FinalOpt_ABORT_Restored_Village-1.png
+NO further mesh swaps / quality reduction. Final Opt only if pixel-level look preserved.

@@ -1,0 +1,12 @@
+FullOpt PlayMode Sample 2026-07-12T03:09:32.0884624+07:00
+frames=4 seconds=12.16
+avgFPS=0.33 avgMs=3039.69
+minFPS=0.17 maxFPS=9.91
+allocatedMB=5808.7
+reservedMB=6132.0
+UnityStats.triangles=297760517
+UnityStats.vertices=297354191
+UnityStats.drawCalls=998
+UnityStats.setPassCalls=41
+UnityStats.frameTime=4.744241
+UnityStats.renderTime=4.740683

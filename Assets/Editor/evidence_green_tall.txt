@@ -1,0 +1,94 @@
+=== TALL uv0=0 near village (H>4, dist to 6,1 < 80) ===
+tallCount=63
+Ancient_Tree H=12.83 dist=52.2 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(54.35, 12.67, -18.61) gap=3.45
+Ancient_Tree H=13.10 dist=45.8 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(45.97, 10.95, 23.31) gap=0.37
+Ancient_Tree H=13.81 dist=27.2 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(14.93, 11.00, 26.71) gap=0.13
+Ancient_Tree H=13.84 dist=53.9 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(53.58, 14.12, -24.36) gap=3.62
+Ancient_Tree H=14.34 dist=64.0 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(64.49, 11.15, 26.85) gap=0.37
+Ancient_Tree H=14.83 dist=54.3 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(56.73, 13.81, 20.35) gap=3.86
+Ancient_Tree H=15.93 dist=46.1 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(48.48, 11.26, -16.86) gap=0.30
+Ancient_Tree H=15.99 dist=44.6 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(46.08, 14.52, 20.41) gap=3.01
+Ancient_Tree H=16.67 dist=52.0 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(52.75, 14.84, -21.69) gap=2.99
+Ancient_Tree H=17.46 dist=46.8 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(47.17, 15.08, -21.31) gap=2.53
+Bamboo_Grove H=6.56 dist=31.4 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(28.48, 11.36, -20.92) gap=5.50
+Bamboo_Grove H=7.50 dist=15.4 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(-4.10, 7.84, 12.61) gap=0.48
+Bamboo_Grove H=7.50 dist=15.4 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(-4.10, 7.84, 12.61) gap=0.48
+Bamboo_Grove H=7.50 dist=15.4 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(-4.10, 7.84, 12.61) gap=0.48
+Bamboo_Grove H=7.50 dist=15.4 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(-4.10, 7.84, 12.61) gap=0.48
+Bamboo_Grove H=7.50 dist=27.6 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(30.50, 5.71, 13.71) gap=-0.77
+Bamboo_Grove H=7.50 dist=27.6 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(30.50, 5.71, 13.71) gap=-0.77
+Bamboo_Grove H=7.50 dist=27.6 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(30.50, 5.71, 13.71) gap=-0.77
+Bamboo_Grove H=7.50 dist=50.9 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(55.20, 7.31, -12.09) gap=1.41
+Bamboo_Grove H=7.50 dist=50.9 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(55.20, 7.31, -12.09) gap=1.42
+Bamboo_Grove H=7.50 dist=50.9 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(55.20, 7.31, -12.09) gap=1.42
+Bamboo_Grove H=7.50 dist=54.4 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(59.10, 7.33, 12.81) gap=1.63
+Bamboo_Grove H=7.50 dist=54.4 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(59.10, 7.33, 12.81) gap=1.63
+Bamboo_Grove H=8.41 dist=28.6 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(25.69, 12.50, -19.74) gap=6.14
+Bamboo_Grove H=8.61 dist=34.1 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(11.71, 13.26, -32.68) gap=4.92
+Bamboo_Grove H=9.50 dist=27.0 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(24.73, 12.99, -18.45) gap=6.29
+Bamboo_Grove_100_-14 H=7.50 dist=26.0 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(-14.72, 7.54, -14.72) gap=0.00
+Bamboo_Grove_70_14 H=7.50 dist=46.0 uv0=0 mesh=mesh_LOD 11 path=Assets/Models/Generated/Decimated/mesh_LOD 11.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(50.60, 6.83, 12.00) gap=0.00
+Cay H=10.31 dist=31.1 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(30.04, 7.79, -18.73) gap=0.21
+Cay H=11.17 dist=28.3 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(29.64, 7.95, -14.57) gap=0.31
+Cay H=11.33 dist=55.0 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat=Cay_Lit_v3 col=RGBA(0.50, 0.55, 0.34, 1.00) greenish=True pos=(54.28, 9.59, 27.25) gap=0.02
+Cay H=11.34 dist=37.5 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(39.24, 9.70, 18.29) gap=0.91
+Cay H=11.52 dist=40.7 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(41.31, 10.39, 21.07) gap=1.28
+Cay H=11.70 dist=62.5 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat=Cay_Silhouette_1 col=RGBA(0.19, 0.21, 0.18, 0.50) greenish=False pos=(-15.60, 10.15, -57.69) gap=0.39
+Cay H=11.84 dist=65.5 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat=Cay_Lit_v3 col=RGBA(0.50, 0.55, 0.34, 1.00) greenish=True pos=(68.34, 9.36, 21.33) gap=-0.12
+Cay H=12.11 dist=26.4 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat=Cay_Silhouette_1 col=RGBA(0.19, 0.21, 0.18, 0.50) greenish=False pos=(23.72, 8.34, -18.58) gap=0.35
+Cay H=12.21 dist=47.1 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat= col=RGBA(1.00, 1.00, 1.00, 1.00) greenish=True pos=(49.53, 9.44, -17.20) gap=0.29
+Cay H=12.42 dist=33.4 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat=Cay_Silhouette_0 col=RGBA(0.31, 0.35, 0.26, 0.80) greenish=True pos=(-14.92, 10.41, -25.05) gap=0.43
+Cay H=12.90 dist=39.1 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat=Cay_Silhouette_0 col=RGBA(0.31, 0.35, 0.26, 0.80) greenish=True pos=(-10.80, 10.75, 36.27) gap=0.24
+Cay H=13.22 dist=32.4 uv0=0 mesh=mesh_LOD 19 path=Assets/Models/Generated/Decimated/mesh_LOD 19.asset mat=Cay_Silhouette_1 col=RGBA(0.19, 0.21, 0.18, 0.50) greenish=False pos=(34.51, 9.97, 16.22) gap=0.21
+=== TINY HOUSE-LIKE === count=0
+=== LARGE/FLOATING PRIMS === count=181
+BambooBasket mesh=Cylinder size=(0.45, 0.36, 0.45) gap=8.49 pos=(1.50, 12.06, 9.00) path==== MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Village_StoryDress/BambooBasket
+BambooBasket mesh=Cylinder size=(0.45, 0.36, 0.45) gap=8.49 pos=(10.00, 11.23, -8.50) path==== MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Village_StoryDress/BambooBasket
+BambooBasket mesh=Cylinder size=(0.45, 0.36, 0.45) gap=8.49 pos=(-3.00, 12.31, -8.00) path==== MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Village_StoryDress/BambooBasket
+Beacon mesh=Cylinder size=(0.28, 3.50, 0.28) gap=-0.06 pos=(58.00, 3.57, 0.00) path==== PLAYTHROUGH RIG ===/Waypoints/WP_TUT_LoiSuoiXoaMui/Beacon
+Beacon mesh=Cylinder size=(0.28, 3.50, 0.28) gap=-0.08 pos=(26.00, 4.09, -2.00) path==== PLAYTHROUGH RIG ===/Waypoints/WP_TUT_NupBui/Beacon
+Beacon mesh=Cylinder size=(0.28, 3.50, 0.28) gap=-0.18 pos=(44.00, 4.33, -4.00) path==== PLAYTHROUGH RIG ===/Waypoints/WP_TUT_NguyTrangTrau/Beacon
+Beacon mesh=Cylinder size=(0.28, 3.50, 0.28) gap=-0.28 pos=(85.00, 4.34, 0.00) path==== PLAYTHROUGH RIG ===/Waypoints/WP_DANGER_TramGac/Beacon
+Beacon mesh=Cylinder size=(0.50, 6.00, 0.50) gap=-0.14 pos=(104.00, 6.09, 0.00) path==== PLAYTHROUGH RIG ===/EXTRACTION_Zone/Beacon
+FallenLog mesh=Cylinder size=(0.83, 0.29, 3.58) gap=-0.06 pos=(22.57, 2.21, -19.64) path==== MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog
+FallenLog mesh=Cylinder size=(1.52, 0.20, 1.90) gap=-0.01 pos=(23.75, 2.00, 10.24) path==== MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog
+FallenLog mesh=Cylinder size=(2.47, 0.30, 1.43) gap=-0.16 pos=(71.78, 2.05, -10.95) path==== MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog
+FallenLog mesh=Cylinder size=(2.60, 0.24, 1.17) gap=-0.29 pos=(99.21, 2.89, -6.47) path==== MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog
+FallenLog mesh=Cylinder size=(2.75, 0.31, 1.60) gap=0.01 pos=(12.05, 4.04, -20.03) path==== MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog
+FallenLog mesh=Cylinder size=(2.97, 0.33, 2.56) gap=-0.32 pos=(43.00, 2.87, -10.50) path==== MAP CHAN THAT (DOC) ===/Landmark/FallenLog
+FallenLog mesh=Cylinder size=(3.35, 0.27, 0.76) gap=-0.15 pos=(64.28, 2.94, -17.67) path==== MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog
+Flame mesh=Sphere size=(0.18, 0.18, 0.18) gap=3.94 pos=(3.00, 7.75, -3.00) path==== MAP CHAN THAT (DOC) ===/BoiCanh_Props/Den_Duoc/TorchLight/Flame
+Flame mesh=Sphere size=(0.18, 0.18, 0.18) gap=3.94 pos=(54.00, 6.62, 3.00) path==== MAP CHAN THAT (DOC) ===/BoiCanh_Props/Den_Duoc/TorchLight/Flame
+Flame mesh=Sphere size=(0.18, 0.18, 0.18) gap=3.94 pos=(74.00, 6.34, -2.00) path==== MAP CHAN THAT (DOC) ===/BoiCanh_Props/Den_Duoc/TorchLight/Flame
+Flame mesh=Sphere size=(0.18, 0.18, 0.18) gap=3.94 pos=(8.00, 7.07, 3.00) path==== MAP CHAN THAT (DOC) ===/BoiCanh_Props/Den_Duoc/TorchLight/Flame
+Flame mesh=Sphere size=(0.18, 0.18, 0.18) gap=3.94 pos=(82.00, 6.92, -9.00) path==== MAP CHAN THAT (DOC) ===/BoiCanh_Props/Den_Duoc/TorchLight/Flame
+Flame mesh=Sphere size=(0.18, 0.18, 0.18) gap=3.94 pos=(90.00, 7.01, 9.00) path==== MAP CHAN THAT (DOC) ===/BoiCanh_Props/Den_Duoc/TorchLight/Flame
+Flame mesh=Sphere size=(0.18, 0.18, 0.18) gap=3.94 pos=(96.00, 6.84, 2.00) path==== MAP CHAN THAT (DOC) ===/BoiCanh_Props/Den_Duoc/TorchLight/Flame
+Flame mesh=Sphere size=(0.18, 0.18, 0.18) gap=3.96 pos=(62.00, 6.10, -3.00) path==== MAP CHAN THAT (DOC) ===/BoiCanh_Props/Den_Duoc/TorchLight/Flame
+MCP_TreeBase_Branch_0 mesh=Cylinder size=(1.01, 1.60, 1.01) gap=0.00 pos=(5.13, 4.26, 25.50) path=MCP_VillageBelievable/MCP_TreeBase_Branch_0
+MCP_TreeBase2_Branch_0 mesh=Cylinder size=(1.05, 1.50, 1.05) gap=0.00 pos=(5.33, 4.19, 25.40) path=MCP_VillageBelievable/MCP_TreeBase2_Branch_0
+MCP_TreeBase2_Branch_2 mesh=Cylinder size=(1.00, 1.50, 1.00) gap=0.00 pos=(38.88, 3.58, -18.17) path=MCP_VillageBelievable/MCP_TreeBase2_Branch_2
+MCP_TreeBase2_Branch_4 mesh=Cylinder size=(0.94, 1.50, 0.94) gap=0.00 pos=(39.93, 3.65, -18.51) path=MCP_VillageBelievable/MCP_TreeBase2_Branch_4
+MCP_TreeBase2_Branch_6 mesh=Cylinder size=(1.05, 1.50, 1.05) gap=0.00 pos=(-11.90, 4.83, 35.77) path=MCP_VillageBelievable/MCP_TreeBase2_Branch_6
+Reed mesh=Cube size=(0.04, 1.00, 0.04) gap=0.00 pos=(1.15, 4.26, 3.15) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.00, 0.04) gap=0.00 pos=(4.02, 4.08, -0.26) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.01, 0.04) gap=0.00 pos=(1.12, 4.27, 3.15) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.01, 0.04) gap=0.00 pos=(2.34, 4.15, 2.96) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.01, 0.04) gap=0.00 pos=(58.40, 2.39, -5.49) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.03, 0.04) gap=0.00 pos=(-0.96, 4.34, 3.98) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.03, 0.04) gap=0.00 pos=(-1.31, 4.22, -6.36) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.03, 0.04) gap=0.00 pos=(-3.47, 4.39, 0.19) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.04, 0.04) gap=0.00 pos=(52.20, 3.31, -2.02) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.05, 0.04) gap=0.00 pos=(-2.46, 4.43, -3.60) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.06, 0.04) gap=0.00 pos=(-1.49, 4.45, -3.33) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.06, 0.04) gap=0.00 pos=(-5.65, 4.41, 1.45) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.06, 0.04) gap=0.00 pos=(57.61, 2.49, -3.35) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.07, 0.04) gap=0.00 pos=(-1.77, 4.46, -3.20) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.07, 0.04) gap=0.00 pos=(4.79, 4.03, 1.82) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.07, 0.04) gap=0.00 pos=(60.45, 2.54, 4.10) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.08, 0.04) gap=0.00 pos=(55.64, 2.77, -4.90) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.08, 0.04) gap=0.00 pos=(58.53, 2.42, -5.59) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.10, 0.04) gap=0.00 pos=(3.57, 4.19, -0.62) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.11, 0.04) gap=0.00 pos=(-0.85, 4.40, 3.74) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.11, 0.04) gap=0.00 pos=(3.54, 4.04, 4.05) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed
+Reed mesh=Cube size=(0.04, 1.12, 0.04) gap=0.00 pos=(3.93, 4.15, -0.32) path=LiveEnvPass_Dressing/Bridge_Dressing/Reed

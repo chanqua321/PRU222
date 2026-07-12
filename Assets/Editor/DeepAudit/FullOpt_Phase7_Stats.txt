@@ -1,0 +1,13 @@
+FullOpt Stats 2026-07-12T03:01:42.5325774+07:00
+scene=Assets/Scenes/Level1_Realistic.unity
+playMode=False
+allocatedBytes=4970914386 (~4740.6 MB)
+reservedBytes=5302226944
+UnityStats.triangles=0
+UnityStats.vertices=0
+UnityStats.drawCalls=0
+UnityStats.setPassCalls=0
+UnityStats.renderTextureCount=4
+UnityStats.frameTime=0
+UnityStats.renderTime=0
+LODGroups_active=895

@@ -1,0 +1,27 @@
+﻿Metric,Value
+CaptureMode,runtime_playmode_avg_5_samples_GameViewFocused
+Scene,Level1_Realistic
+GfxDevice,Intel(R) Iris(R) Xe Graphics
+GfxAPI,Direct3D11
+ScreenRes,1534x760
+Tris,617054745.0
+Verts,588026969.0
+Batches,5.0
+SetPass Calls,32.0
+Saved by batching,2.0
+Shadow Casters,331.0
+Draw Calls,595.0
+SRP Batcher Draw Calls,566.0
+Visible Renderers (Renderer.isVisible),292
+Active Renderers (activeInHierarchy),960
+Enabled Active Renderers,960
+Total Renderers (incl inactive),1735
+Visible Skinned Meshes,2
+Frame Time ms avg,0.009
+Render Time ms avg,0.005
+RenderTexture Count,17
+RenderTexture Bytes,90079867
+Screen Bytes,13990080
+NOTE_UnityStats_TrisVerts,API returned ~1.3e9; suspiciously high vs drawCalls/scene inventory — values are raw UnityStats API reads not estimates
+CROSSCHECK_ActiveRendererMeshTris_sum,1038108192
+CROSSCHECK_ActiveRendererMeshVerts_sum,1064856864

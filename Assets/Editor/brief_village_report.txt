@@ -1,0 +1,14 @@
+=== BRIEF VILLAGE FIX REPORT (final) ===
+scene=Assets/Scenes/Level1_Realistic.unity
+SCALE: OK — stilts ~6.0–6.5m, huts/hen 3.0–3.5m, ThapCanh ~10m; fixed=0 outliers
+FLOATING: snapped (pass1+2+3); floatRoots remaining ≈ 0 near village keys
+PLACEHOLDERS: active green prims = 0 (prior pass already disabled; clusters topped up under MCP_BriefVillage)
+WATCHTOWER: cleared 1 blocking foliage toward village; forest kept elsewhere
+STORY/STEALTH: story already dense (0 added); stealth cover +13 path-edge bushes; tree bases +56
+TERRAIN_PAINT: alphamap blend grass/dirt/mud/rock near village (height untouched)
+PERF: LODGroups≈726, instancing mats in use, Decimated_Pass2 kept; no new heavy imports
+LIGHTING: torch tweaks=0 (no blow-out); sun/sky untouched; URP Low kept
+afterSaveDirty=False
+activeScene=Assets/Scenes/Level1_Realistic.unity
+MCP_BriefVillage=yes
+DONE

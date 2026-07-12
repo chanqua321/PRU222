@@ -1,0 +1,59 @@
+=== P2LOD / mesh_LOD UV AUDIT ===
+Bamboo_Grove_P2LOD.asset | tris=14,505 verts=6,187 uv0=0 NOUV-SKIP
+Buffalo_P2LOD.asset | tris=20,552 verts=9,742 uv0=0 NOUV-SKIP
+Bush_Dense_P2LOD.asset | tris=39,958 verts=12,260 uv0=0 NOUV-SKIP
+Bush_Highland_P2LOD.asset | tris=18,808 verts=6,454 uv0=0 NOUV-SKIP
+Bush_Stealth_A_P2LOD.asset | tris=36,774 verts=12,118 uv0=0 NOUV-SKIP
+Bush_Stealth_B_P2LOD.asset | tris=51,458 verts=14,085 uv0=0 NOUV-SKIP
+Bush_Thick_P2LOD.asset | tris=18,412 verts=7,031 uv0=0 NOUV-SKIP
+ChoiCanh_P2LOD.asset | tris=41,688 verts=18,081 uv0=0 NOUV-SKIP
+Da_P2LOD.asset | tris=17,524 verts=7,089 uv0=0 NOUV-SKIP
+Distant_Mountains_P2LOD.asset | tris=14,778 verts=6,834 uv0=0 NOUV-SKIP
+Forest_Backdrop_P2LOD.asset | tris=13,592 verts=5,243 uv0=0 NOUV-SKIP
+Ground_Path_Tile_P2LOD.asset | tris=21,664 verts=9,649 uv0=0 NOUV-SKIP
+Guard_Dog_P2LOD.asset | tris=51,478 verts=24,369 uv0=0 NOUV-SKIP
+Hen_House_P2LOD.asset | tris=82,498 verts=32,466 uv0=0 NOUV-SKIP
+Nung_Stilt_House_P2LOD.asset | tris=94,340 verts=35,948 uv0=0 NOUV-SKIP
+Outpost_Prop_B_P2LOD.asset | tris=30,264 verts=11,988 uv0=0 NOUV-SKIP
+Outpost_Prop_C_P2LOD.asset | tris=38,494 verts=13,805 uv0=0 NOUV-SKIP
+Outpost_Tent_P2LOD.asset | tris=62,772 verts=15,156 uv0=0 NOUV-SKIP
+Riverbank_Curved_P2LOD.asset | tris=11,992 verts=5,591 uv0=0 NOUV-SKIP
+Riverbank_Modular_P2LOD.asset | tris=15,654 verts=4,333 uv0=0 NOUV-SKIP
+ThapCanh_P2LOD.asset | tris=36,218 verts=16,419 uv0=0 NOUV-SKIP
+Thu_P2LOD.asset | tris=60,979 verts=25,839 uv0=0 NOUV-SKIP
+Village_Prop_A_P2LOD.asset | tris=4,246 verts=2,004 uv0=0 NOUV-SKIP
+Village_Prop_B_P2LOD.asset | tris=9,288 verts=2,935 uv0=0 NOUV-SKIP
+Village_Prop_C_P2LOD.asset | tris=40,346 verts=19,208 uv0=0 NOUV-SKIP
+Village_Prop_D_P2LOD.asset | tris=43,930 verts=21,279 uv0=0 NOUV-SKIP
+Village_Prop_E_P2LOD.asset | tris=33,838 verts=13,640 uv0=0 NOUV-SKIP
+Village_Prop_F_P2LOD.asset | tris=28,312 verts=9,466 uv0=0 NOUV-SKIP
+Village_Prop_G_P2LOD.asset | tris=16,450 verts=5,691 uv0=0 NOUV-SKIP
+Village_Prop_H_P2LOD.asset | tris=10,132 verts=4,643 uv0=0 NOUV-SKIP
+P2LOD with UV: 0 / without: 30
+Decimated/mesh_LOD 1.asset tris=33,016 uv0=0
+Decimated/mesh_LOD 10.asset tris=37,489 uv0=0
+Decimated/mesh_LOD 11.asset tris=19,266 uv0=0
+Decimated/mesh_LOD 12.asset tris=84,574 uv0=0
+Decimated/mesh_LOD 13.asset tris=40,374 uv0=0
+Decimated/mesh_LOD 14.asset tris=131,788 uv0=0
+Decimated/mesh_LOD 15.asset tris=8,552 uv0=0
+Decimated/mesh_LOD 16.asset tris=18,761 uv0=0
+Decimated/mesh_LOD 17.asset tris=300,574 uv0=0
+Decimated/mesh_LOD 17_LOD.asset tris=285,750 uv0=0
+Decimated/mesh_LOD 18.asset tris=46,946 uv0=0
+Decimated/mesh_LOD 18_LOD.asset tris=44,372 uv0=0
+Decimated/mesh_LOD 19.asset tris=22,023 uv0=0
+Decimated/mesh_LOD 2.asset tris=20,824 uv0=0
+Decimated/mesh_LOD 20.asset tris=328,846 uv0=0
+Decimated/mesh_LOD 20_LOD.asset tris=301,566 uv0=0
+Decimated/mesh_LOD 21.asset tris=184,454 uv0=0
+Decimated/mesh_LOD 21_LOD.asset tris=167,132 uv0=0
+Decimated/mesh_LOD 22.asset tris=124,490 uv0=0
+Decimated/mesh_LOD 23.asset tris=10,604 uv0=0
+Decimated/mesh_LOD 24.asset tris=227,541 uv0=0
+Decimated/mesh_LOD 24_LOD.asset tris=194,967 uv0=0
+Decimated/mesh_LOD 25.asset tris=4,246 uv0=0
+Decimated/mesh_LOD 26.asset tris=239,999 uv0=0
+Decimated/mesh_LOD 26_LOD.asset tris=199,922 uv0=0
+Decimated sample withUV=0 noUV=25
+LODGroups active: 487 ok=472 brokenRef=15 empty=0 nouvChildHits=0

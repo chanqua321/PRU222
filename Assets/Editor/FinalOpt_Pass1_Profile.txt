@@ -1,0 +1,167 @@
+=== FINAL OPT PASS 1 — GPU PROFILE (READ-ONLY) ===
+Date: 2026-07-12 01:21:03
+Scene: Assets/Scenes/Level1_Realistic.unity
+Unity: 6000.4.6f1
+GFX API: Direct3D11
+GPU: Intel(R) Iris(R) Xe Graphics
+VRAM MB (SystemInfo): 12150
+System RAM MB: 24300
+CPU: 12th Gen Intel(R) Core(TM) i7-1255U
+Method: Mesh inventory (Edit Mode) + manage_graphics stats in Play Mode. Profiler GPU timer not available via MCP.
+
+--- SCENE MESH COST (Edit Mode, all active) ---
+Active Renderers (enabled+active): 959
+Active Mesh-bearing renderers counted: 957
+Total Triangles (sum of mesh tris x instances): 1,038,095,035
+Total Vertices (sum): 1,064,846,616
+Unique mesh assets in scene: 47
+Terrains: 1
+  Terrain 'Terrain_AAA' heightmapRes=513 detailRes=1024 treeInstances=0 alphamapRes=1024 size=(110.00, 7.00, 56.00)
+Lights active: 10
+  Light 'Sun_GoldenHour' type=Directional mode=Realtime shadows=Soft intensity=1.15 range=10.0
+  Light 'TorchLight' type=Point mode=Realtime shadows=None intensity=3.50 range=9.0
+  Light 'TorchLight' type=Point mode=Realtime shadows=None intensity=3.50 range=9.0
+  Light 'TorchLight' type=Point mode=Realtime shadows=None intensity=3.50 range=9.0
+  Light 'TorchLight' type=Point mode=Realtime shadows=None intensity=3.50 range=9.0
+  Light 'TorchLight' type=Point mode=Realtime shadows=None intensity=3.50 range=9.0
+  Light 'TorchLight' type=Point mode=Realtime shadows=None intensity=3.50 range=9.0
+  Light 'TorchLight' type=Point mode=Realtime shadows=None intensity=3.50 range=9.0
+  Light 'TorchLight' type=Point mode=Realtime shadows=None intensity=3.50 range=9.0
+  Light 'Rim_GodRay' type=Directional mode=Realtime shadows=None intensity=0.45 range=10.0
+LODGroups in scene: 533
+  ProximityStreamer on 'ProximityStreamer' enabled=False active=True
+ProximityStreamer components found: 1
+
+--- UnityStats (Editor snapshot; 0 if Game View idle) ---
+drawCalls: 1100
+setPassCalls: 31
+triangles: 1175397198
+vertices: 1186025788
+shadowCasters: 169
+renderTime: 0.0041681
+dynamicBatchedDrawCalls: 0
+staticBatchedDrawCalls: 0
+instancedBatchedDrawCalls: 0
+
+--- TOP 20 HEAVIEST (tris × instances) ---
+ 1.  | instances=243 | tris/mesh=1,219,296 | totalTris=296,288,928 | vertsTotal=392,430,420 | path=Assets/Models/MapComplete/Bush_Dense.glb
+ 2.  | instances=204 | tris/mesh=963,756 | totalTris=196,606,224 | vertsTotal=108,396,420 | path=Assets/Models/Environment/Da.glb
+ 3.  | instances=105 | tris/mesh=1,312,076 | totalTris=137,767,980 | vertsTotal=173,969,775 | path=Assets/Models/MapComplete/Bush_Highland.glb
+ 4.  | instances=40 | tris/mesh=1,472,562 | totalTris=58,902,480 | vertsTotal=78,128,800 | path=Assets/Models/MapComplete/Bush_Stealth_A.glb
+ 5.  | instances=29 | tris/mesh=1,997,222 | totalTris=57,919,438 | vertsTotal=69,649,416 | path=Assets/Models/MapComplete/Bush_Thick.glb
+ 6.  | instances=43 | tris/mesh=1,039,510 | totalTris=44,698,930 | vertsTotal=25,131,651 | path=Assets/Models/Environment/Cay.glb
+ 7.  | instances=29 | tris/mesh=1,469,044 | totalTris=42,602,276 | vertsTotal=64,553,101 | path=Assets/Models/MapComplete/Bush_Stealth_B.glb
+ 8.  | instances=20 | tris/mesh=1,837,540 | totalTris=36,750,800 | vertsTotal=23,899,420 | path=Assets/Models/MapComplete/Bamboo_Grove.glb
+ 9.  | instances=27 | tris/mesh=1,097,818 | totalTris=29,641,086 | vertsTotal=42,570,171 | path=Assets/Models/MapComplete/Bush_Tangle.glb
+10.  | instances=51 | tris/mesh=580,598 | totalTris=29,610,498 | vertsTotal=15,663,069 | path=Assets/Models/MapComplete/Village_Prop_C.glb
+11.  | instances=12 | tris/mesh=1,633,511 | totalTris=19,602,132 | vertsTotal=11,022,024 | path=Assets/Models/Environment_Extra/RockyOutcrop.glb
+12.  | instances=11 | tris/mesh=1,447,070 | totalTris=15,917,770 | vertsTotal=19,336,251 | path=Assets/Models/MapComplete/Ancient_Tree.glb
+13.  | instances=12 | tris/mesh=1,039,510 | totalTris=12,474,120 | vertsTotal=7,013,484 | path=Assets/Models/Environment_Extra/RockFormation.glb
+14.  | instances=12 | tris/mesh=909,652 | totalTris=10,915,824 | vertsTotal=6,307,476 | path=Assets/Models/Environment_Extra/StumpsRocksBamboo.glb
+15.  | instances=8 | tris/mesh=1,130,370 | totalTris=9,042,960 | vertsTotal=4,734,592 | path=Assets/Models/MapComplete/Village_Prop_E.glb
+16.  | instances=9 | tris/mesh=870,898 | totalTris=7,838,082 | vertsTotal=4,260,672 | path=Assets/Models/MapComplete/Village_Prop_F.glb
+17.  | instances=3 | tris/mesh=1,120,476 | totalTris=3,361,428 | vertsTotal=1,819,164 | path=Assets/Models/MapComplete/Riverbank_Modular.glb
+18.  | instances=3 | tris/mesh=1,065,924 | totalTris=3,197,772 | vertsTotal=1,926,768 | path=Assets/Models/MapComplete/Nung_Stilt_House.glb
+19.  | instances=1 | tris/mesh=2,254,085 | totalTris=2,254,085 | vertsTotal=1,272,034 | path=Assets/Models/MapComplete/Hen_House.glb
+20.  | instances=2 | tris/mesh=1,101,568 | totalTris=2,203,136 | vertsTotal=1,137,640 | path=Assets/Models/MapComplete/Distant_Mountains.glb
+
+--- MESHES >100k TRIS (Pass 2 candidates) ---
+ | tris=1,219,296 | instances=243 | uv0=1614940 | path=Assets/Models/MapComplete/Bush_Dense.glb
+ | tris=963,756 | instances=204 | uv0=531355 | path=Assets/Models/Environment/Da.glb
+ | tris=1,312,076 | instances=105 | uv0=1656855 | path=Assets/Models/MapComplete/Bush_Highland.glb
+ | tris=1,472,562 | instances=40 | uv0=1953220 | path=Assets/Models/MapComplete/Bush_Stealth_A.glb
+ | tris=1,997,222 | instances=29 | uv0=2401704 | path=Assets/Models/MapComplete/Bush_Thick.glb
+ | tris=1,039,510 | instances=43 | uv0=584457 | path=Assets/Models/Environment/Cay.glb
+ | tris=1,469,044 | instances=29 | uv0=2225969 | path=Assets/Models/MapComplete/Bush_Stealth_B.glb
+ | tris=1,837,540 | instances=20 | uv0=1194971 | path=Assets/Models/MapComplete/Bamboo_Grove.glb
+ | tris=1,097,818 | instances=27 | uv0=1576673 | path=Assets/Models/MapComplete/Bush_Tangle.glb
+ | tris=580,598 | instances=51 | uv0=307119 | path=Assets/Models/MapComplete/Village_Prop_C.glb
+ | tris=1,633,511 | instances=12 | uv0=918502 | path=Assets/Models/Environment_Extra/RockyOutcrop.glb
+ | tris=1,447,070 | instances=11 | uv0=1757841 | path=Assets/Models/MapComplete/Ancient_Tree.glb
+ | tris=1,039,510 | instances=12 | uv0=584457 | path=Assets/Models/Environment_Extra/RockFormation.glb
+ | tris=909,652 | instances=12 | uv0=525623 | path=Assets/Models/Environment_Extra/StumpsRocksBamboo.glb
+ | tris=1,130,370 | instances=8 | uv0=591824 | path=Assets/Models/MapComplete/Village_Prop_E.glb
+ | tris=870,898 | instances=9 | uv0=473408 | path=Assets/Models/MapComplete/Village_Prop_F.glb
+ | tris=1,120,476 | instances=3 | uv0=606388 | path=Assets/Models/MapComplete/Riverbank_Modular.glb
+ | tris=1,065,924 | instances=3 | uv0=642256 | path=Assets/Models/MapComplete/Nung_Stilt_House.glb
+ | tris=2,254,085 | instances=1 | uv0=1272034 | path=Assets/Models/MapComplete/Hen_House.glb
+ | tris=1,101,568 | instances=2 | uv0=568820 | path=Assets/Models/MapComplete/Distant_Mountains.glb
+ | tris=1,081,524 | instances=2 | uv0=567854 | path=Assets/Models/MapComplete/Forest_Backdrop.glb
+ | tris=263,738 | instances=8 | uv0=145861 | path=Assets/Models/MapComplete/Village_Prop_H.glb
+ | tris=517,516 | instances=4 | uv0=287559 | path=Assets/Models/MapComplete/Village_Prop_G.glb
+ | tris=337,532 | instances=6 | uv0=175083 | path=Assets/Models/MapComplete/Village_Prop_D.glb
+ | tris=396,098 | instances=5 | uv0=203723 | path=Assets/Models/MapComplete/Ground_Path_Tile.glb
+ | tris=438,310 | instances=4 | uv0=254136 | path=Assets/Models/MapComplete/Village_Prop_B.glb
+ | tris=1,627,620 | instances=1 | uv0=914252 | path=Assets/Models/MapComplete/Outpost_Tent.glb
+ | tris=1,265,580 | instances=1 | uv0=965806 | path=Assets/Models/MapComplete/Outpost_Prop_C.glb
+ | tris=970,260 | instances=1 | uv0=641895 | path=Assets/Models/Environment/ThapCanh.glb
+ | tris=909,652 | instances=1 | uv0=525623 | path=Assets/Models/Environment/ChoiCanh.glb
+ | tris=230,934 | instances=3 | uv0=118598 | path=Assets/Models/MapComplete/Outpost_OilDrum.glb
+ | tris=339,124 | instances=2 | uv0=180234 | path=Assets/Models/MapComplete/Outpost_Prop_A.glb
+ | tris=578,670 | instances=1 | uv0=302561 | path=Assets/Models/MapComplete/Guard_Dog.glb
+ | tris=164,930 | instances=3 | uv0=89333 | path=Assets/Models/MapComplete/Buffalo.glb
+ | tris=480,300 | instances=1 | uv0=258843 | path=Assets/Models/MapComplete/Outpost_Prop_B.glb
+ | tris=117,788 | instances=2 | uv0=63562 | path=Assets/Models/MapComplete/Village_Prop_A.glb
+char1 (skinned) | tris=101,834 | instances=1 | uv0=-1 | path=Assets/Models/Characters/FromUser/KimDong/Meshy_AI_Nung_Ethnic_Attire_biped_Animation_Walking_withSkin.glb
+
+--- TOP 15 BY PER-MESH TRIS ---
+ 1.  | tris/mesh=2,254,085 | instances=1 | path=Assets/Models/MapComplete/Hen_House.glb
+ 2.  | tris/mesh=1,997,222 | instances=29 | path=Assets/Models/MapComplete/Bush_Thick.glb
+ 3.  | tris/mesh=1,837,540 | instances=20 | path=Assets/Models/MapComplete/Bamboo_Grove.glb
+ 4.  | tris/mesh=1,633,511 | instances=12 | path=Assets/Models/Environment_Extra/RockyOutcrop.glb
+ 5.  | tris/mesh=1,627,620 | instances=1 | path=Assets/Models/MapComplete/Outpost_Tent.glb
+ 6.  | tris/mesh=1,472,562 | instances=40 | path=Assets/Models/MapComplete/Bush_Stealth_A.glb
+ 7.  | tris/mesh=1,469,044 | instances=29 | path=Assets/Models/MapComplete/Bush_Stealth_B.glb
+ 8.  | tris/mesh=1,447,070 | instances=11 | path=Assets/Models/MapComplete/Ancient_Tree.glb
+ 9.  | tris/mesh=1,312,076 | instances=105 | path=Assets/Models/MapComplete/Bush_Highland.glb
+10.  | tris/mesh=1,265,580 | instances=1 | path=Assets/Models/MapComplete/Outpost_Prop_C.glb
+11.  | tris/mesh=1,219,296 | instances=243 | path=Assets/Models/MapComplete/Bush_Dense.glb
+12.  | tris/mesh=1,130,370 | instances=8 | path=Assets/Models/MapComplete/Village_Prop_E.glb
+13.  | tris/mesh=1,120,476 | instances=3 | path=Assets/Models/MapComplete/Riverbank_Modular.glb
+14.  | tris/mesh=1,101,568 | instances=2 | path=Assets/Models/MapComplete/Distant_Mountains.glb
+15.  | tris/mesh=1,097,818 | instances=27 | path=Assets/Models/MapComplete/Bush_Tangle.glb
+
+--- URP / QUALITY ---
+RenderPipeline: KimDong_URP
+Quality level: High
+Shadow distance: 45
+Shadow cascades: 2
+LOD bias: 1.4
+URP renderScale: 0.85
+URP shadowDistance: 50
+URP supportsHDR: True
+URP msaa: 2
+URP mainLightShadows: True
+URP additionalLightShadows: False
+
+--- MEMORY (manage_graphics snapshot appended later) ---
+EditMode totalAllocated ~ from previous call: see Pass1 append
+
+
+=== PLAY MODE SNAPSHOT 01:23:16 ===
+PlayMode Time.unscaledDeltaTime=31.8568 => fps=0.0
+Time.smoothDeltaTime=0.1779 => fps=5.6
+Time.frameCount=21
+Quality=High
+vSync=1
+targetFrameRate=-1
+drawCalls=1035
+setPass=40
+tris=1077870089
+verts=1077605586
+shadowCasters=286
+renderTime_ms=2.84
+NOTE: UnityStats.renderTime is NOT full GPU frame time; Iris Xe cannot rasterize 1B tris at 170fps. Treat mesh inventory + drawCalls as primary cost signals.
+
+Memory: totalAllocatedMB~5141 graphicsDriverMB~5856 (from manage_graphics)
+URP: KimDong_URP High, renderScale=0.85, shadowDistance=50, MSAA=2
+P2LOD/Decimated: ALL uv0=0 — MESH SWAP FORBIDDEN
+ProximityStreamer: DISABLED (preserved)
+
+
+=== AFTER VSAFE 2026-07-12 01:49:15 ===
+drawCalls=1287 setPass=40 tris~1327625835 staticBatched=20 instancedBatched=0
+InventoryTris~1038108192 ActiveRenderers=960 LODGroups=487
+Memory totalAllocatedMB~5109 graphicsDriverMB~5875
+Quality=High renderScale=1 shadowDist=50 PostFX=1 ProximityStreamer=OFF
+GPU Instancing mats=47/47; UV mesh swaps=0; Occlusion umbra=0

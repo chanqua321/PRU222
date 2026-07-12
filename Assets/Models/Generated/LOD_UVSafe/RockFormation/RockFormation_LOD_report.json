@@ -1,0 +1,41 @@
+{
+  "mesh": "RockFormation",
+  "input": "D:\\KD\\Assets\\Models\\Environment_Extra\\RockFormation.glb",
+  "levels": {
+    "LOD0": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 3118530,
+      "verts": 519563,
+      "tris": 1039510,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\RockFormation\\RockFormation_LOD0.glb",
+      "ratio": 1.0
+    },
+    "LOD1": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 1091484,
+      "verts": 181719,
+      "tris": 363828,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\RockFormation\\RockFormation_LOD1.glb",
+      "ratio": 0.35
+    },
+    "LOD2": {
+      "uv_layers": [
+        "UVMap"
+      ],
+      "uv0_loops": 374220,
+      "verts": 62174,
+      "tris": 124740,
+      "has_uv": true,
+      "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\RockFormation\\RockFormation_LOD2.glb",
+      "ratio": 0.12
+    }
+  },
+  "ok": true,
+  "errors": []
+}

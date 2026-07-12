@@ -1,0 +1,1 @@
+See Pass5_8 combined. Lights preserved Realtime. Sun Soft. Torches Realtime. No Rim. ShadowDist=50.

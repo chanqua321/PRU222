@@ -1,0 +1,980 @@
+restored=636 disabled=279 snapped=63 lodFixed=5 skippedProtect=6
+AABB -65.6..151.5 x -74.3..70.6
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=1.70 newH=1.70 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Highland prevH=1.02 newH=1.02 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Stealth_B prevH=1.14 newH=1.14 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Ancient_Tree prevH=16.62 newH=16.62 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Forest_Backdrop_95_-25 prevH=0.92 newH=0.92 uv0=567854 from=Assets/Models/MapComplete/Forest_Backdrop.glb
+RESTORE Bush_Stealth_B prevH=1.20 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Cay prevH=9.86 newH=9.86 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Highland prevH=1.19 newH=1.19 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Ancient_Tree prevH=13.02 newH=13.02 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Dense_98_-8_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bamboo_Grove prevH=9.50 newH=9.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Da prevH=1.86 newH=1.86 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Ground_Path_Tile_70_-2 prevH=0.04 newH=0.10 uv0=203723 from=Assets/Models/MapComplete/Ground_Path_Tile.glb
+RESTORE Village_Prop_E prevH=0.67 newH=0.67 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Cay prevH=13.81 newH=13.81 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=15.94 newH=18.63 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_H prevH=0.56 newH=0.56 uv0=145861 from=Assets/Models/MapComplete/Village_Prop_H.glb
+RESTORE Village_Prop_H prevH=0.49 newH=0.49 uv0=145861 from=Assets/Models/MapComplete/Village_Prop_H.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Highland_LOD1 prevH=1.15 newH=1.15 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Cay prevH=13.70 newH=13.70 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Stealth_B_LOD1 prevH=1.20 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Village_Prop_D prevH=0.59 newH=0.59 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Village_Prop_G prevH=0.64 newH=0.64 uv0=287559 from=Assets/Models/MapComplete/Village_Prop_G.glb
+RESTORE Village_Prop_H_3_12 prevH=1.20 newH=1.20 uv0=145861 from=Assets/Models/MapComplete/Village_Prop_H.glb
+RESTORE Village_Prop_F_H1 prevH=0.58 newH=0.58 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Ground_Path_Tile_42_-4 prevH=0.04 newH=0.10 uv0=203723 from=Assets/Models/MapComplete/Ground_Path_Tile.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=0.88 newH=0.88 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_29_-9_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=0.28 newH=0.28 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Highland prevH=1.03 newH=1.03 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Da prevH=0.27 newH=0.27 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=2.18 newH=2.18 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=0.30 newH=0.30 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Ancient_Tree prevH=13.58 newH=13.58 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Village_Prop_D prevH=0.84 newH=0.84 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=11.34 newH=11.34 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=15.79 newH=18.71 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=17.19 newH=17.44 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Stealth_B_H0 prevH=0.54 newH=0.85 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Village_Prop_C prevH=0.76 newH=0.76 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Tangle prevH=1.14 newH=1.14 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Bush_Stealth_B_LOD1 prevH=1.20 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.15 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Da prevH=1.86 newH=1.86 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Thick_LOD1 prevH=1.15 newH=1.15 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Village_Prop_C prevH=0.63 newH=0.63 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Dense_LOD1 prevH=1.01 newH=1.01 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Highland_LOD1 prevH=1.15 newH=1.15 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Ancient_Tree prevH=16.78 newH=16.78 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Stealth_A prevH=1.19 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Village_Prop_E prevH=0.28 newH=0.28 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Bush_Dense prevH=1.19 newH=1.19 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bamboo_Grove prevH=8.61 newH=8.61 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_E prevH=0.79 newH=0.79 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Bush_Highland_LOD1 prevH=1.20 newH=1.20 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=2.65 newH=2.65 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=0.88 newH=0.88 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Ancient_Tree prevH=12.95 newH=12.95 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=14.02 newH=17.18 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Da prevH=1.31 newH=1.31 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A_30_6_LOD1 prevH=1.15 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Riverbank_Curved_64_5 prevH=0.30 newH=0.30 uv0=261383 from=Assets/Models/MapComplete/Riverbank_Curved.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Distant_Mountains_70_-30 prevH=0.60 newH=0.60 uv0=568820 from=Assets/Models/MapComplete/Distant_Mountains.glb
+RESTORE Cay prevH=18.87 newH=20.53 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Tangle_LOD1 prevH=1.82 newH=1.82 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=0.92 newH=0.92 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Dense prevH=0.78 newH=0.78 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=3.46 newH=3.46 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=3.02 newH=3.02 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Thick prevH=1.14 newH=1.14 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Ancient_Tree prevH=13.81 newH=13.81 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Ancient_Tree prevH=12.83 newH=12.83 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Dense_98_-8 prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_F prevH=0.73 newH=0.73 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Da prevH=3.42 newH=3.42 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Tangle_34_9 prevH=1.14 newH=1.14 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_A prevH=0.07 newH=0.07 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Village_Prop_B prevH=0.18 newH=0.18 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Bush_Highland prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Village_Prop_F_40_8 prevH=0.91 newH=0.91 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Bush_Highland prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Highland prevH=0.94 newH=0.94 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Village_Prop_F prevH=0.78 newH=0.78 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bamboo_Grove prevH=6.56 newH=6.56 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Ancient_Tree prevH=14.34 newH=14.34 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bamboo_Grove_32_11 prevH=0.85 newH=0.85 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Distant_Mountains_55_28 prevH=0.64 newH=0.64 uv0=568820 from=Assets/Models/MapComplete/Distant_Mountains.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_C prevH=0.72 newH=0.72 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Highland_50_10_LOD1 prevH=1.15 newH=1.15 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Cay prevH=13.62 newH=17.07 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_G prevH=0.63 newH=0.63 uv0=287559 from=Assets/Models/MapComplete/Village_Prop_G.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_47_-11 prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=0.96 newH=0.96 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_H prevH=0.62 newH=0.62 uv0=145861 from=Assets/Models/MapComplete/Village_Prop_H.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Ancient_Tree prevH=12.24 newH=12.24 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=14.18 newH=17.17 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Village_Prop_A prevH=0.07 newH=0.07 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_E_-4_-5 prevH=1.40 newH=1.40 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Da prevH=3.40 newH=3.40 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=2.94 newH=2.94 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_G prevH=0.51 newH=0.51 uv0=287559 from=Assets/Models/MapComplete/Village_Prop_G.glb
+RESTORE Village_Prop_E prevH=0.26 newH=0.26 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Bush_Stealth_B_LOD1 prevH=1.15 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Bamboo_Grove prevH=8.41 newH=8.41 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Highland_35_-10 prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Cay prevH=14.06 newH=15.07 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=3.47 newH=3.47 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Thick_LOD1 prevH=1.15 newH=1.15 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Da prevH=0.24 newH=0.26 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_B prevH=0.18 newH=0.18 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Village_Prop_B prevH=0.16 newH=0.16 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Ancient_Tree prevH=14.97 newH=14.97 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Cay prevH=11.50 newH=11.50 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=13.57 newH=13.57 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.28 newH=0.28 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_D prevH=0.52 newH=0.52 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Da prevH=0.28 newH=0.28 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Cay prevH=14.80 newH=15.63 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bamboo_Grove_100_-14 prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Highland prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense_LOD1 prevH=1.02 newH=1.02 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_D prevH=0.57 newH=0.57 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Da prevH=0.32 newH=0.41 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Cay prevH=10.54 newH=12.27 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=10.82 newH=10.82 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Village_Prop_E prevH=0.29 newH=0.29 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Bush_Dense prevH=0.53 newH=0.53 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=1.96 newH=1.96 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_C prevH=0.75 newH=0.75 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Village_Prop_D_H3 prevH=0.57 newH=0.57 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=3.36 newH=3.36 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_B_H3 prevH=0.44 newH=0.85 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=0.52 newH=0.52 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_H prevH=0.80 newH=0.80 uv0=145861 from=Assets/Models/MapComplete/Village_Prop_H.glb
+RESTORE Cay prevH=14.90 newH=18.40 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bamboo_Grove_70_14 prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=2.61 newH=2.61 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=3.29 newH=3.29 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_H_59_-1 prevH=0.34 newH=0.34 uv0=145861 from=Assets/Models/MapComplete/Village_Prop_H.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_D prevH=0.63 newH=0.63 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Bush_Tangle_42_-9 prevH=1.14 newH=1.14 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Bush_Tangle prevH=1.14 newH=1.14 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Village_Prop_F prevH=0.74 newH=0.74 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Cay prevH=17.03 newH=20.24 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=18.60 newH=25.47 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Village_Prop_B prevH=0.16 newH=0.16 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Ancient_Tree prevH=15.99 newH=15.99 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Cay prevH=9.06 newH=9.06 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=9.50 newH=9.50 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=14.60 newH=18.42 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Stealth_B prevH=1.14 newH=1.14 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Village_Prop_B prevH=0.16 newH=0.16 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Cay prevH=9.95 newH=9.95 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=16.33 newH=17.52 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Highland_49_-12_LOD1 prevH=1.15 newH=1.15 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Village_Prop_E prevH=0.51 newH=0.51 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Forest_Backdrop_25_24 prevH=0.96 newH=0.96 uv0=567854 from=Assets/Models/MapComplete/Forest_Backdrop.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Highland_LOD1 prevH=1.20 newH=1.20 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Stealth_B prevH=1.19 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Ancient_Tree prevH=15.80 newH=15.80 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_F prevH=0.61 newH=0.61 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Highland_28_8_LOD1 prevH=1.15 newH=1.15 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_B_LOD1 prevH=1.15 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Cay prevH=12.61 newH=13.64 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Ancient_Tree_105_14 prevH=13.67 newH=13.67 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Highland_LOD1 prevH=1.20 newH=1.20 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Village_Prop_D prevH=0.73 newH=0.73 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Bush_Highland prevH=0.90 newH=0.90 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Da prevH=2.86 newH=2.86 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Village_Prop_H prevH=0.60 newH=0.60 uv0=145861 from=Assets/Models/MapComplete/Village_Prop_H.glb
+RESTORE Cay prevH=14.05 newH=16.64 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Village_Prop_D prevH=0.78 newH=0.78 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Village_Prop_F prevH=0.59 newH=0.59 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.02 newH=1.02 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=12.49 newH=13.18 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Highland_46_10_LOD1 prevH=1.15 newH=1.15 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Highland_LOD1 prevH=1.71 newH=1.71 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Thick prevH=1.14 newH=1.14 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Village_Prop_H_H2 prevH=0.17 newH=0.17 uv0=145861 from=Assets/Models/MapComplete/Village_Prop_H.glb
+RESTORE Cay prevH=14.25 newH=16.14 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Thick_LOD1 prevH=1.15 newH=1.15 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Bush_Highland_49_-12 prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=10.81 newH=10.81 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.19 newH=1.19 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_40_8_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A prevH=0.87 newH=0.87 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Dense prevH=0.64 newH=0.64 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Village_Prop_E_H1 prevH=0.17 newH=0.17 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=0.64 newH=0.64 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=14.08 newH=14.44 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_C prevH=0.37 newH=0.37 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Village_Prop_A prevH=0.08 newH=0.08 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Ancient_Tree prevH=15.93 newH=15.93 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Thick_54_12 prevH=1.14 newH=1.14 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Da prevH=3.39 newH=3.39 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_D prevH=0.85 newH=0.85 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Bush_Stealth_B_LOD1 prevH=1.18 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Ancient_Tree prevH=16.18 newH=16.18 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Cay prevH=17.71 newH=21.28 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=12.72 newH=12.72 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense_LOD1 prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=2.11 newH=2.11 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=13.48 newH=13.48 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.20 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=13.72 newH=13.72 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Ancient_Tree prevH=17.19 newH=17.19 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Village_Prop_D prevH=0.58 newH=0.58 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Cay prevH=14.64 newH=16.51 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Highland prevH=0.86 newH=0.86 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Thick_LOD1 prevH=1.15 newH=1.15 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Village_Prop_C prevH=0.62 newH=0.62 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Village_Prop_D prevH=0.45 newH=0.45 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Village_Prop_A prevH=0.07 newH=0.07 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Da prevH=3.33 newH=3.33 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Cay prevH=11.17 newH=11.17 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=1.31 newH=1.31 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_H2_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_C prevH=0.32 newH=0.32 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Riverbank_Modular_55_6 prevH=0.29 newH=0.29 uv0=606388 from=Assets/Models/MapComplete/Riverbank_Modular.glb
+RESTORE Riverbank_Modular_61_-6 prevH=0.29 newH=0.29 uv0=606388 from=Assets/Models/MapComplete/Riverbank_Modular.glb
+RESTORE Cay prevH=15.09 newH=18.52 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=0.85 newH=0.85 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_B prevH=1.14 newH=1.14 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_B_10_-5 prevH=0.16 newH=0.16 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Da prevH=3.17 newH=3.17 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_C prevH=0.49 newH=0.49 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Cay prevH=10.31 newH=10.31 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=12.21 newH=12.21 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Village_Prop_A prevH=0.07 newH=0.07 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Bush_Highland_50_10 prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.03 newH=1.03 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Village_Prop_C prevH=0.48 newH=0.48 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Highland prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Village_Prop_D prevH=0.71 newH=0.71 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Bush_Highland prevH=0.96 newH=0.96 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_C prevH=0.80 newH=0.80 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Cay prevH=9.94 newH=9.94 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=0.74 newH=0.74 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Highland_LOD1 prevH=1.78 newH=1.78 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Da prevH=3.45 newH=3.45 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_LOD1 prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_A prevH=0.07 newH=0.07 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Village_Prop_F prevH=0.74 newH=0.74 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Cay prevH=12.50 newH=13.06 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Da prevH=3.22 newH=3.22 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A prevH=1.19 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Da prevH=1.91 newH=1.91 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_80_8_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.28 newH=0.28 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_D prevH=0.56 newH=0.56 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Da prevH=0.26 newH=0.26 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Thick prevH=1.14 newH=1.14 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Da prevH=3.08 newH=3.08 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_47_-11_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Highland_35_-10_LOD1 prevH=1.71 newH=1.71 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Da prevH=2.36 newH=2.36 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Da prevH=2.43 newH=2.43 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Highland_LOD1 prevH=1.15 newH=1.15 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Cay prevH=11.84 newH=13.44 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=2.16 newH=2.16 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=1.83 newH=1.83 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Cay prevH=17.21 newH=21.58 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Thick prevH=1.14 newH=1.14 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Bush_Stealth_A prevH=1.20 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Cay prevH=13.69 newH=13.69 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Da prevH=3.40 newH=3.40 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_A prevH=0.09 newH=0.09 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Cay prevH=11.96 newH=11.96 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Ground_Path_Tile_88_3 prevH=0.04 newH=0.10 uv0=203723 from=Assets/Models/MapComplete/Ground_Path_Tile.glb
+RESTORE Cay prevH=12.93 newH=12.93 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_G_58_2 prevH=0.42 newH=0.42 uv0=287559 from=Assets/Models/MapComplete/Village_Prop_G.glb
+RESTORE Village_Prop_F prevH=0.48 newH=0.48 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Ground_Path_Tile_10_1 prevH=0.04 newH=0.10 uv0=203723 from=Assets/Models/MapComplete/Ground_Path_Tile.glb
+RESTORE Village_Prop_A prevH=0.08 newH=0.08 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Village_Prop_C_H3 prevH=0.38 newH=0.38 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.26 newH=0.26 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=3.22 newH=3.22 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_A prevH=0.07 newH=0.07 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.26 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Thick_54_12_LOD1 prevH=1.54 newH=1.54 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_C prevH=0.40 newH=0.40 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Village_Prop_E prevH=0.79 newH=0.79 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Cay prevH=9.32 newH=9.32 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Da prevH=0.32 newH=0.32 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_A prevH=0.07 newH=0.07 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Bush_Dense_LOD1 prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_B prevH=0.16 newH=0.16 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Bush_Highland_LOD1 prevH=1.20 newH=1.20 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_B_LOD1 prevH=1.20 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_C prevH=0.59 newH=0.59 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Tangle_42_-9_LOD1 prevH=1.82 newH=1.82 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Tangle prevH=1.14 newH=1.14 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=11.33 newH=12.31 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=12.11 newH=13.09 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Da_H1 prevH=0.34 newH=0.34 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_B_LOD1 prevH=1.19 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_B prevH=0.16 newH=0.16 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Cay prevH=24.69 newH=26.29 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense_LOD1 prevH=0.74 newH=0.74 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=13.81 newH=14.95 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense_40_8 prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Thick prevH=1.14 newH=1.14 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Village_Prop_E_H4 prevH=0.26 newH=0.26 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Village_Prop_D_H0 prevH=0.55 newH=0.55 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Ancient_Tree prevH=14.22 newH=14.22 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Cay prevH=9.07 newH=9.07 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=11.83 newH=12.13 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Highland_LOD1 prevH=1.78 newH=1.78 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense_LOD1 prevH=0.93 newH=0.93 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_C prevH=0.36 newH=0.36 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Highland_LOD1 prevH=1.15 newH=1.15 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Cay prevH=11.52 newH=11.52 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Tangle_34_9_LOD1 prevH=1.82 newH=1.82 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=3.09 newH=3.09 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Ancient_Tree prevH=16.32 newH=16.32 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_B prevH=1.19 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Village_Prop_C prevH=0.48 newH=0.48 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Highland prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Village_Prop_E prevH=0.47 newH=0.47 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Village_Prop_E prevH=0.24 newH=0.24 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Bush_Dense_LOD1 prevH=0.79 newH=0.79 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bamboo_Grove_42_-12 prevH=0.76 newH=0.76 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_29_-9 prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.20 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Cay prevH=13.63 newH=14.91 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Stealth_A prevH=1.03 newH=1.03 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Village_Prop_E prevH=0.16 newH=0.16 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Village_Prop_F prevH=0.68 newH=0.68 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Highland_LOD1 prevH=1.54 newH=1.54 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Village_Prop_D prevH=0.57 newH=0.57 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Village_Prop_G prevH=0.81 newH=0.81 uv0=287559 from=Assets/Models/MapComplete/Village_Prop_G.glb
+RESTORE Village_Prop_B prevH=0.18 newH=0.18 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Ancient_Tree prevH=14.83 newH=14.83 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=13.41 newH=16.40 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Ground_Path_Tile_26_-1 prevH=0.04 newH=0.10 uv0=203723 from=Assets/Models/MapComplete/Ground_Path_Tile.glb
+RESTORE Bush_Stealth_B prevH=0.44 newH=0.85 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Bush_Dense_80_8 prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_C prevH=0.72 newH=0.72 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Dense prevH=0.89 newH=0.89 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_A prevH=0.95 newH=0.95 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Ancient_Tree prevH=17.73 newH=17.73 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Da prevH=3.19 newH=3.19 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_D prevH=0.79 newH=0.79 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Da prevH=1.88 newH=1.88 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Thick_LOD1 prevH=1.54 newH=1.54 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_C_8_-8 prevH=1.20 newH=1.20 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Village_Prop_F_H4 prevH=0.64 newH=0.64 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Bush_Dense prevH=1.00 newH=1.00 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Ancient_Tree prevH=13.10 newH=13.10 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Da prevH=2.38 newH=2.38 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_E prevH=0.51 newH=0.51 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Da prevH=0.30 newH=0.30 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_B prevH=1.14 newH=1.14 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Cay prevH=15.58 newH=18.23 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=12.42 newH=15.06 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_H2 prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Cay prevH=11.36 newH=11.36 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Village_Prop_C prevH=0.40 newH=0.40 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Da prevH=2.28 newH=2.28 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Cay prevH=13.22 newH=14.84 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Village_Prop_C prevH=0.65 newH=0.65 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Thick_LOD1 prevH=1.20 newH=1.20 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Village_Prop_G prevH=0.64 newH=0.64 uv0=287559 from=Assets/Models/MapComplete/Village_Prop_G.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=2.19 newH=2.19 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=2.41 newH=2.41 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_E prevH=0.27 newH=0.27 uv0=591824 from=Assets/Models/MapComplete/Village_Prop_E.glb
+RESTORE Cay prevH=11.72 newH=11.72 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Village_Prop_A prevH=0.07 newH=0.07 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Da prevH=2.35 newH=2.35 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Cay prevH=9.02 newH=9.02 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Village_Prop_B prevH=0.16 newH=0.16 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Bush_Highland_28_8 prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.19 newH=0.22 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Cay prevH=14.68 newH=19.22 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=19.41 newH=23.03 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Village_Prop_B prevH=0.17 newH=0.17 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Village_Prop_B prevH=0.17 newH=0.17 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Village_Prop_H prevH=0.54 newH=0.54 uv0=145861 from=Assets/Models/MapComplete/Village_Prop_H.glb
+RESTORE Bush_Stealth_B_LOD1 prevH=1.18 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Bush_Dense_LOD1 prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=2.46 newH=2.46 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Ancient_Tree_38_-14 prevH=12.01 newH=12.01 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Ancient_Tree prevH=16.67 newH=16.67 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Village_Prop_F prevH=0.58 newH=0.58 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Bush_Highland_46_10 prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Da prevH=0.29 newH=0.29 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_G prevH=0.78 newH=0.78 uv0=287559 from=Assets/Models/MapComplete/Village_Prop_G.glb
+RESTORE Bush_Highland_LOD1 prevH=1.20 newH=1.20 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Village_Prop_B_6_8 prevH=0.16 newH=0.16 uv0=254136 from=Assets/Models/MapComplete/Village_Prop_B.glb
+RESTORE Cay prevH=12.90 newH=13.86 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Thick prevH=0.89 newH=0.89 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Bush_Stealth_B prevH=1.19 newH=1.15 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Bush_Highland_LOD1 prevH=1.53 newH=1.53 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Cay prevH=15.04 newH=15.94 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Thick prevH=1.19 newH=1.19 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Bush_Highland prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=2.90 newH=2.90 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.25 newH=0.25 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bamboo_Grove prevH=7.50 newH=7.50 uv0=1194971 from=Assets/Models/MapComplete/Bamboo_Grove.glb
+RESTORE Bush_Highland prevH=1.14 newH=1.14 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Village_Prop_D prevH=0.79 newH=0.79 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Da prevH=3.39 newH=3.39 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A prevH=1.20 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Village_Prop_C_H0 prevH=0.47 newH=0.47 uv0=307119 from=Assets/Models/MapComplete/Village_Prop_C.glb
+RESTORE Da_H4 prevH=0.40 newH=0.40 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=1.20 newH=1.20 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=2.73 newH=2.73 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_A prevH=1.20 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Highland_LOD1 prevH=1.71 newH=1.71 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Cay prevH=11.70 newH=13.31 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Highland_LOD1 prevH=1.71 newH=1.71 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Da prevH=0.31 newH=0.31 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.31 newH=0.31 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_B prevH=0.87 newH=0.87 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Bush_Stealth_A prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Village_Prop_A prevH=0.08 newH=0.08 uv0=63562 from=Assets/Models/MapComplete/Village_Prop_A.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_D prevH=0.62 newH=0.62 uv0=175083 from=Assets/Models/MapComplete/Village_Prop_D.glb
+RESTORE Cay prevH=9.23 newH=9.23 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Bush_Highland prevH=1.19 newH=1.19 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Tangle_LOD1 prevH=1.82 newH=1.82 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.31 newH=0.31 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Stealth_A_LOD1 prevH=1.21 newH=1.15 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Highland prevH=1.19 newH=1.19 uv0=1656855 from=Assets/Models/MapComplete/Bush_Highland.glb
+RESTORE Da prevH=0.31 newH=0.31 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Ancient_Tree prevH=17.46 newH=17.46 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Bush_Thick_LOD1 prevH=1.61 newH=1.61 uv0=2401704 from=Assets/Models/MapComplete/Bush_Thick.glb
+RESTORE Da prevH=1.82 newH=1.82 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Tangle_LOD1 prevH=1.82 newH=1.82 uv0=1576673 from=Assets/Models/MapComplete/Bush_Tangle.glb
+RESTORE Da prevH=0.31 newH=0.31 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_F prevH=0.50 newH=0.50 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Da prevH=2.54 newH=2.54 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Stealth_A_30_6 prevH=1.14 newH=1.14 uv0=1953220 from=Assets/Models/MapComplete/Bush_Stealth_A.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.20 newH=1.20 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Bush_Dense_LOD1 prevH=1.15 newH=1.15 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.29 newH=0.29 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=3.22 newH=3.22 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Da prevH=2.27 newH=2.27 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Village_Prop_F prevH=0.67 newH=0.67 uv0=473408 from=Assets/Models/MapComplete/Village_Prop_F.glb
+RESTORE Cay prevH=12.72 newH=13.70 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Cay prevH=13.20 newH=14.52 uv0=584457 from=Assets/Models/Environment/Cay.glb
+RESTORE Ancient_Tree prevH=13.84 newH=13.84 uv0=1757841 from=Assets/Models/MapComplete/Ancient_Tree.glb
+RESTORE Village_Prop_G_H2 prevH=0.13 newH=0.13 uv0=287559 from=Assets/Models/MapComplete/Village_Prop_G.glb
+RESTORE Bush_Stealth_B_LOD1 prevH=0.88 newH=0.88 uv0=2225969 from=Assets/Models/MapComplete/Bush_Stealth_B.glb
+RESTORE Da prevH=0.24 newH=0.24 uv0=531355 from=Assets/Models/Environment/Da.glb
+RESTORE Bush_Dense prevH=1.14 newH=1.14 uv0=1614940 from=Assets/Models/MapComplete/Bush_Dense.glb
+RESTORE Da prevH=0.30 newH=0.30 uv0=531355 from=Assets/Models/Environment/Da.glb
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/EmptyPatch_Fill/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/EmptyPatch_Fill/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog mesh=Cylinder
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog mesh=Cylinder
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM Foam_West mesh=Quad
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM MCP_VillageBelievable/MCP_TreeBase2_Branch_6 mesh=Cylinder
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM MCP_VillageBelievable/MCP_TreeBase_Branch_0 mesh=Cylinder
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog mesh=Cylinder
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM MCP_VillageBelievable/MCP_TreeBase2_Branch_4 mesh=Cylinder
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog mesh=Cylinder
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/EmptyPatch_Fill/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/EmptyPatch_Fill/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM MCP_VillageBelievable/MCP_TreeBase2_Branch_2 mesh=Cylinder
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Village_StoryDress/BambooBasket mesh=Cylinder
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/EmptyPatch_Fill/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/EmptyPatch_Fill/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog mesh=Cylinder
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM Foam_East mesh=Quad
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/EmptyPatch_Fill/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/ChiTiet_NenRung/FallenLog mesh=Cylinder
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/Landmark/FallenLog mesh=Cylinder
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM MCP_VillageBelievable/MCP_TreeBase2_Branch_0 mesh=Cylinder
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/EmptyPatch_Fill/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/GapFill_Props/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Village_StoryDress/BambooBasket mesh=Cylinder
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Scatter_Details/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Village_StoryDress/BambooBasket mesh=Cylinder
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/Reed mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Vegetation_Natural/TallGrass mesh=Cube
+DISABLE_PRIM LiveEnvPass_Dressing/Bridge_Dressing/TallGrass mesh=Cube
+SNAP Bamboo_Grove_32_11 gapWas=4.065 -> y=2.731
+SNAP TreeBase_15_2 gapWas=0.662 -> y=3.604
+SNAP Cay gapWas=0.265 -> y=9.869
+SNAP TreeBase_16_0 gapWas=0.288 -> y=4.311
+SNAP TreeBase_6_0 gapWas=0.455 -> y=3.282
+SNAP Bamboo_Grove gapWas=0.480 -> y=7.357
+SNAP Ancient_Tree gapWas=0.361 -> y=10.585
+SNAP TreeBase_4_1 gapWas=0.524 -> y=4.169
+SNAP TreeBase_15_0 gapWas=0.671 -> y=3.395
+SNAP Cay gapWas=1.254 -> y=9.134
+SNAP TreeBase_13_0 gapWas=0.404 -> y=3.339
+SNAP TreeBase_11_2 gapWas=0.349 -> y=3.206
+SNAP Bamboo_Grove gapWas=1.630 -> y=5.697
+SNAP Cay gapWas=1.205 -> y=6.898
+SNAP StumpsRocksBamboo_Brief gapWas=0.059 -> y=2.890
+SNAP TreeBase_8_1 gapWas=0.092 -> y=2.622
+SNAP Ancient_Tree gapWas=0.113 -> y=10.883
+SNAP Ancient_Tree gapWas=3.002 -> y=11.520
+SNAP TreeBase_7_0 gapWas=0.473 -> y=3.627
+SNAP TreeBase_14_0 gapWas=0.328 -> y=3.410
+SNAP Ancient_Tree gapWas=0.373 -> y=10.774
+SNAP Cay gapWas=0.182 -> y=7.610
+SNAP Bamboo_Grove gapWas=6.289 -> y=6.703
+SNAP TreeBase_13_2 gapWas=0.501 -> y=3.777
+SNAP TreeBase_14_1 gapWas=0.600 -> y=3.655
+SNAP TreeBase_7_1 gapWas=0.465 -> y=4.084
+SNAP Cay gapWas=0.377 -> y=9.778
+SNAP Ancient_Tree gapWas=3.855 -> y=9.953
+SNAP Bamboo_Grove gapWas=1.630 -> y=5.698
+SNAP Cay gapWas=0.690 -> y=7.081
+SNAP TreeBase_3_2 gapWas=0.139 -> y=4.292
+SNAP Cay gapWas=0.405 -> y=11.702
+SNAP Cay gapWas=0.420 -> y=11.676
+SNAP Cay gapWas=0.241 -> y=10.348
+SNAP TreeBase_2_1 gapWas=0.133 -> y=3.494
+SNAP Bamboo_Grove gapWas=5.498 -> y=5.859
+SNAP Bamboo_Grove gapWas=6.139 -> y=6.364
+SNAP Bamboo_Grove gapWas=1.414 -> y=5.900
+SNAP Ancient_Tree gapWas=3.610 -> y=10.515
+SNAP Ancient_Tree gapWas=2.521 -> y=12.560
+SNAP Ancient_Tree gapWas=2.829 -> y=10.212
+SNAP Bamboo_Grove gapWas=1.416 -> y=5.898
+SNAP FallenLeaves_Bush_LOD1 gapWas=4.638 -> y=3.283
+SNAP Ancient_Tree gapWas=0.287 -> y=10.977
+SNAP TreeBase_15_1 gapWas=0.725 -> y=3.270
+SNAP TreeBase_2_0 gapWas=0.189 -> y=3.301
+SNAP Bamboo_Grove gapWas=4.919 -> y=8.340
+SNAP Bamboo_Grove_42_-12 gapWas=4.065 -> y=3.338
+SNAP TreeBase_13_1 gapWas=0.152 -> y=3.768
+SNAP Bamboo_Grove gapWas=0.480 -> y=7.357
+SNAP Ancient_Tree gapWas=2.269 -> y=10.351
+SNAP Cay gapWas=0.871 -> y=8.833
+SNAP Bamboo_Grove gapWas=0.480 -> y=7.357
+SNAP TreeBase_11_1 gapWas=0.266 -> y=3.354
+SNAP Ancient_Tree gapWas=3.451 -> y=9.215
+SNAP TreeBase_4_0 gapWas=0.810 -> y=3.909
+SNAP Bamboo_Grove gapWas=0.480 -> y=7.357
+SNAP Ancient_Tree gapWas=2.969 -> y=11.867
+SNAP TreeBase_8_0 gapWas=0.224 -> y=2.312
+SNAP Cay gapWas=0.313 -> y=10.983
+SNAP Bamboo_Grove gapWas=1.415 -> y=5.899
+SNAP Cay gapWas=0.253 -> y=9.183
+SNAP Cay gapWas=0.280 -> y=7.670

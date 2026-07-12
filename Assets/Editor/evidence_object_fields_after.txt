@@ -1,0 +1,182 @@
+---
+Object: Ancient_Tree
+Parent path: === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Forest_Clusters/Ancient_Tree
+Prefab: Assets/Models/MapComplete/Ancient_Tree.glb
+Position: (53.576, 10.515, -24.362)
+Local Scale: (7.2954, 7.2954, 7.2954)
+World Scale: (7.2954, 7.2954, 7.2954)
+Mesh:  @ Assets/Models/MapComplete/Ancient_Tree.glb
+uv0=1757841 tris=1447070
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (12.202, 13.838, 12.225) height=13.838
+Floating? gap=0.000 NO
+Pivot vs terrain: 6.934
+Placeholder? NO
+---
+Object: Bamboo_Grove
+Parent path: === MAP CHAN THAT (DOC) ===/EnvCompose_Dressing/Forest_Clusters/Bamboo_Grove
+Prefab: Assets/Models/MapComplete/Bamboo_Grove.glb
+Position: (30.499, 5.707, 13.710)
+Local Scale: (3.5916, 3.9507, 3.5916)
+World Scale: (3.5916, 3.9507, 3.5916)
+Mesh:  @ Assets/Models/MapComplete/Bamboo_Grove.glb
+uv0=1194971 tris=1837540
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (7.144, 7.500, 7.091) height=7.500
+Floating? gap=-0.772 NO
+Pivot vs terrain: 2.983
+Placeholder? NO
+---
+Object: Cay
+Parent path: === MAP CHAN THAT (DOC) ===/BoiCanh_Props/Rung_Nen_Xa/Cay
+Prefab: Assets/Prefabs/Level1/Cay.prefab
+Position: (-27.136, 11.361, 40.003)
+Local Scale: (15.7953, 18.1622, 14.0765)
+World Scale: (15.7953, 18.1622, 14.0765)
+Mesh:  @ Assets/Models/Environment/Cay.glb
+uv0=584457 tris=1039510
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (30.655, 18.624, 33.081) height=18.624
+Floating? gap=-2.051 NO
+Pivot vs terrain: 7.278
+Placeholder? NO
+---
+Object: Village_Prop_B
+Parent path: LiveEnvPass_Dressing/House_Dressing/Village_Prop_B
+Prefab: Assets/Models/MapComplete/Village_Prop_B.glb
+Position: (-5.712, 3.775, 5.287)
+Local Scale: (0.4071, 0.4071, 0.4071)
+World Scale: (0.4071, 0.4071, 0.4071)
+Mesh:  @ Assets/Models/MapComplete/Village_Prop_B.glb
+uv0=254136 tris=438310
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (0.700, 0.179, 0.599) height=0.179
+Floating? gap=0.000 NO
+Pivot vs terrain: 0.090
+Placeholder? NO
+---
+Object: Bush_Stealth_B_LOD1
+Parent path: LiveEnvPass_Dressing/EmptyPatch_Fill/Bush_Stealth_B/Bush_Stealth_B_LOD1
+Prefab: scene instance / none
+Position: (98.992, 3.842, 7.696)
+Local Scale: (1.0052, 1.0052, 1.0052)
+World Scale: (0.6259, 0.6259, 0.6259)
+Mesh:  @ Assets/Models/MapComplete/Bush_Stealth_B.glb
+uv0=2225969 tris=1469044
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (1.628, 1.150, 1.621) height=1.150
+Floating? gap=-0.002 NO
+Pivot vs terrain: 0.576
+Placeholder? NO
+---
+Object: ChoiCanh
+Parent path: === MAP CHAN THAT (DOC) ===/Zone5_TramGacDich/ChoiCanh
+Prefab: Assets/Prefabs/Level1/ChoiCanh.prefab
+Position: (92.000, 8.065, 8.000)
+Local Scale: (5.2648, 5.2648, 5.2648)
+World Scale: (5.2648, 5.2648, 5.2648)
+Mesh:  @ Assets/Models/Environment/ChoiCanh.glb
+uv0=525623 tris=909652
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (9.030, 10.000, 9.030) height=10.000
+Floating? gap=0.000 NO
+Pivot vs terrain: 5.005
+Placeholder? NO
+---
+Object: Guard_Dog_86_9
+Parent path: === MAP CHAN THAT (DOC) ===/MapComplete_Dressing/Z5_TramGac/Guard_Dog_86_9
+Prefab: Assets/Models/MapComplete/Guard_Dog.glb
+Position: (86.000, 7.400, 9.000)
+Local Scale: (0.9977, 0.9977, 0.9977)
+World Scale: (0.9977, 0.9977, 0.9977)
+Mesh:  @ Assets/Models/MapComplete/Guard_Dog.glb
+uv0=302561 tris=578670
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (1.816, 1.755, 2.205) height=1.755
+Floating? gap=3.698 YES
+Pivot vs terrain: 4.576
+Placeholder? NO
+---
+Object: Hen_House_-3_7
+Parent path: === MAP CHAN THAT (DOC) ===/MapComplete_Dressing/Z1_Lang/Hen_House_-3_7
+Prefab: Assets/Models/MapComplete/Hen_House.glb
+Position: (-3.000, 5.232, 7.000)
+Local Scale: (1.8460, 1.8460, 1.8460)
+World Scale: (1.8460, 1.8460, 1.8460)
+Mesh:  @ Assets/Models/MapComplete/Hen_House.glb
+uv0=1272034 tris=2254085
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (3.875, 3.496, 3.739) height=3.496
+Floating? gap=0.000 NO
+Pivot vs terrain: 1.745
+Placeholder? NO
+---
+Object: Nung_Stilt_House_-6_2
+Parent path: === MAP CHAN THAT (DOC) ===/MapComplete_Dressing/Z1_Lang/Nung_Stilt_House_-6_2
+Prefab: Assets/Models/MapComplete/Nung_Stilt_House.glb
+Position: (-6.000, 7.397, 2.000)
+Local Scale: (3.6866, 3.6866, 3.6866)
+World Scale: (3.6866, 3.6866, 3.6866)
+Mesh:  @ Assets/Models/MapComplete/Nung_Stilt_House.glb
+uv0=642256 tris=1065924
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (9.261, 7.000, 9.365) height=7.000
+Floating? gap=0.000 NO
+Pivot vs terrain: 3.502
+Placeholder? NO
+---
+Object: Nung_Stilt_House_1_-9
+Parent path: === MAP CHAN THAT (DOC) ===/MapComplete_Dressing/Z1_Lang/Nung_Stilt_House_1_-9
+Prefab: Assets/Models/MapComplete/Nung_Stilt_House.glb
+Position: (1.000, 7.044, -9.000)
+Local Scale: (3.6866, 3.6866, 3.6866)
+World Scale: (3.6866, 3.6866, 3.6866)
+Mesh:  @ Assets/Models/MapComplete/Nung_Stilt_House.glb
+uv0=642256 tris=1065924
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (8.697, 7.000, 8.444) height=7.000
+Floating? gap=0.000 NO
+Pivot vs terrain: 3.502
+Placeholder? NO
+---
+Object: ThapCanh
+Parent path: === MAP CHAN THAT (DOC) ===/Zone5_TramGacDich/ThapCanh
+Prefab: Assets/Prefabs/Level1/ThapCanh.prefab
+Position: (78.000, 7.166, -6.000)
+Local Scale: (11.1234, 11.1234, 11.1234)
+World Scale: (11.1234, 11.1234, 11.1234)
+Mesh:  @ Assets/Models/Environment/ThapCanh.glb
+uv0=641895 tris=970260
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (25.962, 9.994, 26.636) height=9.994
+Floating? gap=0.000 NO
+Pivot vs terrain: 5.012
+Placeholder? NO
+---
+Object: Nung_Stilt_House_12_11
+Parent path: === MAP CHAN THAT (DOC) ===/MapComplete_Dressing/Z1_Lang/Nung_Stilt_House_12_11
+Prefab: Assets/Models/MapComplete/Nung_Stilt_House.glb
+Position: (12.000, 5.543, 11.000)
+Local Scale: (3.6866, 3.6866, 3.6866)
+World Scale: (3.6866, 3.6866, 3.6866)
+Mesh:  @ Assets/Models/MapComplete/Nung_Stilt_House.glb
+uv0=642256 tris=1065924
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (9.365, 7.000, 9.261) height=7.000
+Floating? gap=0.000 NO
+Pivot vs terrain: 3.502
+Placeholder? NO
+---
+Object: Hen_House_9_-12
+Parent path: === MAP CHAN THAT (DOC) ===/MapComplete_Dressing/Z1_Lang/Hen_House_9_-12
+Prefab: Assets/Models/MapComplete/Hen_House.glb
+Position: (9.000, 4.637, -12.000)
+Local Scale: (1.8460, 1.8460, 1.8460)
+World Scale: (1.8460, 1.8460, 1.8460)
+Mesh:  @ Assets/Models/MapComplete/Hen_House.glb
+uv0=1272034 tris=2254085
+Material:  shader=Shader Graphs/glTF-pbrMetallicRoughness texAssigned=True
+Bounds size: (3.965, 3.496, 4.084) height=3.496
+Floating? gap=0.000 NO
+Pivot vs terrain: 1.745
+Placeholder? NO

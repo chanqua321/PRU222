@@ -1,5 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 /// <summary>
 /// Streaming theo khoảng cách: chỉ bật renderer vật thể GẦN người chơi, ẩn cái ở xa
@@ -25,7 +28,7 @@ public class KD_ChunkStreamer : MonoBehaviour
     [SerializeField] private float startScale = 0.55f;   // scale lúc bắt đầu hiện
 
     [Header("Nhịp quét khoảng cách")]
-    [SerializeField] private float interval = 0.18f;
+    [SerializeField] private float interval = 0.5f;
 
     [Header("Gom renderer từ các nhóm này (dưới root map)")]
     [SerializeField]
@@ -37,18 +40,25 @@ public class KD_ChunkStreamer : MonoBehaviour
         "Polish_Detail",
     };
 
-    private Renderer[] _rends;
-    private Transform[] _tf;
-    private Vector3[] _pos;
-    private Vector3[] _baseScale;
-    private float[] _fade;      // 0 = ẩn hẳn, 1 = hiện đủ
-    private byte[] _target;     // đích mong muốn: 0 hoặc 1
+    private Renderer[] _rends = System.Array.Empty<Renderer>();
+    private Transform[] _tf = System.Array.Empty<Transform>();
+    private Vector3[] _pos = System.Array.Empty<Vector3>();
+    private Vector3[] _baseScale = System.Array.Empty<Vector3>();
+    private float[] _fade = System.Array.Empty<float>();      // 0 = ẩn hẳn, 1 = hiện đủ
+    private byte[] _target = System.Array.Empty<byte>();     // đích mong muốn: 0 hoặc 1
     private readonly List<int> _fading = new List<int>();
     private float _timer;
+    private bool _running;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
+        // PlayerProximityStreamer replaces this for Level1_Realistic (~40m band).
+        if (FindFirstObjectByType<PlayerProximityStreamer>() != null)
+        {
+            return;
+        }
+
         if (FindFirstObjectByType<KD_ChunkStreamer>() != null)
         {
             return;
@@ -56,6 +66,52 @@ public class KD_ChunkStreamer : MonoBehaviour
 
         var go = new GameObject("ChunkStreamer (auto)");
         go.AddComponent<KD_ChunkStreamer>();
+    }
+
+    private void OnEnable()
+    {
+        _running = true;
+        _timer = 0f;
+        if (Application.isPlaying && (_rends == null || _rends.Length == 0))
+        {
+            if (player == null)
+            {
+                GameObject p = GameObject.Find(playerName);
+                if (p != null)
+                {
+                    player = p.transform;
+                }
+            }
+
+            Collect();
+            InitVisibility();
+        }
+    }
+
+    private void OnDisable()
+    {
+        _running = false;
+        _fading.Clear();
+#if UNITY_EDITOR
+        // Exiting Play Mode: Unity restores edit-mode snapshot — skip heavy re-enable.
+        if (Application.isPlaying && !EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            ReleaseCaches();
+            return;
+        }
+#endif
+        // Mid-play disable: keep caches for cheap re-enable.
+    }
+
+    private void ReleaseCaches()
+    {
+        _rends = System.Array.Empty<Renderer>();
+        _tf = System.Array.Empty<Transform>();
+        _pos = System.Array.Empty<Vector3>();
+        _baseScale = System.Array.Empty<Vector3>();
+        _fade = System.Array.Empty<float>();
+        _target = System.Array.Empty<byte>();
+        _fading.Clear();
     }
 
     private void Start()
@@ -120,6 +176,11 @@ public class KD_ChunkStreamer : MonoBehaviour
 
     private void InitVisibility()
     {
+        if (_rends == null || _rends.Length == 0)
+        {
+            return;
+        }
+
         Vector3 pp = player != null ? player.position : transform.position;
         float showSq = showRadius * showRadius;
 
@@ -142,7 +203,7 @@ public class KD_ChunkStreamer : MonoBehaviour
 
     private void Update()
     {
-        if (player == null)
+        if (!_running || player == null || _rends == null || _rends.Length == 0)
         {
             return;
         }
