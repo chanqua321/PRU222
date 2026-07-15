@@ -17,23 +17,23 @@
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 1929414,
-      "verts": 318979,
-      "tris": 643138,
+      "uv0_loops": 2756310,
+      "verts": 456805,
+      "tris": 918770,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bamboo_Grove\\Bamboo_Grove_LOD1.glb",
-      "ratio": 0.35
+      "ratio": 0.5
     },
     "LOD2": {
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 661512,
-      "verts": 107622,
-      "tris": 220504,
+      "uv0_loops": 441006,
+      "verts": 70856,
+      "tris": 147002,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bamboo_Grove\\Bamboo_Grove_LOD2.glb",
-      "ratio": 0.12
+      "ratio": 0.08
     }
   },
   "ok": true,

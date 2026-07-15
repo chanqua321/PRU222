@@ -1,12 +1,14 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace KimDong.Gameplay
 {
     /// <summary>
     /// Lính gác stealth modular: nón nhìn (góc + tầm) + line-of-sight, hệ thống nghe theo
     /// tiếng động người chơi, đồng hồ phát hiện, và state machine
-    /// Idle → Patrol → Suspicious → Searching → Alert → Returning.
+    /// Idle → Patrol → Suspicious → Searching → Alert → Catching → Returning.
     /// Di chuyển đơn giản bám terrain (không cần NavMesh) — dễ nâng cấp sau này.
     /// </summary>
     [DisallowMultipleComponent]
@@ -33,9 +35,20 @@ namespace KimDong.Gameplay
         [SerializeField] private float arriveDistance = 0.6f;
 
         [Header("Nghi ngờ / Lục soát")]
-        [SerializeField] private float suspicionDuration = 2.5f;  // đứng nghi ngờ trước khi đi kiểm tra
+        [SerializeField] private float suspicionDuration = 1.15f; // nhìn nhanh rồi đi kiểm tra
         [SerializeField] private float searchDuration = 4f;
-        [SerializeField] private float suspiciousSpeedMul = 0.55f; // chậm lại khi nghi ngờ
+        [SerializeField] private float suspiciousSpeedMul = 0.72f; // đi kiểm tra: chậm hơn chase, đủ rõ để thấy
+        [SerializeField] private float investigateMeterThreshold = 0.22f; // meter vượt ngưỡng → đi tới chỗ nghi
+
+        [Header("Bắt người chơi (cận chiến)")]
+        [Tooltip("Chỉ vào Catching khi Alert + khoảng cách 3D ≤ ngưỡng này (không bắt từ xa).")]
+        [SerializeField] private float catchDistance = 1.4f;
+        [Tooltip("Góc tối đa giữa forward lính và hướng tới player (độ) — phải đứng phía trước.")]
+        [SerializeField] private float catchFrontAngle = 60f;
+        [Tooltip("Delay trước khi gọi capture sau khi vào Catching.")]
+        [SerializeField] private float catchCommitDelay = 0.3f;
+        [Tooltip("Tên Trigger Animator (tuỳ chọn). Không có parameter thì bỏ qua, vẫn bắt.")]
+        [SerializeField] private string grabTriggerName = "Grab";
 
         [Header("Ngó nghiêng (quét trái–phải)")]
         [SerializeField] private float lookSweepAngle = 70f;
@@ -50,6 +63,11 @@ namespace KimDong.Gameplay
         [SerializeField] private bool tintBody = true;
 
         private Animator _anim;
+        private NavMeshAgent _agent;
+        private KD_PlayerController _playerController;
+        private Coroutine _catchRoutine;
+        private bool _grabHasParam;
+        private int _grabTriggerHash;
         private Vector3 _prevPos;
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
@@ -69,6 +87,12 @@ namespace KimDong.Gameplay
 
         public AlertState State { get; private set; } = AlertState.Patrol;
         public float DetectionMeter { get; private set; }
+        public float CatchDistance => catchDistance;
+
+        /// <summary>
+        /// Đang trong Catching (đã khóa grab). Capture gọi sau catchCommitDelay qua BeginMeleeCapture().
+        /// </summary>
+        public bool IsInCatchRange => State == AlertState.Catching;
 
         private static readonly Color IdleColor = new Color(0.35f, 0.6f, 0.9f);
         private static readonly Color SuspiciousColor = new Color(1f, 0.85f, 0.3f);
@@ -112,6 +136,14 @@ namespace KimDong.Gameplay
                 _anim = GetComponentInChildren<Animator>();
             }
 
+            _agent = GetComponent<NavMeshAgent>();
+            if (_agent == null)
+            {
+                _agent = GetComponentInChildren<NavMeshAgent>();
+            }
+
+            CacheGrabTrigger();
+
             if (_patrol.Count == 0 && !string.IsNullOrEmpty(patrolRouteName))
             {
                 LoadPatrolFromRoute(patrolRouteName);
@@ -122,10 +154,38 @@ namespace KimDong.Gameplay
             {
                 _player = go.transform;
                 _playerStatus = go.GetComponent<KD_PlayerStatus>();
+                _playerController = go.GetComponent<KD_PlayerController>();
             }
 
             KD_GameManager.Instance?.RegisterGuard(this);
             State = _patrol.Count > 0 ? AlertState.Patrol : AlertState.Idle;
+        }
+
+        private void CacheGrabTrigger()
+        {
+            _grabHasParam = false;
+            _grabTriggerHash = 0;
+            if (_anim == null || _anim.runtimeAnimatorController == null || string.IsNullOrEmpty(grabTriggerName))
+            {
+                return;
+            }
+
+            _grabTriggerHash = Animator.StringToHash(grabTriggerName);
+            try
+            {
+                foreach (AnimatorControllerParameter p in _anim.parameters)
+                {
+                    if (p.type == AnimatorControllerParameterType.Trigger && p.nameHash == _grabTriggerHash)
+                    {
+                        _grabHasParam = true;
+                        return;
+                    }
+                }
+            }
+            catch (System.Exception)
+            {
+                _grabHasParam = false;
+            }
         }
 
         private void LoadPatrolFromRoute(string routeName)
@@ -151,15 +211,31 @@ namespace KimDong.Gameplay
 
         public void ResetToPatrol()
         {
+            if (_catchRoutine != null)
+            {
+                StopCoroutine(_catchRoutine);
+                _catchRoutine = null;
+            }
+
             DetectionMeter = 0f;
             State = _patrol.Count > 0 ? AlertState.Patrol : AlertState.Idle;
             _searchTimer = 0f;
+            ResumeMovement();
         }
 
         private void Update()
         {
             if (_player == null)
             {
+                return;
+            }
+
+            // Đang grab: không cập nhật detection / không đổi state khác.
+            if (State == AlertState.Catching)
+            {
+                FaceTowards(_player.position);
+                ApplyColor();
+                DriveAnimator();
                 return;
             }
 
@@ -175,7 +251,7 @@ namespace KimDong.Gameplay
         // Điều khiển animation đi/đứng theo tốc độ di chuyển thực tế.
         private void DriveAnimator()
         {
-            if (_anim == null)
+            if (_anim == null || State == AlertState.Catching)
             {
                 return;
             }
@@ -288,6 +364,11 @@ namespace KimDong.Gameplay
 
         private void UpdateStateMachine(bool canSee, bool canHear)
         {
+            if (State == AlertState.Catching)
+            {
+                return;
+            }
+
             if (DetectionMeter >= 1f)
             {
                 State = AlertState.Alert;
@@ -319,8 +400,8 @@ namespace KimDong.Gameplay
                     break;
 
                 case AlertState.Suspicious:
-                    // Chậm lại, quay mặt về nguồn động tĩnh, ngó nghiêng.
-                    if (canHear || DetectionMeter > 0.15f)
+                    // Quay mặt về nguồn → sau một nhịp ngắn (hoặc meter tăng) thì ĐI KIỂM TRA.
+                    if (canHear || canSee || DetectionMeter > 0.15f)
                     {
                         _lastKnownPos = _player.position;
                     }
@@ -328,11 +409,17 @@ namespace KimDong.Gameplay
                     FaceTowards(_lastKnownPos);
                     _suspicionTimer -= Time.deltaTime;
 
-                    if (DetectionMeter > 0.4f || _suspicionTimer <= 0f)
+                    // Sau ~0.35s đã bắt đầu tiến gần (không đứng yên cả thanh nghi ngờ).
+                    if (_suspicionTimer <= suspicionDuration - 0.35f)
                     {
-                        State = AlertState.Investigate; // đi kiểm tra vị trí nghi ngờ
+                        MoveTowards(_lastKnownPos, patrolSpeed * 0.85f);
                     }
-                    else if (DetectionMeter <= 0.05f && !canHear)
+
+                    if (DetectionMeter > investigateMeterThreshold || _suspicionTimer <= 0f)
+                    {
+                        State = AlertState.Investigate;
+                    }
+                    else if (DetectionMeter <= 0.05f && !canHear && !canSee)
                     {
                         State = AlertState.Returning;
                     }
@@ -340,12 +427,14 @@ namespace KimDong.Gameplay
                     break;
 
                 case AlertState.Investigate:
-                    if (canHear || canSee)
+                    if (canHear || canSee || DetectionMeter > 0.2f)
                     {
                         _lastKnownPos = _player.position;
                     }
 
-                    if (MoveTowards(_lastKnownPos, chaseSpeed * suspiciousSpeedMul + 0.6f))
+                    // Đi kiểm tra rõ ràng tới chỗ nghi — chậm hơn chase nhưng không “đứng UI”.
+                    float investigateSpeed = Mathf.Max(patrolSpeed * 1.15f, chaseSpeed * suspiciousSpeedMul);
+                    if (MoveTowards(_lastKnownPos, investigateSpeed))
                     {
                         State = AlertState.Searching;
                         _searchTimer = searchDuration;
@@ -354,7 +443,7 @@ namespace KimDong.Gameplay
                     break;
 
                 case AlertState.Searching:
-                    if (canHear)
+                    if (canHear || canSee)
                     {
                         _lastKnownPos = _player.position;
                         State = AlertState.Investigate;
@@ -371,9 +460,20 @@ namespace KimDong.Gameplay
                     break;
 
                 case AlertState.Alert:
-                    _lastKnownPos = canSee ? _player.position : _lastKnownPos;
+                    // Truy đuổi: cập nhật vị trí khi còn thấy/nghe; mất dấu thì chạy tới last known.
+                    if (canSee || canHear)
+                    {
+                        _lastKnownPos = _player.position;
+                    }
+
+                    if (CanEnterCatch())
+                    {
+                        EnterCatching();
+                        break;
+                    }
+
                     MoveTowards(_lastKnownPos, chaseSpeed);
-                    FaceTowards(_player.position);
+                    FaceTowards(_lastKnownPos);
                     break;
 
                 case AlertState.Returning:
@@ -390,6 +490,111 @@ namespace KimDong.Gameplay
                     }
 
                     break;
+            }
+        }
+
+        private bool CanEnterCatch()
+        {
+            if (State != AlertState.Alert || _player == null)
+            {
+                return false;
+            }
+
+            // Đã bắt / đang countdown respawn — không grab lại.
+            if (KD_GameManager.Instance != null && KD_GameManager.Instance.IsCaught)
+            {
+                return false;
+            }
+
+            float dist3 = Vector3.Distance(transform.position, _player.position);
+            if (dist3 > catchDistance)
+            {
+                return false;
+            }
+
+            Vector3 toPlayer = _player.position - transform.position;
+            toPlayer.y = 0f;
+            if (toPlayer.sqrMagnitude < 0.0001f)
+            {
+                return true; // chồng lên nhau = coi như phía trước
+            }
+
+            float angle = Vector3.Angle(transform.forward, toPlayer);
+            return angle <= catchFrontAngle;
+        }
+
+        private void EnterCatching()
+        {
+            if (State == AlertState.Catching)
+            {
+                return;
+            }
+
+            State = AlertState.Catching;
+            StopMovement();
+            LockPlayerMovement(true);
+            TryTriggerGrab();
+
+            if (_catchRoutine != null)
+            {
+                StopCoroutine(_catchRoutine);
+            }
+
+            _catchRoutine = StartCoroutine(CommitCatchAfterDelay());
+        }
+
+        private IEnumerator CommitCatchAfterDelay()
+        {
+            yield return new WaitForSeconds(catchCommitDelay);
+            _catchRoutine = null;
+            KD_GameManager.Instance?.BeginMeleeCapture();
+        }
+
+        private void StopMovement()
+        {
+            if (_agent != null && _agent.enabled)
+            {
+                _agent.isStopped = true;
+                _agent.ResetPath();
+                _agent.velocity = Vector3.zero;
+            }
+        }
+
+        private void ResumeMovement()
+        {
+            if (_agent != null && _agent.enabled)
+            {
+                _agent.isStopped = false;
+            }
+        }
+
+        private void LockPlayerMovement(bool locked)
+        {
+            if (_playerController == null && _player != null)
+            {
+                _playerController = _player.GetComponent<KD_PlayerController>();
+            }
+
+            if (_playerController != null)
+            {
+                _playerController.SetCapturedLock(locked);
+            }
+        }
+
+        private void TryTriggerGrab()
+        {
+            if (_anim == null || !_grabHasParam)
+            {
+                return;
+            }
+
+            try
+            {
+                _anim.SetTrigger(_grabTriggerHash);
+            }
+            catch (System.Exception)
+            {
+                // Parameter / controller có thể thiếu — gameplay vẫn bắt.
             }
         }
 
@@ -491,6 +696,7 @@ namespace KimDong.Gameplay
             switch (State)
             {
                 case AlertState.Alert:
+                case AlertState.Catching:
                     c = AlertColor;
                     break;
                 case AlertState.Suspicious:
@@ -517,6 +723,9 @@ namespace KimDong.Gameplay
             Vector3 right = Quaternion.Euler(0f, viewAngle * 0.5f, 0f) * transform.forward;
             Gizmos.DrawLine(eye, eye + left * viewDistance);
             Gizmos.DrawLine(eye, eye + right * viewDistance);
+
+            Gizmos.color = new Color(1f, 0.2f, 0.2f, 0.35f);
+            Gizmos.DrawWireSphere(transform.position, catchDistance);
         }
     }
 }

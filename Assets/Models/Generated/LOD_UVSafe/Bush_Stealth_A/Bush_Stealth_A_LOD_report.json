@@ -17,23 +17,23 @@
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 1546188,
-      "verts": 240094,
-      "tris": 515396,
+      "uv0_loops": 2208840,
+      "verts": 350536,
+      "tris": 736280,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Stealth_A\\Bush_Stealth_A_LOD1.glb",
-      "ratio": 0.35
+      "ratio": 0.5
     },
     "LOD2": {
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 530118,
-      "verts": 70749,
-      "tris": 176706,
+      "uv0_loops": 366846,
+      "verts": 43537,
+      "tris": 122282,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Stealth_A\\Bush_Stealth_A_LOD2.glb",
-      "ratio": 0.12
+      "ratio": 0.08
     }
   },
   "ok": true,

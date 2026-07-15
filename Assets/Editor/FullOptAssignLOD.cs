@@ -58,7 +58,10 @@ public static class FullOptAssignLOD
         DisableProximityStreamer(sb);
 
         int assigned = 0, skipped = 0, rolled = 0, uvFail = 0;
-        var names = Top20.Take(count).ToArray();
+        var names = Top20.Take(count).Where(n =>
+            n.IndexOf("Nung_Stilt", StringComparison.OrdinalIgnoreCase) < 0 &&
+            n.IndexOf("Hen_House", StringComparison.OrdinalIgnoreCase) < 0).ToArray();
+        sb.AppendLine("Skip hero houses: Nung_Stilt_House / Hen_House");
         foreach (var name in names)
         {
             try
@@ -176,6 +179,17 @@ public static class FullOptAssignLOD
         {
             // Keep original mesh on MeshFilter (LOD0 near camera) — do NOT replace with LOD0 glb unless needed
             var go = mf.gameObject;
+            // Never LOD hero houses
+            string pathGo = go.name;
+            var p = go.transform;
+            while (p != null) { pathGo = p.name + "/" + pathGo; p = p.parent; }
+            if (pathGo.IndexOf("Nung_Stilt", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                pathGo.IndexOf("Hen_House", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                pathGo.IndexOf("CanBo", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                pathGo.IndexOf("ThapCanh", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                pathGo.IndexOf("ChoiCanh", StringComparison.OrdinalIgnoreCase) >= 0)
+                continue;
+
             var mr = go.GetComponent<MeshRenderer>();
             if (mr == null) continue;
 
@@ -198,13 +212,14 @@ public static class FullOptAssignLOD
             if (lodg == null) lodg = Undo.AddComponent<LODGroup>(go);
 
             var lods = new LOD[3];
-            lods[0] = new LOD(0.6f, new Renderer[] { r0 });
-            lods[1] = new LOD(0.25f, new Renderer[] { r1 });
-            lods[2] = new LOD(0.05f, new Renderer[] { r2 });
+            // Aggressive enough that million-tri LOD0 is never used beyond ~20m for veg.
+            lods[0] = new LOD(0.28f, new Renderer[] { r0 });
+            lods[1] = new LOD(0.11f, new Renderer[] { r1 });
+            lods[2] = new LOD(0.03f, new Renderer[] { r2 });
             lodg.SetLODs(lods);
             lodg.RecalculateBounds();
-            lodg.fadeMode = LODFadeMode.CrossFade;
-            lodg.animateCrossFading = true;
+            lodg.fadeMode = LODFadeMode.None;
+            lodg.animateCrossFading = false;
             wired++;
         }
 

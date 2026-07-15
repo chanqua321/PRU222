@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 namespace KimDong.Gameplay
 {
@@ -13,6 +15,13 @@ namespace KimDong.Gameplay
     [DisallowMultipleComponent]
     public class KD_GameHUD : MonoBehaviour
     {
+        private enum OverlayPhase
+        {
+            None,
+            Intro,
+            Video
+        }
+
         private Font _font;
         private KD_PlayerStatus _player;
 
@@ -28,9 +37,17 @@ namespace KimDong.Gameplay
         private GameObject _detectedBanner;
         private Text _detectedBannerText;
         private GameObject _guidePanel;
+        private RectTransform _guideRt;
         private bool _guideVisible = true;
         private GameObject _introPanel;
         private bool _introVisible;
+        private OverlayPhase _overlayPhase = OverlayPhase.None;
+        private bool _mediaPlayedThisSession;
+        private GameObject _videoPanel;
+        private RawImage _videoRaw;
+        private VideoPlayer _videoPlayer;
+        private RenderTexture _videoRT;
+        private bool _videoEnded;
 
         private GameObject _winPanel;
 
@@ -62,24 +79,32 @@ namespace KimDong.Gameplay
 
         private void OnDisable()
         {
-            // Tránh kẹt game ở trạng thái dừng nếu HUD bị hủy lúc đang mở hướng dẫn.
-            if (_introVisible)
+            // Tránh kẹt game ở trạng thái dừng nếu HUD bị hủy lúc đang mở overlay.
+            if (_overlayPhase != OverlayPhase.None || _introVisible)
             {
                 Time.timeScale = 1f;
+            }
+
+            StopVideoPlayback();
+        }
+
+        private void OnDestroy()
+        {
+            StopVideoPlayback();
+            if (_videoRT != null)
+            {
+                _videoRT.Release();
+                Destroy(_videoRT);
+                _videoRT = null;
             }
         }
 
         private void Update()
         {
-            // Đang mở hướng dẫn đầu màn: chờ người chơi bấm bắt đầu, khóa các thao tác khác.
-            if (_introVisible)
+            // Overlay intro (poster nền) / video: khóa gameplay cho đến khi hoàn tất chuỗi.
+            if (_overlayPhase != OverlayPhase.None)
             {
-                if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) ||
-                    Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Escape))
-                {
-                    ShowIntro(false);
-                }
-
+                HandleOverlayInput();
                 return;
             }
 
@@ -89,7 +114,7 @@ namespace KimDong.Gameplay
                 return;
             }
 
-            // F1: mở lại hướng dẫn đầy đủ bất cứ lúc nào.
+            // F1: mở lại hướng dẫn đầy đủ bất cứ lúc nào (không bắt buộc xem lại poster/video).
             if (Input.GetKeyDown(KeyCode.F1) && _introPanel != null)
             {
                 ShowIntro(true);
@@ -280,6 +305,9 @@ namespace KimDong.Gameplay
                 posPx = center + dir * scale;
             }
 
+            // Tránh đè lên bảng hướng dẫn góc dưới-phải.
+            posPx = ClampNavAwayFromGuide(posPx, w, h);
+
             float cf = _canvas != null ? Mathf.Max(_canvas.scaleFactor, 0.0001f) : 1f;
             _navRoot.anchoredPosition = posPx / cf;
 
@@ -294,6 +322,29 @@ namespace KimDong.Gameplay
             float dist = Vector3.Distance(cam.transform.position, target.position);
             _navDist.text = $"{dist:0} m";
             _navName.text = NavName(gm.CurrentObjectiveId);
+        }
+
+        private Vector2 ClampNavAwayFromGuide(Vector2 posPx, float screenW, float screenH)
+        {
+            if (_guidePanel == null || !_guidePanel.activeInHierarchy || _guideRt == null || _canvas == null)
+            {
+                return posPx;
+            }
+
+            float cf = Mathf.Max(_canvas.scaleFactor, 0.0001f);
+            // Guide neo góc dưới-phải; ước lượng vùng cấm theo kích thước panel + đệm.
+            float guideW = (_guideRt.sizeDelta.x + 40f) * cf;
+            float guideH = (_guideRt.sizeDelta.y + 40f) * cf;
+            float left = screenW - guideW;
+            float bottom = 16f * cf;
+
+            if (posPx.x >= left && posPx.y <= bottom + guideH)
+            {
+                // Đẩy sang trái vùng guide (ưu tiên giữ khoảng cách tới mục tiêu).
+                posPx.x = left - 24f * cf;
+            }
+
+            return posPx;
         }
 
         private Transform ResolveNavTarget(string objectiveId)
@@ -442,6 +493,7 @@ namespace KimDong.Gameplay
             BuildDetectedOverlay(root);
             BuildWinScreen(root);
             BuildIntro(root);
+            BuildVideo(root);
         }
 
         // Lớp phủ khi BỊ PHÁT HIỆN: nháy đỏ toàn màn + biểu ngữ lớn.
@@ -521,61 +573,342 @@ namespace KimDong.Gameplay
             dotRt.sizeDelta = new Vector2(26f, 26f);
             dotRt.anchoredPosition = Vector2.zero;
 
-            _navName = Label(_navRoot, "", 16, TextAnchor.LowerCenter, new Color(1f, 0.95f, 0.8f),
-                new Vector2(-140f, 26f), new Vector2(140f, 52f));
+            _navName = FixedLabel(_navRoot, "", 15, TextAnchor.MiddleCenter, new Color(1f, 0.95f, 0.8f),
+                new Vector2(0f, 42f), new Vector2(220f, 28f));
             AddShadow(_navName.gameObject);
+            _navName.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _navName.verticalOverflow = VerticalWrapMode.Overflow;
+            _navName.lineSpacing = 1.15f;
 
-            _navDist = Label(_navRoot, "", 18, TextAnchor.UpperCenter, Color.white,
-                new Vector2(-140f, -50f), new Vector2(140f, -24f));
+            _navDist = FixedLabel(_navRoot, "", 17, TextAnchor.MiddleCenter, Color.white,
+                new Vector2(0f, -36f), new Vector2(120f, 26f));
             AddShadow(_navDist.gameObject);
         }
 
         private void ShowIntro(bool show)
         {
-            _introVisible = show;
+            if (show)
+            {
+                StopVideoPlayback();
+                if (_videoPanel != null)
+                {
+                    _videoPanel.SetActive(false);
+                }
+
+                _overlayPhase = OverlayPhase.Intro;
+                _introVisible = true;
+                if (_introPanel != null)
+                {
+                    _introPanel.SetActive(true);
+                }
+
+                if (_guidePanel != null)
+                {
+                    _guidePanel.SetActive(false);
+                }
+
+                Time.timeScale = 0f;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                return;
+            }
+
+            // Đóng intro: lần đầu → video demo; F1 sau đó → vào game luôn.
+            // Poster đã là nền intro — không còn bước Next riêng chỉ để hiện poster.
+            _introVisible = false;
             if (_introPanel != null)
             {
-                _introPanel.SetActive(show);
+                _introPanel.SetActive(false);
             }
 
-            // Ẩn bảng nhắc bên phải khi đang mở hướng dẫn (tránh chữ đè lên nhau).
-            if (_guidePanel != null)
+            if (!_mediaPlayedThisSession)
             {
-                _guidePanel.SetActive(show ? false : _guideVisible);
+                ShowVideo();
+                return;
             }
 
-            Time.timeScale = show ? 0f : 1f;
-            Cursor.lockState = show ? CursorLockMode.None : CursorLockMode.Locked;
-            Cursor.visible = show;
+            EnterGameplay();
         }
 
-        private void BuildIntro(RectTransform root)
+        private void HandleOverlayInput()
         {
-            // Nền ĐỤC HOÀN TOÀN phủ toàn màn hình -> không để HUD phía sau lộ ra gây trùng chữ.
-            _introPanel = new GameObject("IntroOverlay");
-            _introPanel.transform.SetParent(root, false);
-            var bg = _introPanel.AddComponent<Image>();
-            bg.color = new Color(0.03f, 0.04f, 0.06f, 1f);
-            RectTransform panel = _introPanel.GetComponent<RectTransform>();
+            bool advance = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) ||
+                           Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Escape);
+
+            switch (_overlayPhase)
+            {
+                case OverlayPhase.Intro:
+                    if (advance)
+                    {
+                        ShowIntro(false);
+                    }
+                    break;
+
+                case OverlayPhase.Video:
+                    if (advance || _videoEnded)
+                    {
+                        FinishMediaSequence();
+                    }
+                    break;
+            }
+        }
+
+        private void ShowVideo()
+        {
+            _overlayPhase = OverlayPhase.Video;
+            _videoEnded = false;
+
+            if (_videoPanel != null)
+            {
+                _videoPanel.SetActive(true);
+            }
+
+            if (_guidePanel != null)
+            {
+                _guidePanel.SetActive(false);
+            }
+
+            Time.timeScale = 0f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            StartVideoPlayback();
+        }
+
+        private void FinishMediaSequence()
+        {
+            _mediaPlayedThisSession = true;
+            StopVideoPlayback();
+            if (_videoPanel != null)
+            {
+                _videoPanel.SetActive(false);
+            }
+
+            EnterGameplay();
+        }
+
+        private void EnterGameplay()
+        {
+            _overlayPhase = OverlayPhase.None;
+            _introVisible = false;
+            if (_introPanel != null)
+            {
+                _introPanel.SetActive(false);
+            }
+
+            if (_guidePanel != null)
+            {
+                _guidePanel.SetActive(_guideVisible);
+            }
+
+            Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+
+            // Nhạc nền chỉ phát khi vào gameplay (sau intro/video), không đè lên SFX.
+            KD_BGM.Instance?.StartMusic();
+        }
+
+        private void StartVideoPlayback()
+        {
+            if (_videoPlayer == null)
+            {
+                _videoEnded = true;
+                return;
+            }
+
+            string url = DemoVideoUrl();
+            if (string.IsNullOrEmpty(url) || !File.Exists(Path.Combine(Application.streamingAssetsPath, "Demo", "Demo.mp4")))
+            {
+                Debug.LogWarning("[KD_GameHUD] Không tìm thấy Demo.mp4 trong StreamingAssets/Demo — bỏ qua video.");
+                _videoEnded = true;
+                return;
+            }
+
+            _videoPlayer.url = url;
+            _videoPlayer.Prepare();
+            _videoPlayer.prepareCompleted -= OnVideoPrepared;
+            _videoPlayer.prepareCompleted += OnVideoPrepared;
+            _videoPlayer.loopPointReached -= OnVideoLoopPoint;
+            _videoPlayer.loopPointReached += OnVideoLoopPoint;
+        }
+
+        private void OnVideoPrepared(VideoPlayer source)
+        {
+            if (_overlayPhase != OverlayPhase.Video)
+            {
+                return;
+            }
+
+            source.Play();
+        }
+
+        private void OnVideoLoopPoint(VideoPlayer source)
+        {
+            _videoEnded = true;
+        }
+
+        private void StopVideoPlayback()
+        {
+            if (_videoPlayer == null)
+            {
+                return;
+            }
+
+            _videoPlayer.prepareCompleted -= OnVideoPrepared;
+            _videoPlayer.loopPointReached -= OnVideoLoopPoint;
+            if (_videoPlayer.isPlaying)
+            {
+                _videoPlayer.Stop();
+            }
+        }
+
+        private static string DemoVideoUrl()
+        {
+            string path = Path.Combine(Application.streamingAssetsPath, "Demo", "Demo.mp4");
+            return "file:///" + path.Replace('\\', '/');
+        }
+
+        private static string DemoPosterPath()
+        {
+            return Path.Combine(Application.streamingAssetsPath, "Demo", "Poster.png");
+        }
+
+        private Texture2D LoadPosterTexture()
+        {
+            string path = DemoPosterPath();
+            if (!File.Exists(path))
+            {
+                Debug.LogWarning("[KD_GameHUD] Không tìm thấy Poster.png trong StreamingAssets/Demo.");
+                return null;
+            }
+
+            try
+            {
+                byte[] bytes = File.ReadAllBytes(path);
+                var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                if (!tex.LoadImage(bytes))
+                {
+                    Destroy(tex);
+                    return null;
+                }
+
+                return tex;
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning("[KD_GameHUD] Lỗi tải poster: " + ex.Message);
+                return null;
+            }
+        }
+
+        private void BuildVideo(RectTransform root)
+        {
+            _videoPanel = new GameObject("VideoOverlay");
+            _videoPanel.transform.SetParent(root, false);
+            var bg = _videoPanel.AddComponent<Image>();
+            bg.color = new Color(0f, 0f, 0f, 1f);
+            RectTransform panel = _videoPanel.GetComponent<RectTransform>();
             panel.anchorMin = Vector2.zero;
             panel.anchorMax = Vector2.one;
             panel.offsetMin = Vector2.zero;
             panel.offsetMax = Vector2.zero;
 
+            var rawGo = new GameObject("VideoRaw");
+            rawGo.transform.SetParent(_videoPanel.transform, false);
+            _videoRaw = rawGo.AddComponent<RawImage>();
+            _videoRaw.color = Color.white;
+            RectTransform rawRt = rawGo.GetComponent<RectTransform>();
+            rawRt.anchorMin = Vector2.zero;
+            rawRt.anchorMax = Vector2.one;
+            rawRt.offsetMin = Vector2.zero;
+            rawRt.offsetMax = Vector2.zero;
+
+            _videoRT = new RenderTexture(1920, 1080, 0);
+            _videoRT.Create();
+            _videoRaw.texture = _videoRT;
+
+            _videoPlayer = _videoPanel.AddComponent<VideoPlayer>();
+            _videoPlayer.playOnAwake = false;
+            _videoPlayer.isLooping = false;
+            _videoPlayer.skipOnDrop = true;
+            _videoPlayer.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+            _videoPlayer.renderMode = VideoRenderMode.RenderTexture;
+            _videoPlayer.targetTexture = _videoRT;
+            _videoPlayer.audioOutputMode = VideoAudioOutputMode.Direct;
+
+            Text footer = IntroText(panel, "▶  Nhấn  [CÁCH]  /  [ENTER]  để bỏ qua hoặc tiếp tục", 22,
+                TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.55f),
+                new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
+                new Vector2(0f, 24f), new Vector2(-80f, 44f), wrap: false);
+            AddShadow(footer.gameObject);
+
+            _videoPanel.SetActive(false);
+        }
+
+        private void BuildIntro(RectTransform root)
+        {
+            _introPanel = new GameObject("IntroOverlay");
+            _introPanel.transform.SetParent(root, false);
+            RectTransform panel = _introPanel.AddComponent<RectTransform>();
+            panel.anchorMin = Vector2.zero;
+            panel.anchorMax = Vector2.one;
+            panel.offsetMin = Vector2.zero;
+            panel.offsetMax = Vector2.zero;
+
+            // Poster làm nền full-screen ngay từ màn intro (không cần Next riêng).
+            var bgGo = new GameObject("PosterBg");
+            bgGo.transform.SetParent(_introPanel.transform, false);
+            var bgImg = bgGo.AddComponent<Image>();
+            bgImg.color = Color.white;
+            bgImg.preserveAspect = false;
+            RectTransform bgRt = bgGo.GetComponent<RectTransform>();
+            bgRt.anchorMin = Vector2.zero;
+            bgRt.anchorMax = Vector2.one;
+            bgRt.offsetMin = Vector2.zero;
+            bgRt.offsetMax = Vector2.zero;
+
+            Texture2D tex = LoadPosterTexture();
+            if (tex != null)
+            {
+                bgImg.sprite = Sprite.Create(tex, new Rect(0f, 0f, tex.width, tex.height),
+                    new Vector2(0.5f, 0.5f), 100f);
+                bgImg.type = Image.Type.Simple;
+            }
+            else
+            {
+                bgImg.color = new Color(0.03f, 0.04f, 0.06f, 1f);
+            }
+
+            // Lớp tối để chữ đọc được trên poster.
+            var dimGo = new GameObject("Dim");
+            dimGo.transform.SetParent(_introPanel.transform, false);
+            var dim = dimGo.AddComponent<Image>();
+            dim.color = new Color(0.02f, 0.03f, 0.05f, 0.72f);
+            dim.raycastTarget = true;
+            RectTransform dimRt = dimGo.GetComponent<RectTransform>();
+            dimRt.anchorMin = Vector2.zero;
+            dimRt.anchorMax = Vector2.one;
+            dimRt.offsetMin = Vector2.zero;
+            dimRt.offsetMax = Vector2.zero;
+
             // Tiêu đề (trên cùng, giữa).
-            Text title = IntroText(panel, "KIM ĐỒNG — BƯỚC CHÂN THẦM LẶNG", 38, TextAnchor.UpperCenter,
+            Text title = IntroText(panel, "KIM ĐỒNG — BƯỚC CHÂN THẦM LẶNG", 34, TextAnchor.UpperCenter,
                 new Color(1f, 0.86f, 0.42f),
                 new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -26f), new Vector2(-80f, 56f), wrap: false);
+                new Vector2(0f, -22f), new Vector2(-100f, 48f), wrap: false);
+            title.lineSpacing = 1.35f;
             AddShadow(title.gameObject);
 
             // Phụ đề nhiệm vụ.
-            IntroText(panel, "Nhiệm vụ: nhận thư mật từ cán bộ giao liên và bí mật đưa tới bìa rừng — đừng để lính phát hiện.",
-                19, TextAnchor.UpperCenter, new Color(0.85f, 0.9f, 0.95f),
+            Text subtitle = IntroText(panel,
+                "Nhiệm vụ: nhận thư mật từ cán bộ giao liên và bí mật đưa tới bìa rừng — đừng để lính phát hiện.",
+                17, TextAnchor.UpperCenter, new Color(0.88f, 0.92f, 0.96f),
                 new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
-                new Vector2(0f, -90f), new Vector2(-220f, 56f), wrap: true);
+                new Vector2(0f, -78f), new Vector2(-240f, 52f), wrap: true);
+            subtitle.lineSpacing = 1.3f;
 
-            // Cột trái: điều khiển (NỬA TRÁI, tự xuống dòng -> không tràn sang cột phải).
+            // Cột trái: điều khiển.
             string controls =
                 "<b>ĐIỀU KHIỂN</b>\n\n" +
                 "W A S D  —  Di chuyển\n" +
@@ -590,9 +923,10 @@ namespace KimDong.Gameplay
                 "<color=#8CE68C>Xanh</color> = An toàn\n" +
                 "<color=#FFD95A>Vàng</color> = Bị nghi ngờ, lính đang dò\n" +
                 "<color=#FF6659>Đỏ</color> = Bị phát hiện → quay lại chốt gần nhất";
-            IntroText(panel, controls, 19, TextAnchor.UpperLeft, new Color(0.92f, 0.94f, 0.96f),
-                new Vector2(0f, 0f), new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f),
-                new Vector2(0f, -40f), new Vector2(-90f, -240f), wrap: true);
+            Text leftCol = IntroText(panel, controls, 16, TextAnchor.UpperLeft, new Color(0.93f, 0.95f, 0.97f),
+                new Vector2(0f, 0f), new Vector2(0.48f, 1f), new Vector2(0.5f, 0.5f),
+                new Vector2(12f, -30f), new Vector2(-48f, -280f), wrap: true);
+            leftCol.lineSpacing = 1.28f;
 
             // Cột phải: lộ trình + mẹo.
             string route =
@@ -607,15 +941,16 @@ namespace KimDong.Gameplay
                 "• Ngồi thấp + đi chậm = ít tiếng động. Chạy = ồn.\n" +
                 "• Nấp bụi rậm & ngụy trang giúp tụt thanh phát hiện.\n" +
                 "• Luôn bám dòng NHIỆM VỤ (góc trên trái) để biết việc tiếp theo.";
-            IntroText(panel, route, 19, TextAnchor.UpperLeft, new Color(0.92f, 0.94f, 0.96f),
-                new Vector2(0.5f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
-                new Vector2(0f, -40f), new Vector2(-90f, -240f), wrap: true);
+            Text rightCol = IntroText(panel, route, 16, TextAnchor.UpperLeft, new Color(0.93f, 0.95f, 0.97f),
+                new Vector2(0.52f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
+                new Vector2(-12f, -30f), new Vector2(-48f, -280f), wrap: true);
+            rightCol.lineSpacing = 1.28f;
 
             // Chân: nhắc bắt đầu.
-            Text footer = IntroText(panel, "▶  Nhấn  [CÁCH]  hoặc  [ENTER]  để bắt đầu", 26, TextAnchor.MiddleCenter,
-                new Color(1f, 0.92f, 0.55f),
+            Text footer = IntroText(panel, "▶  Nhấn  [CÁCH]  hoặc  [ENTER]  để xem demo / bắt đầu", 24,
+                TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.55f),
                 new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
-                new Vector2(0f, 30f), new Vector2(-80f, 48f), wrap: false);
+                new Vector2(0f, 28f), new Vector2(-80f, 46f), wrap: false);
             AddShadow(footer.gameObject);
 
             _introPanel.SetActive(false);
@@ -634,8 +969,10 @@ namespace KimDong.Gameplay
             t.alignment = anchor;
             t.color = color;
             t.supportRichText = true;
+            t.resizeTextForBestFit = false;
             t.horizontalOverflow = wrap ? HorizontalWrapMode.Wrap : HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
+            t.lineSpacing = 1.25f;
             RectTransform rt = t.rectTransform;
             rt.anchorMin = aMin;
             rt.anchorMax = aMax;
@@ -647,14 +984,22 @@ namespace KimDong.Gameplay
 
         private void BuildGuide(RectTransform root)
         {
-            _guidePanel = Panel(root, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f),
-                new Vector2(-24f, 0f), new Vector2(388f, 430f), new Color(0f, 0f, 0f, 0.5f));
-            RectTransform rt = _guidePanel.GetComponent<RectTransform>();
-            rt.pivot = new Vector2(1f, 0.5f);
-            rt.anchoredPosition = new Vector2(-24f, 0f);
+            // Góc dưới-phải — tránh vùng giữa/phải nơi marker nav thường hiện.
+            _guidePanel = Panel(root, new Vector2(1f, 0f), new Vector2(1f, 0f),
+                new Vector2(-16f, 72f), new Vector2(340f, 380f), new Color(0f, 0f, 0f, 0.58f));
+            _guideRt = _guidePanel.GetComponent<RectTransform>();
+            _guideRt.pivot = new Vector2(1f, 0f);
+            _guideRt.anchoredPosition = new Vector2(-16f, 72f);
 
-            Label(rt, "HƯỚNG DẪN  (H: ẩn/hiện · F1: đầy đủ)", 17, TextAnchor.UpperLeft,
-                new Color(1f, 0.85f, 0.4f), new Vector2(14f, -10f), new Vector2(-14f, -10f));
+            Text guideTitle = FixedLabel(_guideRt, "HƯỚNG DẪN  (H: ẩn/hiện · F1: đầy đủ)", 15,
+                TextAnchor.UpperLeft, new Color(1f, 0.85f, 0.4f),
+                new Vector2(0f, -18f), new Vector2(312f, 28f));
+            guideTitle.rectTransform.anchorMin = new Vector2(0.5f, 1f);
+            guideTitle.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            guideTitle.rectTransform.pivot = new Vector2(0.5f, 1f);
+            guideTitle.rectTransform.anchoredPosition = new Vector2(0f, -12f);
+            guideTitle.rectTransform.sizeDelta = new Vector2(312f, 28f);
+            guideTitle.lineSpacing = 1.2f;
 
             string body =
                 "ĐIỀU KHIỂN\n" +
@@ -662,18 +1007,52 @@ namespace KimDong.Gameplay
                 "• Chuột — Nhìn quanh\n" +
                 "• Shift — Chạy nhanh\n" +
                 "• Ctrl / C — Ngồi thấp (ẩn nấp)\n" +
-                "• E — Tương tác (nhận thư, cải trang chăn trâu)\n" +
-                "• Esc — Mở / khóa chuột · F1 — Hướng dẫn\n\n" +
+                "• E — Tương tác (nhận thư, cải trang)\n" +
+                "• Esc — Chuột · F1 — Hướng dẫn đầy đủ\n\n" +
                 "CÁC BƯỚC HOÀN THÀNH\n" +
-                "1. Tới gặp cán bộ giao liên, bấm E nhận thư.\n" +
+                "1. Gặp cán bộ giao liên, bấm E nhận thư.\n" +
                 "2. Vào bụi rậm, giữ Ctrl để ẩn mình.\n" +
-                "3. Tới chỗ trâu, bấm E để cải trang thành người chăn trâu.\n" +
+                "3. Tới chỗ trâu, bấm E cải trang chăn trâu.\n" +
                 "4. Lội qua suối để xóa mùi.\n" +
-                "5. Luồn qua trạm gác — tránh nón nhìn lính.\n" +
-                "6. Chạy tới bìa rừng (điểm rút) — HOÀN THÀNH.";
+                "5. Luồn qua trạm gác — tránh nón nhìn.\n" +
+                "6. Chạy tới bìa rừng — HOÀN THÀNH.";
 
-            Label(rt, body, 16, TextAnchor.UpperLeft, new Color(0.92f, 0.94f, 0.95f),
-                new Vector2(14f, -44f), new Vector2(-14f, 14f));
+            Text guideBody = FixedLabel(_guideRt, body, 14, TextAnchor.UpperLeft,
+                new Color(0.92f, 0.94f, 0.95f), new Vector2(0f, -40f), new Vector2(312f, 330f));
+            guideBody.rectTransform.anchorMin = new Vector2(0.5f, 1f);
+            guideBody.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            guideBody.rectTransform.pivot = new Vector2(0.5f, 1f);
+            guideBody.rectTransform.anchoredPosition = new Vector2(0f, -44f);
+            guideBody.rectTransform.sizeDelta = new Vector2(312f, 320f);
+            guideBody.horizontalOverflow = HorizontalWrapMode.Wrap;
+            guideBody.verticalOverflow = VerticalWrapMode.Truncate;
+            guideBody.lineSpacing = 1.22f;
+            guideBody.resizeTextForBestFit = false;
+        }
+
+        private Text FixedLabel(RectTransform parent, string text, int size, TextAnchor anchor,
+            Color color, Vector2 anchoredPos, Vector2 sizeDelta)
+        {
+            var go = new GameObject("Text");
+            go.transform.SetParent(parent, false);
+            var t = go.AddComponent<Text>();
+            t.font = _font;
+            t.text = text;
+            t.fontSize = size;
+            t.alignment = anchor;
+            t.color = color;
+            t.supportRichText = true;
+            t.resizeTextForBestFit = false;
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.verticalOverflow = VerticalWrapMode.Overflow;
+            t.lineSpacing = 1.2f;
+            RectTransform rt = t.rectTransform;
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = sizeDelta;
+            return t;
         }
 
         private GameObject Panel(RectTransform parent, Vector2 aMin, Vector2 aMax,
@@ -703,8 +1082,10 @@ namespace KimDong.Gameplay
             t.fontSize = size;
             t.alignment = anchor;
             t.color = color;
-            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
+            t.lineSpacing = 1.15f;
+            t.resizeTextForBestFit = false;
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.anchorMin = Vector2.zero;
             rt.anchorMax = Vector2.one;

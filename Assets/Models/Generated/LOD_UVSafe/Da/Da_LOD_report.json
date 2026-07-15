@@ -17,23 +17,23 @@
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 1011942,
-      "verts": 168544,
-      "tris": 337314,
+      "uv0_loops": 1445634,
+      "verts": 240826,
+      "tris": 481878,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Da\\Da_LOD1.glb",
-      "ratio": 0.35
+      "ratio": 0.5
     },
     "LOD2": {
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 346947,
-      "verts": 57711,
-      "tris": 115649,
+      "uv0_loops": 231297,
+      "verts": 38436,
+      "tris": 77099,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Da\\Da_LOD2.glb",
-      "ratio": 0.12
+      "ratio": 0.08
     }
   },
   "ok": true,

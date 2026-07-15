@@ -30,6 +30,10 @@ public class KD_PlayerController : MonoBehaviour
     private float _turnVel;
     private float _vy;
     private float _animSpeed;
+    private bool _movementLocked;
+
+    /// <summary>Đang bị khóa di chuyển (bị bắt / grab).</summary>
+    public bool IsMovementLocked => _movementLocked;
 
     /// <summary>Đang ngồi thấp (ẩn nấp) hay không.</summary>
     public bool IsCrouching { get; private set; }
@@ -60,8 +64,59 @@ public class KD_PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>Khóa/mở di chuyển khi lính grab / capture.</summary>
+    public void LockMovement(bool locked)
+    {
+        _movementLocked = locked;
+        if (locked)
+        {
+            IsCrouching = false;
+            IsRunning = false;
+            IsMoving = false;
+            PlanarSpeed = 0f;
+            _vy = 0f;
+            if (animator != null)
+            {
+                animator.SetFloat(SpeedHash, 0f);
+            }
+        }
+    }
+
+    /// <summary>Alias cho capture flow.</summary>
+    public void SetCapturedLock(bool locked) => LockMovement(locked);
+
     private void Update()
     {
+        // Hội thoại (KD_Dialogue) khóa di chuyển — kèm timeScale=0.
+        if (KimDong.Gameplay.KD_GameManager.Instance != null &&
+            KimDong.Gameplay.KD_GameManager.Instance.DialogueActive)
+        {
+            IsCrouching = false;
+            IsRunning = false;
+            IsMoving = false;
+            PlanarSpeed = 0f;
+            if (animator != null)
+            {
+                animator.SetFloat(SpeedHash, 0f);
+            }
+
+            return;
+        }
+
+        if (_movementLocked)
+        {
+            IsCrouching = false;
+            IsRunning = false;
+            IsMoving = false;
+            PlanarSpeed = 0f;
+            if (animator != null)
+            {
+                animator.SetFloat(SpeedHash, 0f);
+            }
+
+            return;
+        }
+
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
         Vector3 input = new Vector3(h, 0f, v);

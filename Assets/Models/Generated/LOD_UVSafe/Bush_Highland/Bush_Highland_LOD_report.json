@@ -17,23 +17,23 @@
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 1377678,
-      "verts": 222871,
-      "tris": 459226,
+      "uv0_loops": 1968114,
+      "verts": 321277,
+      "tris": 656038,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Highland\\Bush_Highland_LOD1.glb",
-      "ratio": 0.35
+      "ratio": 0.5
     },
     "LOD2": {
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 472344,
-      "verts": 71982,
-      "tris": 157448,
+      "uv0_loops": 314898,
+      "verts": 45741,
+      "tris": 104966,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Highland\\Bush_Highland_LOD2.glb",
-      "ratio": 0.12
+      "ratio": 0.08
     }
   },
   "ok": true,

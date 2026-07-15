@@ -21,6 +21,13 @@ namespace KimDong.Gameplay
 
         private void Update()
         {
+            if (KD_GameManager.Instance != null && KD_GameManager.Instance.DialogueActive)
+            {
+                _current = null;
+                KD_GameManager.Instance.SetInteractionPrompt(null);
+                return;
+            }
+
             _current = FindBest();
 
             if (_current != null)

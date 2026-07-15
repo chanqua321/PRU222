@@ -3,13 +3,13 @@ using UnityEngine;
 namespace KimDong.Gameplay
 {
     /// <summary>
-    /// Cán bộ: đi tới ĐIỂM HẸN cố định → đứng im chờ → bấm E nhận thư → quay lưng đi biến mất.
+    /// Cán bộ: đi tới ĐIỂM HẸN cố định → đứng im chờ → bấm E hội thoại → nhận thư → quay lưng đi biến mất.
     /// Không đuổi theo người chơi.
     /// </summary>
     [DisallowMultipleComponent]
     public class KD_LetterCourier : MonoBehaviour, IInteractable
     {
-        private enum Phase { IntroDelay, WalkingToPoint, Waiting, Leaving, Done }
+        private enum Phase { IntroDelay, WalkingToPoint, Waiting, Talking, Leaving, Done }
 
         [SerializeField] private float introDelay = 0.6f;
         [SerializeField] private float arriveDistance = 0.45f;
@@ -22,7 +22,7 @@ namespace KimDong.Gameplay
         [SerializeField] private Vector3 waitPoint;
         [SerializeField] private bool hasWaitPoint;
 
-        [Header("Rời đi sau E")]
+        [Header("Rời đi sau hội thoại")]
         [SerializeField] private float departDistance = 14f;
         [SerializeField] private float fadeDuration = 0.65f;
 
@@ -38,6 +38,7 @@ namespace KimDong.Gameplay
         private float _fadeT;
         private Vector3 _baseScale;
         private bool _hintShown;
+        private GameObject _interactPlayer;
 
         public void Configure(GameObject letter) => letterObject = letter;
 
@@ -47,7 +48,7 @@ namespace KimDong.Gameplay
             hasWaitPoint = true;
         }
 
-        public string Prompt => "Nhận thư mật";
+        public string Prompt => "Nói chuyện với cán bộ";
         public bool CanInteract => _phase == Phase.Waiting;
         public Vector3 Position => transform.position;
 
@@ -117,12 +118,13 @@ namespace KimDong.Gameplay
                         transform.position = p;
                         _phase = Phase.Waiting;
                         SetWalking(false);
-                        KD_GameManager.Instance?.ShowHint("Nhấn [E] để nhận thư mật", 4f);
+                        KD_GameManager.Instance?.ShowHint("Nhấn [E] để nói chuyện với cán bộ", 4f);
                     }
 
                     break;
 
                 case Phase.Waiting:
+                case Phase.Talking:
                     // Đứng im tại điểm hẹn — chỉ xoay mặt nhìn người chơi, KHÔNG đi thêm.
                     SetWalking(false);
                     if (_player != null)
@@ -168,6 +170,48 @@ namespace KimDong.Gameplay
                 return;
             }
 
+            // Khóa E / movement ngay (DialogueActive + timeScale=0 trong KD_Dialogue).
+            _phase = Phase.Talking;
+            _interactPlayer = player;
+            KD_GameManager.Instance?.SetInteractionPrompt(null);
+
+            KD_Dialogue.Play(new[]
+            {
+                new KD_Dialogue.Line(
+                    "Cán bộ",
+                    "Kim Đồng… lại đây mau. Có việc gấp — đừng để ai nghe thấy."),
+                new KD_Dialogue.Line(
+                    "Kim Đồng",
+                    "Cháu đây ạ. Có phải thư mật từ trên gửi xuống không?"),
+                new KD_Dialogue.Line(
+                    "Cán bộ",
+                    "Đúng. Đưa tài liệu này tới bìa rừng an toàn. Đi đường mòn, tránh trạm gác."),
+                new KD_Dialogue.Line(
+                    "Kim Đồng",
+                    "Cháu hiểu rồi ạ. Cháu sẽ giữ bí mật và đưa thư tới nơi."),
+            }, OnDialogueFinished);
+        }
+
+        private void OnDialogueFinished()
+        {
+            if (_phase != Phase.Talking)
+            {
+                return;
+            }
+
+            GameObject player = _interactPlayer;
+            _interactPlayer = null;
+            if (player == null)
+            {
+                var go = GameObject.FindWithTag("Player");
+                player = go;
+            }
+
+            GrantLetterAndDepart(player != null ? player : gameObject);
+        }
+
+        private void GrantLetterAndDepart(GameObject player)
+        {
             _phase = Phase.Leaving;
 
             foreach (var col in GetComponentsInChildren<Collider>())

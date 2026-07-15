@@ -9,6 +9,7 @@ namespace KimDong.Gameplay
         Investigate, // đi tới vị trí nghi ngờ cuối cùng
         Searching,   // lục soát quanh khu vực vài giây
         Alert,       // đã phát hiện rõ người chơi — truy đuổi
+        Catching,    // áp sát cận chiến — grab rồi gọi capture
         Returning,   // mất dấu -> quay về lộ trình
     }
 

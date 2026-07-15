@@ -17,23 +17,23 @@
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 1280256,
-      "verts": 197666,
-      "tris": 426752,
+      "uv0_loops": 1828944,
+      "verts": 289114,
+      "tris": 609648,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Dense\\Bush_Dense_LOD1.glb",
-      "ratio": 0.35
+      "ratio": 0.5
     },
     "LOD2": {
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 438942,
-      "verts": 57447,
-      "tris": 146314,
+      "uv0_loops": 295044,
+      "verts": 33464,
+      "tris": 98348,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Dense\\Bush_Dense_LOD2.glb",
-      "ratio": 0.12
+      "ratio": 0.08
     }
   },
   "ok": true,

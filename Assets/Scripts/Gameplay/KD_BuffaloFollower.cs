@@ -17,8 +17,9 @@ namespace KimDong.Gameplay
         private Transform _player;
         private KD_PlayerStatus _status;
         private Terrain _terrain;
-        private float _baseLocalY;
+        private float _pivotToFeet;
         private float _bobTimer;
+        private Renderer _renderer;
 
         private void Start()
         {
@@ -30,14 +31,18 @@ namespace KimDong.Gameplay
             }
 
             _terrain = Terrain.activeTerrain;
-            _baseLocalY = transform.position.y - GroundY(transform.position.x, transform.position.z);
+            _renderer = GetComponentInChildren<Renderer>();
+            CachePivotToFeet();
+            SnapToGround(0f);
         }
 
         private void Update()
         {
             if (_player == null || _status == null || !_status.Disguised)
             {
-                return; // chưa cải trang -> trâu đứng yên
+                // Idle: keep feet planted (fixes float if scene pivot was wrong).
+                SnapToGround(0f);
+                return;
             }
 
             Vector3 to = _player.position - transform.position;
@@ -62,16 +67,44 @@ namespace KimDong.Gameplay
                     transform.rotation, look, turnSpeed * Time.deltaTime);
             }
 
-            // Bám đất + nhún nhẹ khi đi (giả bước vì model trâu không có animation).
-            float groundY = GroundY(transform.position.x, transform.position.z) + _baseLocalY;
+            float bob = 0f;
             if (walking)
             {
                 _bobTimer += Time.deltaTime * 6f;
-                groundY += Mathf.Abs(Mathf.Sin(_bobTimer)) * 0.06f;
+                bob = Mathf.Abs(Mathf.Sin(_bobTimer)) * 0.06f;
             }
 
+            SnapToGround(bob);
+        }
+
+        private void CachePivotToFeet()
+        {
+            if (_renderer == null)
+            {
+                _renderer = GetComponentInChildren<Renderer>();
+            }
+
+            if (_renderer != null)
+            {
+                _pivotToFeet = transform.position.y - _renderer.bounds.min.y;
+            }
+            else
+            {
+                _pivotToFeet = 0f;
+            }
+        }
+
+        private void SnapToGround(float bob)
+        {
+            if (_renderer == null)
+            {
+                CachePivotToFeet();
+            }
+
+            float ground = GroundY(transform.position.x, transform.position.z);
+            // Keep pivot-to-feet offset so bounds.min.y sits on terrain (+ optional walk bob).
             Vector3 pos = transform.position;
-            pos.y = groundY;
+            pos.y = ground + _pivotToFeet + bob;
             transform.position = pos;
         }
 

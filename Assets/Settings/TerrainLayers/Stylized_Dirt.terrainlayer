@@ -11,7 +11,7 @@ TerrainLayer:
   m_NormalMapTexture: {fileID: 0}
   m_MaskMapTexture: {fileID: 0}
   m_TileSize: {x: 8, y: 8}
-  m_TileOffset: {x: 4.958134, y: 0.6103249}
+  m_TileOffset: {x: 2.0172017, y: 0.06004525}
   m_Specular: {r: 0.05, g: 0.05, b: 0.05, a: 1}
   m_Metallic: 0
   m_Smoothness: 0

@@ -17,23 +17,23 @@
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 2097078,
-      "verts": 335583,
-      "tris": 699026,
+      "uv0_loops": 2995830,
+      "verts": 485375,
+      "tris": 998610,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Thick\\Bush_Thick_LOD1.glb",
-      "ratio": 0.35
+      "ratio": 0.5
     },
     "LOD2": {
       "uv_layers": [
         "UVMap"
       ],
-      "uv0_loops": 718998,
-      "verts": 105903,
-      "tris": 239666,
+      "uv0_loops": 479328,
+      "verts": 65958,
+      "tris": 159776,
       "has_uv": true,
       "path": "D:\\KD\\Assets\\Models\\Generated\\LOD_UVSafe\\Bush_Thick\\Bush_Thick_LOD2.glb",
-      "ratio": 0.12
+      "ratio": 0.08
     }
   },
   "ok": true,

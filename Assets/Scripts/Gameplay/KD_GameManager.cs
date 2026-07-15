@@ -30,6 +30,11 @@ namespace KimDong.Gameplay
         public float DetectionMeter { get; private set; }
         public bool MissionComplete { get; private set; }
 
+        /// <summary>Đang trong hội thoại (KD_Dialogue) — khóa tương tác E.</summary>
+        public bool DialogueActive { get; private set; }
+
+        public void SetDialogueActive(bool active) => DialogueActive = active;
+
         [Header("Ẩn nấp")]
         public Transform Player;
         public Transform Spawn;
@@ -38,6 +43,7 @@ namespace KimDong.Gameplay
 
         private float _hintTimer;
         private float _caughtTimer = -1f;
+        private float _chaseHintCooldown;
 
         // ---- Checkpoint ----
         private Vector3 _checkpoint;
@@ -320,7 +326,7 @@ namespace KimDong.Gameplay
                 }
 
                 max = Mathf.Max(max, _guards[i].DetectionMeter);
-                if (_guards[i].State == AlertState.Alert)
+                if (_guards[i].State == AlertState.Alert || _guards[i].State == AlertState.Catching)
                 {
                     anyAlert = true;
                 }
@@ -364,10 +370,18 @@ namespace KimDong.Gameplay
                 return;
             }
 
-            if (Detection == DetectionState.Detected && _caughtTimer < 0f)
+            if (_chaseHintCooldown > 0f)
             {
-                _caughtTimer = caughtRespawnDelay;
-                ShowHint("BỊ PHÁT HIỆN! Ẩn nấp lại...", caughtRespawnDelay + 1.5f);
+                _chaseHintCooldown -= Time.deltaTime;
+            }
+
+            // Capture cận chiến: lính vào Catching rồi gọi BeginMeleeCapture() sau delay grab.
+            // Không còn bắt tức thì khi Alert + XZ ≤ 2.05m.
+            if (Detection == DetectionState.Detected && _caughtTimer < 0f && _chaseHintCooldown <= 0f &&
+                !AnyGuardCatching())
+            {
+                _chaseHintCooldown = 3.2f;
+                ShowHint("BỊ PHÁT HIỆN — đang bị truy đuổi! Chạy hoặc nấp bụi!", 2.8f);
             }
 
             if (_caughtTimer >= 0f)
@@ -381,10 +395,44 @@ namespace KimDong.Gameplay
             }
         }
 
+        private bool AnyGuardCatching()
+        {
+            for (int i = 0; i < _guards.Count; i++)
+            {
+                if (_guards[i] != null && _guards[i].State == AlertState.Catching)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Entry point capture từ KD_Guard (sau Catching + grab delay).
+        /// Hint "BỊ BẮT...", đếm caughtRespawnDelay, rồi checkpoint respawn + reset guards.
+        /// </summary>
+        public void BeginMeleeCapture()
+        {
+            if (MissionComplete || _caughtTimer >= 0f)
+            {
+                return;
+            }
+
+            _caughtTimer = caughtRespawnDelay;
+            ShowHint("BỊ BẮT! Lính đã đuổi kịp — ẩn nấp lại...", caughtRespawnDelay + 1.5f);
+        }
+
         private void RespawnPlayer()
         {
             if (Player != null)
             {
+                var pc = Player.GetComponent<KD_PlayerController>();
+                if (pc != null)
+                {
+                    pc.SetCapturedLock(false);
+                }
+
                 Vector3 target = _hasCheckpoint
                     ? _checkpoint
                     : (Spawn != null ? Spawn.position : Player.position);
