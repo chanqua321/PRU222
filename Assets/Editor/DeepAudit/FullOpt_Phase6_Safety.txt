@@ -1,3 +1,0 @@
-FullOpt Safety 2026-07-12T03:01:42.5220051+07:00
-playerLike=1 npcLike=0 triggerLike=0 colliders=53 terrains=1
-NOTE: FullOpt scripts only add LODGroup + __FullOpt_LOD* children; do not alter colliders/transforms/scripts.

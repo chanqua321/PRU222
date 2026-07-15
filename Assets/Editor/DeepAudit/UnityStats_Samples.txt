@@ -1,5 +1,0 @@
-﻿sample1: tris=617054745 verts=588026969 draw=595 setPass=32 shadow=331 batches=5 saved=2 srpDC=566 frameMs=0.009 renderMs=0.005
-sample2: tris=617054745 verts=588026969 draw=595 setPass=32 shadow=331 batches=5 saved=2 srpDC=566 frameMs=0.009 renderMs=0.005
-sample3: tris=617054745 verts=588026969 draw=595 setPass=32 shadow=331 batches=5 saved=2 srpDC=566 frameMs=0.009 renderMs=0.005
-sample4: tris=617054745 verts=588026969 draw=595 setPass=32 shadow=331 batches=5 saved=2 srpDC=566 frameMs=0.009 renderMs=0.005
-sample5: tris=617054745 verts=588026969 draw=595 setPass=32 shadow=331 batches=5 saved=2 srpDC=566 frameMs=0.009 renderMs=0.005

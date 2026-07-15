@@ -467,7 +467,13 @@ namespace KimDong.Gameplay
 
         private static void SpawnGuards()
         {
-            // Ưu tiên lính model 3D thật đã dựng sẵn (KimDongGuardSetup).
+            // Scene đã có lính (Guards_Real hoặc bất kỳ KD_Guard) → KHÔNG spawn capsule thêm.
+            var existing = Object.FindObjectsByType<KD_Guard>(FindObjectsInactive.Include);
+            if (existing != null && existing.Length > 0)
+            {
+                return;
+            }
+
             if (GameObject.Find("Guards_Real") != null)
             {
                 return;

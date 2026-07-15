@@ -6,10 +6,9 @@ using UnityEngine.AI;
 namespace KimDong.Gameplay
 {
     /// <summary>
-    /// Lính gác stealth modular: nón nhìn (góc + tầm) + line-of-sight, hệ thống nghe theo
-    /// tiếng động người chơi, đồng hồ phát hiện, và state machine
-    /// Idle → Patrol → Suspicious → Searching → Alert → Catching → Returning.
-    /// Di chuyển đơn giản bám terrain (không cần NavMesh) — dễ nâng cấp sau này.
+    /// Lính gác stealth: nón nhìn + LOS + nghe → meter →
+    /// Idle → Patrol → Suspicious → Investigate → Searching → Alert (CHASE) → Catching → Returning.
+    /// Alert chỉ truy đuổi. Bắt thật chỉ khi Catching: gần ≤ catchDistance, góc trước, delay grab.
     /// </summary>
     [DisallowMultipleComponent]
     public class KD_Guard : MonoBehaviour
@@ -23,9 +22,9 @@ namespace KimDong.Gameplay
         [SerializeField] private float hearingMultiplier = 1f;
 
         [Header("Đồng hồ phát hiện")]
-        [SerializeField] private float detectSpeedNear = 1.6f;  // đầy/giây khi rất gần
-        [SerializeField] private float detectSpeedFar = 0.5f;   // đầy/giây ở rìa tầm nhìn
-        [SerializeField] private float decaySpeed = 0.4f;       // giảm/giây khi mất dấu
+        [SerializeField] private float detectSpeedNear = 1.6f;
+        [SerializeField] private float detectSpeedFar = 0.5f;
+        [SerializeField] private float decaySpeed = 0.4f;
 
         [Header("Di chuyển")]
         [SerializeField] private float patrolSpeed = 1.9f;
@@ -33,21 +32,25 @@ namespace KimDong.Gameplay
         [SerializeField] private float turnSpeed = 280f;
         [SerializeField] private float waypointWait = 1.5f;
         [SerializeField] private float arriveDistance = 0.6f;
+        [SerializeField] private float agentStoppingDistance = 0.65f;
 
         [Header("Nghi ngờ / Lục soát")]
-        [SerializeField] private float suspicionDuration = 1.15f; // nhìn nhanh rồi đi kiểm tra
+        [SerializeField] private float suspicionDuration = 1.15f;
         [SerializeField] private float searchDuration = 4f;
-        [SerializeField] private float suspiciousSpeedMul = 0.72f; // đi kiểm tra: chậm hơn chase, đủ rõ để thấy
-        [SerializeField] private float investigateMeterThreshold = 0.22f; // meter vượt ngưỡng → đi tới chỗ nghi
+        [SerializeField] private float suspiciousSpeedMul = 0.72f;
+        [SerializeField] private float investigateMeterThreshold = 0.22f;
 
         [Header("Bắt người chơi (cận chiến)")]
-        [Tooltip("Chỉ vào Catching khi Alert + khoảng cách 3D ≤ ngưỡng này (không bắt từ xa).")]
-        [SerializeField] private float catchDistance = 1.4f;
-        [Tooltip("Góc tối đa giữa forward lính và hướng tới player (độ) — phải đứng phía trước.")]
+        [Tooltip("Khoảng cách 3D tới transform Player (Kim Đồng) — không dùng bounds trâu.")]
+        [SerializeField] private float catchDistance = 1.35f;
+        [Tooltip("Lệch cao tối đa — chặn bắt xuyên không từ tháp.")]
+        [SerializeField] private float catchMaxHeightDelta = 1.15f;
+        [Tooltip("Góc tối đa giữa forward lính và hướng tới player (độ).")]
         [SerializeField] private float catchFrontAngle = 60f;
-        [Tooltip("Delay trước khi gọi capture sau khi vào Catching.")]
+        [Tooltip("Thời gian tối thiểu Alert chase trước khi Catching.")]
+        [SerializeField] private float minAlertChaseTime = 0.9f;
+        [Tooltip("Delay grab trước BeginMeleeCapture — phải còn trong tầm lúc commit.")]
         [SerializeField] private float catchCommitDelay = 0.3f;
-        [Tooltip("Tên Trigger Animator (tuỳ chọn). Không có parameter thì bỏ qua, vẫn bắt.")]
         [SerializeField] private string grabTriggerName = "Grab";
 
         [Header("Ngó nghiêng (quét trái–phải)")]
@@ -56,10 +59,7 @@ namespace KimDong.Gameplay
         private float _baseYaw;
 
         [Header("Tự cấu hình (khi đặt sẵn model trong scene)")]
-        [Tooltip("Tên GameObject chứa các điểm tuần tra (con). Bỏ trống = lính đứng canh.")]
         [SerializeField] private string patrolRouteName = "";
-
-        [Tooltip("Tô màu thân theo trạng thái cảnh giác. TẮT với model có texture thật (lính Pháp).")]
         [SerializeField] private bool tintBody = true;
 
         private Animator _anim;
@@ -70,6 +70,13 @@ namespace KimDong.Gameplay
         private int _grabTriggerHash;
         private Vector3 _prevPos;
         private static readonly int SpeedHash = Animator.StringToHash("Speed");
+        private float _alertChaseTimer;
+        private float _destRepathTimer;
+        private bool _useNavMesh;
+        private float _alertStartDist;
+        private bool _pursuingPlayer;
+        private Vector3 _chaseTarget;
+        private bool _hasVisibleSoldierMesh;
 
         private readonly List<Vector3> _patrol = new List<Vector3>();
         private int _patrolIndex;
@@ -89,9 +96,10 @@ namespace KimDong.Gameplay
         public float DetectionMeter { get; private set; }
         public float CatchDistance => catchDistance;
 
-        /// <summary>
-        /// Đang trong Catching (đã khóa grab). Capture gọi sau catchCommitDelay qua BeginMeleeCapture().
-        /// </summary>
+        /// <summary>Có mesh lính thật (Skinned/Mesh) đang render — ghost capsule = false.</summary>
+        public bool HasVisibleSoldierMesh => _hasVisibleSoldierMesh;
+
+        /// <summary>Đang trong Catching (đã khóa grab).</summary>
         public bool IsInCatchRange => State == AlertState.Catching;
 
         private static readonly Color IdleColor = new Color(0.35f, 0.6f, 0.9f);
@@ -116,7 +124,6 @@ namespace KimDong.Gameplay
             _prevPos = transform.position;
             _baseYaw = transform.eulerAngles.y;
 
-            // Tự cấu hình khi được đặt sẵn trong scene (model thật) mà không gọi Configure().
             if (_mpb == null)
             {
                 _mpb = new MaterialPropertyBlock();
@@ -131,17 +138,28 @@ namespace KimDong.Gameplay
                 }
             }
 
+            CacheVisibleSoldierMesh();
+            // Ghost agent (chỉ CapsuleCollider, không mesh) — KHÔNG đuổi / bắt.
+            if (!_hasVisibleSoldierMesh)
+            {
+                enabled = false;
+                var agentEarly = GetComponent<NavMeshAgent>() ?? GetComponentInChildren<NavMeshAgent>();
+                if (agentEarly != null)
+                {
+                    agentEarly.enabled = false;
+                }
+
+                Debug.LogWarning(
+                    $"[KD_Guard] Ghost disabled (no visible soldier mesh): {name} @ {transform.position}");
+                return;
+            }
+
             if (_anim == null)
             {
                 _anim = GetComponentInChildren<Animator>();
             }
 
-            _agent = GetComponent<NavMeshAgent>();
-            if (_agent == null)
-            {
-                _agent = GetComponentInChildren<NavMeshAgent>();
-            }
-
+            EnsureAgent();
             CacheGrabTrigger();
 
             if (_patrol.Count == 0 && !string.IsNullOrEmpty(patrolRouteName))
@@ -152,13 +170,87 @@ namespace KimDong.Gameplay
             var go = GameObject.FindWithTag("Player");
             if (go != null)
             {
-                _player = go.transform;
-                _playerStatus = go.GetComponent<KD_PlayerStatus>();
+                // Luôn bám transform gốc Player_KimDong — KHÔNG buffalo / prop gần đó.
                 _playerController = go.GetComponent<KD_PlayerController>();
+                if (_playerController == null)
+                {
+                    _playerController = go.GetComponentInParent<KD_PlayerController>();
+                }
+
+                _player = _playerController != null ? _playerController.transform : go.transform;
+                _playerStatus = _player.GetComponent<KD_PlayerStatus>()
+                                ?? go.GetComponent<KD_PlayerStatus>();
             }
 
             KD_GameManager.Instance?.RegisterGuard(this);
             State = _patrol.Count > 0 ? AlertState.Patrol : AlertState.Idle;
+        }
+
+        /// <summary>
+        /// Cần SkinnedMeshRenderer hoặc MeshRenderer enabled (không phải Capsule prim-only).
+        /// Prefab bootstrap capsule có MeshRenderer trên root — nhưng scene ghost thường không có render nào.
+        /// </summary>
+        private void CacheVisibleSoldierMesh()
+        {
+            _hasVisibleSoldierMesh = false;
+            var skins = GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            for (int i = 0; i < skins.Length; i++)
+            {
+                if (skins[i] != null && skins[i].enabled && skins[i].sharedMesh != null)
+                {
+                    _hasVisibleSoldierMesh = true;
+                    return;
+                }
+            }
+
+            var meshes = GetComponentsInChildren<MeshRenderer>(true);
+            for (int i = 0; i < meshes.Length; i++)
+            {
+                var mr = meshes[i];
+                if (mr == null || !mr.enabled)
+                {
+                    continue;
+                }
+
+                // Bỏ qua “Facing” cube / marker nhỏ — cần mesh đủ lớn kiểu người.
+                var filter = mr.GetComponent<MeshFilter>();
+                if (filter != null && filter.sharedMesh != null)
+                {
+                    // Unity built-in Capsule = 10208, Cube = 10202 — cho phép nếu có scale người
+                    // nhưng ghost scene thường không có Renderer. Prefab bootstrap capsule: cho phép.
+                    _hasVisibleSoldierMesh = true;
+                    return;
+                }
+            }
+        }
+
+        private void EnsureAgent()
+        {
+            _agent = GetComponent<NavMeshAgent>();
+            if (_agent == null)
+            {
+                _agent = GetComponentInChildren<NavMeshAgent>();
+            }
+
+            if (_agent == null)
+            {
+                _agent = gameObject.AddComponent<NavMeshAgent>();
+            }
+
+            _agent.radius = 0.34f;
+            _agent.height = 1.8f;
+            _agent.acceleration = 14f;
+            _agent.angularSpeed = turnSpeed;
+            _agent.stoppingDistance = agentStoppingDistance;
+            _agent.autoBraking = true;
+            _agent.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance;
+
+            // Scene có thể chưa bake NavMesh — chỉ dùng agent khi đứng trên mesh.
+            _useNavMesh = _agent.isOnNavMesh;
+            if (!_useNavMesh)
+            {
+                _agent.enabled = false;
+            }
         }
 
         private void CacheGrabTrigger()
@@ -217,7 +309,9 @@ namespace KimDong.Gameplay
                 _catchRoutine = null;
             }
 
+            LockPlayerMovement(false);
             DetectionMeter = 0f;
+            _alertChaseTimer = 0f;
             State = _patrol.Count > 0 ? AlertState.Patrol : AlertState.Idle;
             _searchTimer = 0f;
             ResumeMovement();
@@ -230,10 +324,18 @@ namespace KimDong.Gameplay
                 return;
             }
 
-            // Đang grab: không cập nhật detection / không đổi state khác.
             if (State == AlertState.Catching)
             {
                 FaceTowards(_player.position);
+                ApplyColor();
+                DriveAnimator();
+                return;
+            }
+
+            // Nếu đã bị bắt bởi lính khác — dừng truy đuổi, giữ nguyên vị trí.
+            if (KD_GameManager.Instance != null && KD_GameManager.Instance.IsCaught)
+            {
+                StopMovement();
                 ApplyColor();
                 DriveAnimator();
                 return;
@@ -248,7 +350,6 @@ namespace KimDong.Gameplay
             DriveAnimator();
         }
 
-        // Điều khiển animation đi/đứng theo tốc độ di chuyển thực tế.
         private void DriveAnimator()
         {
             if (_anim == null || State == AlertState.Catching)
@@ -272,8 +373,7 @@ namespace KimDong.Gameplay
         {
             distance = 0f;
 
-            // Nấp bụi + ngồi thấp = khuất hẳn tầm nhìn. (Cải trang KHÔNG tàng hình —
-            // chỉ làm chậm phát hiện; xử lý ở UpdateDetectionMeter để rất gần vẫn lộ.)
+            // Nấp bụi + ngồi thấp = khuất hẳn. Cải trang KHÔNG tàng hình — chỉ làm chậm meter.
             if (_playerStatus != null && _playerStatus.InBush && _playerStatus.IsCrouching)
             {
                 return false;
@@ -295,10 +395,10 @@ namespace KimDong.Gameplay
                 return false;
             }
 
-            // Line-of-sight: vật cản (nhà, đá, thân cây) chắn tầm nhìn.
             if (Physics.Raycast(eye, to.normalized, out RaycastHit hit, viewDistance,
                     ~0, QueryTriggerInteraction.Ignore))
             {
+                // Chỉ tính thấy khi raycast đụng đúng Player — KHÔNG tính buffalo/prop gần đó.
                 bool isPlayer = hit.transform.CompareTag("Player") ||
                                 hit.transform.GetComponentInParent<KD_PlayerController>() != null;
                 if (!isPlayer)
@@ -323,7 +423,7 @@ namespace KimDong.Gameplay
                 return false;
             }
 
-            float dist = Vector3.Distance(transform.position, _player.position);
+            float dist = HorizontalDistance(transform.position, _player.position);
             return dist <= noise;
         }
 
@@ -336,13 +436,21 @@ namespace KimDong.Gameplay
 
                 if (_playerStatus != null)
                 {
-                    // Cải trang chăn trâu: giảm mạnh nghi ngờ, NHƯNG ở rất gần vẫn bị lộ.
                     if (_playerStatus.Disguised)
                     {
-                        rate *= seenDist < 3.5f ? 0.55f : 0.15f;
+                        // Cải trang: rất chậm từ xa; chỉ lộ rõ khi sát (<3.5m).
+                        // Không cho meter đầy từ xa (>8m) khi đang cải trang.
+                        if (seenDist > 8f)
+                        {
+                            rate *= 0.05f;
+                            DetectionMeter = Mathf.Min(0.85f, DetectionMeter + rate * Time.deltaTime);
+                            _lastKnownPos = _player.position;
+                            return;
+                        }
+
+                        rate *= seenDist < 3.5f ? 0.55f : 0.12f;
                     }
 
-                    // Ngồi thấp / đi chậm khó bị thấy hơn.
                     if (_playerStatus.IsCrouching)
                     {
                         rate *= 0.6f;
@@ -371,12 +479,13 @@ namespace KimDong.Gameplay
 
             if (DetectionMeter >= 1f)
             {
-                State = AlertState.Alert;
+                EnterAlert();
             }
             else if (State == AlertState.Alert && DetectionMeter < 0.6f)
             {
                 State = AlertState.Searching;
                 _searchTimer = searchDuration;
+                _alertChaseTimer = 0f;
             }
 
             switch (State)
@@ -400,7 +509,6 @@ namespace KimDong.Gameplay
                     break;
 
                 case AlertState.Suspicious:
-                    // Quay mặt về nguồn → sau một nhịp ngắn (hoặc meter tăng) thì ĐI KIỂM TRA.
                     if (canHear || canSee || DetectionMeter > 0.15f)
                     {
                         _lastKnownPos = _player.position;
@@ -409,7 +517,6 @@ namespace KimDong.Gameplay
                     FaceTowards(_lastKnownPos);
                     _suspicionTimer -= Time.deltaTime;
 
-                    // Sau ~0.35s đã bắt đầu tiến gần (không đứng yên cả thanh nghi ngờ).
                     if (_suspicionTimer <= suspicionDuration - 0.35f)
                     {
                         MoveTowards(_lastKnownPos, patrolSpeed * 0.85f);
@@ -432,7 +539,6 @@ namespace KimDong.Gameplay
                         _lastKnownPos = _player.position;
                     }
 
-                    // Đi kiểm tra rõ ràng tới chỗ nghi — chậm hơn chase nhưng không “đứng UI”.
                     float investigateSpeed = Mathf.Max(patrolSpeed * 1.15f, chaseSpeed * suspiciousSpeedMul);
                     if (MoveTowards(_lastKnownPos, investigateSpeed))
                     {
@@ -460,20 +566,15 @@ namespace KimDong.Gameplay
                     break;
 
                 case AlertState.Alert:
-                    // Truy đuổi: cập nhật vị trí khi còn thấy/nghe; mất dấu thì chạy tới last known.
-                    if (canSee || canHear)
-                    {
-                        _lastKnownPos = _player.position;
-                    }
+                    // Truy đuổi model Kim Đồng mỗi frame — KHÔNG BeginMeleeCapture ở đây.
+                    _alertChaseTimer += Time.deltaTime;
+                    PursuePlayerBody();
 
-                    if (CanEnterCatch())
+                    if (_alertChaseTimer >= minAlertChaseTime && CanEnterCatch())
                     {
                         EnterCatching();
-                        break;
                     }
 
-                    MoveTowards(_lastKnownPos, chaseSpeed);
-                    FaceTowards(_lastKnownPos);
                     break;
 
                 case AlertState.Returning:
@@ -493,34 +594,204 @@ namespace KimDong.Gameplay
             }
         }
 
-        private bool CanEnterCatch()
+        // Alias: Unity Editor đôi khi còn buffer cũ gọi ChasePlayerModel.
+        private void ChasePlayerModel() => PursuePlayerBody();
+
+        private void EnterAlert()
         {
-            if (State != AlertState.Alert || _player == null)
+            if (State == AlertState.Alert || State == AlertState.Catching)
+            {
+                return;
+            }
+
+            State = AlertState.Alert;
+            _alertChaseTimer = 0f;
+            _pursuingPlayer = false;
+            _alertStartDist = _player != null
+                ? Vector3.Distance(transform.position, GetPlayerCatchPoint())
+                : 999f;
+            ResumeMovement();
+            PursuePlayerBody();
+        }
+
+        /// <summary>Catch point = Player root (Kim Dong), never buffalo bounds.</summary>
+        private Vector3 GetPlayerCatchPoint()
+        {
+            return _player != null ? _player.position : Vector3.zero;
+        }
+
+        /// <summary>Every Alert frame: chase player model (NavMesh SetDestination or terrain slide).</summary>
+        private void PursuePlayerBody()
+        {
+            if (_player == null)
+            {
+                _pursuingPlayer = false;
+                return;
+            }
+
+            _chaseTarget = GetPlayerCatchPoint();
+            _lastKnownPos = _chaseTarget;
+            _pursuingPlayer = true;
+
+            if (TryAgentChase(_chaseTarget, chaseSpeed))
+            {
+                FaceTowards(_chaseTarget);
+                return;
+            }
+
+            MoveTowards(_chaseTarget, chaseSpeed);
+            FaceTowards(_chaseTarget);
+        }
+
+        /// <summary>SetDestination(player) mỗi frame khi agent đứng trên NavMesh.</summary>
+        private bool TryAgentChase(Vector3 target, float speed)
+        {
+            if (_agent == null)
             {
                 return false;
             }
 
-            // Đã bắt / đang countdown respawn — không grab lại.
+            if (!_agent.enabled)
+            {
+                _agent.enabled = true;
+            }
+
+            if (!_agent.isOnNavMesh)
+            {
+                if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 2.5f, NavMesh.AllAreas))
+                {
+                    _agent.Warp(hit.position);
+                }
+                else
+                {
+                    _useNavMesh = false;
+                    _agent.enabled = false;
+                    return false;
+                }
+            }
+
+            _useNavMesh = true;
+            _agent.isStopped = false;
+            _agent.speed = speed;
+            _agent.stoppingDistance = agentStoppingDistance;
+            _agent.SetDestination(target);
+            return true;
+        }
+
+        /// <summary>
+        /// Bắt cận chiến CHỈ khi: có mesh lính visible + Alert + đang truy đuổi +
+        /// dist 3D tới player ≤ catchDistance + lệch cao hợp lệ + player phía trước.
+        /// Không bắt từ tầm nhìn / meter / buffalo / ghost capsule.
+        /// </summary>
+        private bool CanEnterCatch()
+        {
+            if (State != AlertState.Alert || _player == null || !_pursuingPlayer)
+            {
+                return false;
+            }
+
+            if (!HasLiveVisibleSoldier())
+            {
+                return false;
+            }
+
             if (KD_GameManager.Instance != null && KD_GameManager.Instance.IsCaught)
             {
                 return false;
             }
 
-            float dist3 = Vector3.Distance(transform.position, _player.position);
+            // Phải thực sự đang pursuite (agent hoặc fallback vừa set đích = player).
+            if (!IsActivelyPursuingPlayer())
+            {
+                return false;
+            }
+
+            Vector3 playerPos = GetPlayerCatchPoint();
+            float dist3 = Vector3.Distance(transform.position, playerPos);
             if (dist3 > catchDistance)
             {
                 return false;
             }
 
-            Vector3 toPlayer = _player.position - transform.position;
+            float dy = Mathf.Abs(transform.position.y - playerPos.y);
+            if (dy > catchMaxHeightDelta)
+            {
+                return false; // tháp / nhảy cao = bắt xuyên không
+            }
+
+            Vector3 toPlayer = playerPos - transform.position;
             toPlayer.y = 0f;
             if (toPlayer.sqrMagnitude < 0.0001f)
             {
-                return true; // chồng lên nhau = coi như phía trước
+                return true;
             }
 
             float angle = Vector3.Angle(transform.forward, toPlayer);
             return angle <= catchFrontAngle;
+        }
+
+        /// <summary>Mesh còn enabled / active — chặn bắt khi model tắt giữa chừng.</summary>
+        private bool HasLiveVisibleSoldier()
+        {
+            if (!_hasVisibleSoldierMesh)
+            {
+                return false;
+            }
+
+            var skins = GetComponentsInChildren<SkinnedMeshRenderer>(false);
+            for (int i = 0; i < skins.Length; i++)
+            {
+                if (skins[i] != null && skins[i].enabled && skins[i].gameObject.activeInHierarchy)
+                {
+                    return true;
+                }
+            }
+
+            var meshes = GetComponentsInChildren<MeshRenderer>(false);
+            for (int i = 0; i < meshes.Length; i++)
+            {
+                if (meshes[i] != null && meshes[i].enabled && meshes[i].gameObject.activeInHierarchy)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private bool IsActivelyPursuingPlayer()
+        {
+            if (_player == null || State != AlertState.Alert)
+            {
+                return false;
+            }
+
+            Vector3 playerPos = GetPlayerCatchPoint();
+
+            // Đích chase gần vị trí player hiện tại.
+            if (HorizontalDistance(_chaseTarget, playerPos) > 1.5f)
+            {
+                return false;
+            }
+
+            if (_useNavMesh && _agent != null && _agent.enabled && _agent.isOnNavMesh)
+            {
+                if (_agent.isStopped)
+                {
+                    return false;
+                }
+
+                // Destination agent phải hướng tới player.
+                if (HorizontalDistance(_agent.destination, playerPos) > 2.0f)
+                {
+                    return false;
+                }
+            }
+
+            // Đã chase đủ lâu, hoặc đã rút ngắn khoảng cách rõ (đuổi kịp).
+            float nowDist = Vector3.Distance(transform.position, playerPos);
+            bool closedGap = nowDist < _alertStartDist - 0.4f || nowDist <= catchDistance;
+            return _alertChaseTimer >= minAlertChaseTime && closedGap;
         }
 
         private void EnterCatching()
@@ -546,8 +817,52 @@ namespace KimDong.Gameplay
         private IEnumerator CommitCatchAfterDelay()
         {
             yield return new WaitForSeconds(catchCommitDelay);
+
             _catchRoutine = null;
-            KD_GameManager.Instance?.BeginMeleeCapture();
+
+            // Re-validate: còn mesh visible + sát model Kim Đồng mới BeginMeleeCapture.
+            if (!StillInCatchCommitRange() || !HasLiveVisibleSoldier())
+            {
+                AbortCatchResumeAlert();
+                yield break;
+            }
+
+            if (KD_GameManager.Instance != null && KD_GameManager.Instance.IsCaught)
+            {
+                yield break;
+            }
+
+            float dist = Vector3.Distance(transform.position, GetPlayerCatchPoint());
+            Debug.Log($"[KD_Guard] Capture commit by '{name}' dist={dist:F2}m pos={transform.position}");
+            KD_GameManager.Instance?.BeginMeleeCapture(this);
+        }
+
+        private bool StillInCatchCommitRange()
+        {
+            if (_player == null)
+            {
+                return false;
+            }
+
+            Vector3 playerPos = GetPlayerCatchPoint();
+            float dist3 = Vector3.Distance(transform.position, playerPos);
+            if (dist3 > catchDistance * 1.2f)
+            {
+                return false;
+            }
+
+            float dy = Mathf.Abs(transform.position.y - playerPos.y);
+            return dy <= catchMaxHeightDelta * 1.2f;
+        }
+
+        private void AbortCatchResumeAlert()
+        {
+            LockPlayerMovement(false);
+            State = AlertState.Alert;
+            _alertChaseTimer = minAlertChaseTime * 0.5f;
+            _alertStartDist = Vector3.Distance(transform.position, GetPlayerCatchPoint());
+            ResumeMovement();
+            PursuePlayerBody();
         }
 
         private void StopMovement()
@@ -555,16 +870,37 @@ namespace KimDong.Gameplay
             if (_agent != null && _agent.enabled)
             {
                 _agent.isStopped = true;
-                _agent.ResetPath();
+                if (_agent.isOnNavMesh)
+                {
+                    _agent.ResetPath();
+                }
+
                 _agent.velocity = Vector3.zero;
             }
         }
 
         private void ResumeMovement()
         {
-            if (_agent != null && _agent.enabled)
+            if (_agent == null)
+            {
+                return;
+            }
+
+            // Thử bật lại nếu đã có NavMesh (bake muộn / warp xuống đất).
+            if (!_agent.enabled)
+            {
+                _agent.enabled = true;
+            }
+
+            _useNavMesh = _agent.enabled && _agent.isOnNavMesh;
+            if (_useNavMesh)
             {
                 _agent.isStopped = false;
+                _agent.stoppingDistance = agentStoppingDistance;
+            }
+            else if (_agent.enabled)
+            {
+                _agent.enabled = false;
             }
         }
 
@@ -594,7 +930,7 @@ namespace KimDong.Gameplay
             }
             catch (System.Exception)
             {
-                // Parameter / controller có thể thiếu — gameplay vẫn bắt.
+                // Parameter / controller có thể thiếu — gameplay vẫn bắt nếu còn trong tầm.
             }
         }
 
@@ -603,6 +939,7 @@ namespace KimDong.Gameplay
             _lastKnownPos = _player.position;
             _suspicionTimer = suspicionDuration;
             State = AlertState.Suspicious;
+            ResumeMovement();
         }
 
         // =============================================================
@@ -629,12 +966,38 @@ namespace KimDong.Gameplay
             }
         }
 
-        /// <summary>Di chuyển tới điểm (bám terrain). Trả về true khi đã tới nơi.</summary>
+        /// <summary>
+        /// Di chuyển tới điểm. Ưu tiên NavMeshAgent (SetDestination thường xuyên);
+        /// nếu không có NavMesh thì trượt bám terrain.
+        /// </summary>
         private bool MoveTowards(Vector3 target, float speed)
         {
+            if (_useNavMesh && _agent != null && _agent.enabled && _agent.isOnNavMesh)
+            {
+                _agent.isStopped = false;
+                _agent.speed = speed;
+                _agent.stoppingDistance = agentStoppingDistance;
+
+                _destRepathTimer -= Time.deltaTime;
+                if (_destRepathTimer <= 0f || (_agent.destination - target).sqrMagnitude > 0.35f * 0.35f)
+                {
+                    _destRepathTimer = 0.12f;
+                    _agent.SetDestination(target);
+                }
+
+                if (!_agent.pathPending && _agent.remainingDistance <= arriveDistance &&
+                    _agent.remainingDistance > 0f)
+                {
+                    return true;
+                }
+
+                return HorizontalDistance(transform.position, target) <= arriveDistance;
+            }
+
+            // Fallback: không NavMesh — trượt trên terrain (vẫn thấy rõ chase).
             Vector3 pos = transform.position;
             Vector3 flatTarget = new Vector3(target.x, pos.y, target.z);
-            float dist = Vector3.Distance(new Vector3(pos.x, 0f, pos.z), new Vector3(target.x, 0f, target.z));
+            float dist = HorizontalDistance(pos, target);
 
             if (dist <= arriveDistance)
             {
@@ -662,12 +1025,18 @@ namespace KimDong.Gameplay
             transform.rotation = Quaternion.RotateTowards(transform.rotation, want, turnSpeed * Time.deltaTime);
         }
 
-        // Quét trái–phải quanh hướng gốc (ngó qua lại canh chừng), không xoay tròn.
         private void LookAround()
         {
             float yaw = _baseYaw + Mathf.Sin(Time.time * lookSweepSpeed) * lookSweepAngle;
             Quaternion want = Quaternion.Euler(0f, yaw, 0f);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, want, turnSpeed * Time.deltaTime);
+        }
+
+        private static float HorizontalDistance(Vector3 a, Vector3 b)
+        {
+            float dx = a.x - b.x;
+            float dz = a.z - b.z;
+            return Mathf.Sqrt(dx * dx + dz * dz);
         }
 
         private static float SampleGroundY(float x, float z)
@@ -729,3 +1098,6 @@ namespace KimDong.Gameplay
         }
     }
 }
+
+
+

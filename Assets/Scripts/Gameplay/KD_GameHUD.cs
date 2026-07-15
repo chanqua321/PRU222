@@ -167,23 +167,33 @@ namespace KimDong.Gameplay
                 }
             }
 
-            switch (gm.Detection)
+            // IsCaught = đã bị bắt cận chiến — tách khỏi "BỊ PHÁT HIỆN" (đang bị đuổi).
+            if (gm.IsCaught)
             {
-                case DetectionState.Hidden:
-                    _detectionText.text = "ẨN";
-                    _detectionText.color = Safe;
-                    _detectionFill.color = Safe;
-                    break;
-                case DetectionState.Suspicious:
-                    _detectionText.text = "NGHI NGỜ";
-                    _detectionText.color = Suspicious;
-                    _detectionFill.color = Suspicious;
-                    break;
-                default:
-                    _detectionText.text = "BỊ PHÁT HIỆN";
-                    _detectionText.color = Danger;
-                    _detectionFill.color = Danger;
-                    break;
+                _detectionText.text = "BỊ BẮT";
+                _detectionText.color = Danger;
+                _detectionFill.color = Danger;
+            }
+            else
+            {
+                switch (gm.Detection)
+                {
+                    case DetectionState.Hidden:
+                        _detectionText.text = "ẨN";
+                        _detectionText.color = Safe;
+                        _detectionFill.color = Safe;
+                        break;
+                    case DetectionState.Suspicious:
+                        _detectionText.text = "NGHI NGỜ";
+                        _detectionText.color = Suspicious;
+                        _detectionFill.color = Suspicious;
+                        break;
+                    default:
+                        _detectionText.text = "BỊ PHÁT HIỆN";
+                        _detectionText.color = Danger;
+                        _detectionFill.color = Danger;
+                        break;
+                }
             }
 
             _detectionFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(gm.DetectionMeter), 1f);
@@ -225,16 +235,25 @@ namespace KimDong.Gameplay
                 _detectedFlash.color = c;
             }
 
-            if (_detectedBannerText != null && caught)
+            if (_detectedBannerText != null)
             {
-                float s = 1f + 0.06f * Mathf.Sin(Time.unscaledTime * 10f);
-                _detectedBannerText.rectTransform.localScale = new Vector3(s, s, 1f);
+                if (caught)
+                {
+                    _detectedBannerText.text = "BỊ BẮT!";
+                    float s = 1f + 0.06f * Mathf.Sin(Time.unscaledTime * 10f);
+                    _detectedBannerText.rectTransform.localScale = new Vector3(s, s, 1f);
+                }
+                else if (gm.Detection == DetectionState.Detected)
+                {
+                    // Chase overlay — chỉ hiện banner khi caught; chữ dự phòng nếu reuse.
+                    _detectedBannerText.text = "BỊ PHÁT HIỆN — ĐANG BỊ TRUY ĐUỔI";
+                }
             }
 
             // Nhịp đập chữ trạng thái khi có nguy cơ.
             if (_detectionText != null)
             {
-                float pulse = gm.Detection == DetectionState.Detected
+                float pulse = caught || gm.Detection == DetectionState.Detected
                     ? 1f + 0.12f * Mathf.Sin(Time.unscaledTime * 10f)
                     : (gm.Detection == DetectionState.Suspicious
                         ? 1f + 0.06f * Mathf.Sin(Time.unscaledTime * 6f)

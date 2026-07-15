@@ -72,8 +72,9 @@ namespace KimDong.Gameplay
             }
 
             bool caught = gm.IsCaught;
+            bool chasing = !caught && gm.Detection == DetectionState.Detected;
 
-            // Vào pha bị phát hiện: rung + giật FOV + cue một lần.
+            // Cue mạnh khi BỊ BẮT (cận chiến), nhẹ hơn khi bắt đầu bị truy đuổi.
             if (caught && !_wasCaught)
             {
                 _fovKick = 6f;
@@ -83,11 +84,11 @@ namespace KimDong.Gameplay
 
             _wasCaught = caught;
 
-            UpdateVignette(gm, caught);
+            UpdateVignette(gm, caught, chasing);
             UpdateFov();
         }
 
-        private void UpdateVignette(KD_GameManager gm, bool caught)
+        private void UpdateVignette(KD_GameManager gm, bool caught, bool chasing)
         {
             if (_vignette == null)
             {
@@ -98,10 +99,15 @@ namespace KimDong.Gameplay
             Color col;
             if (caught)
             {
-                // Nhấp nháy đỏ khi bị phát hiện.
+                // Nhấp nháy đỏ khi BỊ BẮT thật.
                 float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 12f);
                 target = Mathf.Lerp(0.42f, 0.6f, pulse);
                 col = new Color(0.7f, 0.05f, 0.03f);
+            }
+            else if (chasing)
+            {
+                target = _vignetteBase + 0.2f;
+                col = new Color(0.55f, 0.12f, 0.05f);
             }
             else if (gm.Detection == DetectionState.Suspicious)
             {

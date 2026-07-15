@@ -334,7 +334,12 @@ namespace KimDong.Gameplay
 
             DetectionMeter = max;
 
-            if (anyAlert || max >= 0.999f)
+            // Đang trong pha bị BẮT: luôn hiện Detected — không để HUD nhảy về ẨN khi hint còn vàng.
+            if (_caughtTimer >= 0f)
+            {
+                Detection = DetectionState.Detected;
+            }
+            else if (anyAlert || max >= 0.999f)
             {
                 Detection = DetectionState.Detected;
             }
@@ -354,7 +359,7 @@ namespace KimDong.Gameplay
                 {
                     KD_AudioManager.Instance?.PlaySuspicion();
                 }
-                else if (Detection == DetectionState.Detected)
+                else if (Detection == DetectionState.Detected && _caughtTimer < 0f)
                 {
                     KD_AudioManager.Instance?.PlayAlert();
                 }
@@ -375,13 +380,12 @@ namespace KimDong.Gameplay
                 _chaseHintCooldown -= Time.deltaTime;
             }
 
-            // Capture cận chiến: lính vào Catching rồi gọi BeginMeleeCapture() sau delay grab.
-            // Không còn bắt tức thì khi Alert + XZ ≤ 2.05m.
+            // Alert = CHASE only. Hint truy đuổi — tuyệt đối không BeginMeleeCapture ở đây.
             if (Detection == DetectionState.Detected && _caughtTimer < 0f && _chaseHintCooldown <= 0f &&
                 !AnyGuardCatching())
             {
                 _chaseHintCooldown = 3.2f;
-                ShowHint("BỊ PHÁT HIỆN — đang bị truy đuổi! Chạy hoặc nấp bụi!", 2.8f);
+                ShowHint("BỊ PHÁT HIỆN — đang bị truy đuổi… Chạy hoặc nấp bụi!", 2.8f);
             }
 
             if (_caughtTimer >= 0f)
@@ -409,22 +413,69 @@ namespace KimDong.Gameplay
         }
 
         /// <summary>
-        /// Entry point capture từ KD_Guard (sau Catching + grab delay).
-        /// Hint "BỊ BẮT...", đếm caughtRespawnDelay, rồi checkpoint respawn + reset guards.
+        /// Entry point capture từ KD_Guard (sau Catching + grab delay + re-validate tầm).
+        /// Chỉ gọi khi lính visible đã đuổi kịp cận chiến — không gọi từ Alert/meter đầy.
         /// </summary>
-        public void BeginMeleeCapture()
+        public void BeginMeleeCapture(KD_Guard capturer = null)
         {
             if (MissionComplete || _caughtTimer >= 0f)
             {
                 return;
             }
 
+            // Phải còn ít nhất một lính đang Catching + có mesh visible.
+            if (!TryGetCapturingVisibleGuard(out KD_Guard who, capturer))
+            {
+                return;
+            }
+
+            float dist = Player != null
+                ? Vector3.Distance(who.transform.position, Player.position)
+                : -1f;
+            Debug.Log($"[Capture] BỊ BẮT bởi '{who.name}' dist={dist:F2}m (visible mesh OK)");
+
             _caughtTimer = caughtRespawnDelay;
-            ShowHint("BỊ BẮT! Lính đã đuổi kịp — ẩn nấp lại...", caughtRespawnDelay + 1.5f);
+            Detection = DetectionState.Detected;
+            ShowHint("BỊ BẮT! Lính đã đuổi kịp — ẩn nấp lại...", caughtRespawnDelay);
+        }
+
+        private bool TryGetCapturingVisibleGuard(out KD_Guard who, KD_Guard preferred)
+        {
+            who = null;
+            if (preferred != null &&
+                preferred.State == AlertState.Catching &&
+                preferred.HasVisibleSoldierMesh &&
+                preferred.isActiveAndEnabled)
+            {
+                who = preferred;
+                return true;
+            }
+
+            for (int i = 0; i < _guards.Count; i++)
+            {
+                KD_Guard g = _guards[i];
+                if (g == null || !g.isActiveAndEnabled)
+                {
+                    continue;
+                }
+
+                if (g.State == AlertState.Catching && g.HasVisibleSoldierMesh)
+                {
+                    who = g;
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void RespawnPlayer()
         {
+            // Xóa hint "BỊ BẮT" ngay khi respawn — tránh ẨN + chữ vàng còn sót.
+            HintText = null;
+            _hintTimer = 0f;
+            _chaseHintCooldown = 0f;
+
             if (Player != null)
             {
                 var pc = Player.GetComponent<KD_PlayerController>();
@@ -459,7 +510,8 @@ namespace KimDong.Gameplay
                 }
             }
 
-            // Reset theo dõi để cue phát hiện có thể kêu lại ở lần sau.
+            Detection = DetectionState.Hidden;
+            DetectionMeter = 0f;
             _prevDetection = DetectionState.Hidden;
         }
     }

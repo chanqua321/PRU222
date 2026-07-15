@@ -49,42 +49,21 @@ public static class KimDongGuardSetup
 
         var root = new GameObject(RootName);
 
-        // Tất cả lính đều TUẦN TRA (di chuyển) rải khắp bản đồ để "sống động" + dí theo
-        // khi phát hiện. Mỗi lính một lộ trình vòng riêng.
-
-        // 1) Trạm gác cuối (dày đặc nhất): 1 lính đi vòng ngoài + 1 lính đi vòng trong cổng.
-        EnsureRoute("PatrolRoute_Outpost", new[]
-        {
-            new Vector3(80f, 0f, -8f), new Vector3(92f, 0f, 8f), new Vector3(98f, 0f, -4f),
-        });
+        // Chỉ 2 lính CÓ MODEL visible — tránh ghost KD_Guard (mesh mất) đuổi bắt xa.
+        // 1) Cổng trạm gác
         EnsureRoute("PatrolRoute_Gate", new[]
         {
             new Vector3(82f, 0f, 4f), new Vector3(88f, 0f, -6f), new Vector3(90f, 0f, 5f),
         });
-        BuildGuard(root.transform, "Guard_Outpost", new Vector3(80f, 0f, -8f), "PatrolRoute_Outpost");
         BuildGuard(root.transform, "Guard_Gate", new Vector3(82f, 0f, 4f), "PatrolRoute_Gate");
 
-        // 2) Lính tuần khu suối/tre (giữa-cuối) — chặn nút thắt qua suối.
-        EnsureRoute("PatrolRoute_Stream", new[]
-        {
-            new Vector3(60f, 0f, 10f), new Vector3(66f, 0f, -8f), new Vector3(70f, 0f, 6f),
-        });
-        BuildGuard(root.transform, "Guard_Stream", new Vector3(60f, 0f, 10f), "PatrolRoute_Stream");
-
-        // 3) Lính tuần đồng cỏ (giữa) — đi vòng phía Bắc đồng cỏ, né đúng chỗ trâu/tutorial.
-        EnsureRoute("PatrolRoute_Pasture", new[]
-        {
-            new Vector3(38f, 0f, 12f), new Vector3(50f, 0f, 10f), new Vector3(46f, 0f, 14f),
-        });
-        BuildGuard(root.transform, "Guard_Pasture", new Vector3(38f, 0f, 12f), "PatrolRoute_Pasture");
-
-        // 4) Lính GÁC đứng TRÊN tháp canh, ngó qua lại canh chừng (Idle -> quét trái–phải).
+        // 2) Lính GÁC đứng TRÊN tháp canh (Sentry).
         BuildSentryOnPost(root.transform);
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
-        Debug.Log("<color=#7CFC00>[Guards] Da dung linh gac bang model 3D that. DONE</color>");
+        Debug.Log("<color=#7CFC00>[Guards] Da dung 2 linh (Gate + Sentry) bang model 3D. DONE</color>");
     }
 
     // Lính gác đứng trên đỉnh tháp canh, quét trái–phải ngó người chơi.
